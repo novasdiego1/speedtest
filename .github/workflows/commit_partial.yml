@@ -1,0 +1,29 @@
+name: guardar-datos-parciales
+on:
+  push:
+    branches: [pm-btc-study]
+    paths: [".github/workflows/commit_partial.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: data2
+          pattern: data-*
+          run-id: 47849381075
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: guardar datos en la rama
+        run: |
+          ls -laR data2 | head -40
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data2
+          git commit -m "datos v2 (parciales)" || echo "sin cambios"
+          git pull --rebase origin pm-btc-study || true
+          git push origin HEAD:pm-btc-study
