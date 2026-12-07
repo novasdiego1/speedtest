@@ -1,0 +1,15 @@
+15:04:07 binance pares USDT: 793
+15:04:46 binance 4h: 100/793
+15:05:19 binance 4h: 200/793
+15:05:55 binance 4h: 300/793
+15:06:39 binance 4h: 400/793
+15:07:22 binance 4h: 500/793
+15:07:48 binance 4h: 600/793
+15:08:01 binance 4h: 700/793
+15:08:52 hyperliquid perps: 235
+15:08:58 hyperliquid velas: 0/235
+15:13:46 hyperliquid velas: 50/235
+15:18:20 hyperliquid velas: 100/235
+15:22:51 hyperliquid velas: 150/235
+15:27:19 hyperliquid velas: 200/235
+15:30:29 LISTO wide en 1584s

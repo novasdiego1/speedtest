@@ -1,0 +1,17 @@
+15:04:28 pm_new: 2000 eventos
+15:04:33 pm_new: 14000 mercados
+15:05:01 pm_new: 1000/14000 historiales, 195878 puntos
+15:05:28 pm_new: 2000/14000 historiales, 385897 puntos
+15:05:56 pm_new: 3000/14000 historiales, 564084 puntos
+15:06:23 pm_new: 4000/14000 historiales, 742901 puntos
+15:06:51 pm_new: 5000/14000 historiales, 916408 puntos
+15:07:18 pm_new: 6000/14000 historiales, 1093739 puntos
+15:07:45 pm_new: 7000/14000 historiales, 1268143 puntos
+15:08:13 pm_new: 8000/14000 historiales, 1442883 puntos
+15:08:40 pm_new: 9000/14000 historiales, 1617739 puntos
+15:09:08 pm_new: 10000/14000 historiales, 1791517 puntos
+15:09:35 pm_new: 11000/14000 historiales, 1962652 puntos
+15:10:03 pm_new: 12000/14000 historiales, 2134850 puntos
+15:10:31 pm_new: 13000/14000 historiales, 2302307 puntos
+15:10:58 pm_new: 14000/14000 historiales, 2462675 puntos
+15:11:08 LISTO pm_new en 420s
