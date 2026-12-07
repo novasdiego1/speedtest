@@ -20,10 +20,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 0.15 2>&1 | tee -a mm_log_t01.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t01.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -33,7 +33,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t02:
     needs: t01
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -43,10 +43,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t02.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t02.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -56,7 +56,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t03:
     needs: t02
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -66,10 +66,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t03.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t03.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -79,7 +79,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t04:
     needs: t03
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -89,10 +89,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t04.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t04.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -102,7 +102,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t05:
     needs: t04
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -112,10 +112,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t05.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t05.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -125,7 +125,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t06:
     needs: t05
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -135,10 +135,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t06.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t06.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -148,7 +148,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t07:
     needs: t06
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -158,10 +158,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t07.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t07.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -171,7 +171,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t08:
     needs: t07
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -181,10 +181,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t08.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t08.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -194,7 +194,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t09:
     needs: t08
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -204,10 +204,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t09.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t09.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -217,7 +217,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t10:
     needs: t09
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -227,10 +227,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t10.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t10.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -240,7 +240,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t11:
     needs: t10
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -250,10 +250,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t11.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t11.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -263,7 +263,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t12:
     needs: t11
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -273,10 +273,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t12.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t12.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -286,7 +286,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t13:
     needs: t12
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -296,10 +296,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t13.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t13.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -309,7 +309,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t14:
     needs: t13
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -319,10 +319,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t14.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t14.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -332,7 +332,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t15:
     needs: t14
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -342,10 +342,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t15.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t15.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -355,7 +355,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t16:
     needs: t15
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -365,10 +365,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t16.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t16.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -378,7 +378,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t17:
     needs: t16
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -388,10 +388,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t17.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t17.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -401,7 +401,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t18:
     needs: t17
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -411,10 +411,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t18.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t18.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -424,7 +424,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t19:
     needs: t18
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -434,10 +434,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t19.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t19.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -447,7 +447,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t20:
     needs: t19
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -457,10 +457,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t20.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t20.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -470,7 +470,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t21:
     needs: t20
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -480,10 +480,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t21.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t21.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -493,7 +493,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t22:
     needs: t21
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -503,10 +503,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t22.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t22.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -516,7 +516,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t23:
     needs: t22
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -526,10 +526,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t23.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t23.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -539,7 +539,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t24:
     needs: t23
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -549,10 +549,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t24.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t24.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -562,7 +562,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t25:
     needs: t24
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -572,10 +572,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t25.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t25.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -585,7 +585,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t26:
     needs: t25
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -595,10 +595,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t26.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t26.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -608,7 +608,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t27:
     needs: t26
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -618,10 +618,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t27.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t27.txt mm/ || true
           git config user.name "github-actions[bot]"
@@ -631,7 +631,7 @@ jobs:
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
   t28:
     needs: t27
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -641,10 +641,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests websocket-client
       - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t28.txt
       - name: guardar estado
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p mm && mv mm_log_t28.txt mm/ || true
           git config user.name "github-actions[bot]"

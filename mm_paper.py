@@ -18,9 +18,11 @@ import csv
 import json
 import math
 import os
+import threading
 import time
 
 import requests
+import websocket
 
 CLOB = "https://clob.polymarket.com"
 GAMMA = "https://gamma-api.polymarket.com"
@@ -35,6 +37,53 @@ MAX_CAPITAL_MKT = 250.0  # capital máximo por mercado y variante (USD)
 C_SINGLE = 3.0
 S = requests.Session()
 S.headers["User-Agent"] = "mm-paper/1.0"
+WS_URL = "wss://ws-subscriptions-clob.polymarket.com/ws/market"
+
+
+class Feed:
+    """Trades en vivo por WebSocket público (evento last_trade_price)."""
+
+    def __init__(self, assets):
+        self.assets, self.buf, self.lock, self.n, self.sample = list(assets), [], threading.Lock(), 0, []
+        threading.Thread(target=self._run, daemon=True).start()
+
+    def _run(self):
+        while True:
+            try:
+                ws = websocket.create_connection(WS_URL, timeout=5)
+                ws.send(json.dumps({"assets_ids": self.assets, "type": "market"}))
+                ping = time.time()
+                while True:
+                    if time.time() - ping > 9:
+                        ws.send("PING")
+                        ping = time.time()
+                    try:
+                        msg = ws.recv()
+                    except websocket.WebSocketTimeoutException:
+                        continue
+                    if not msg or msg in ("PONG", "pong"):
+                        continue
+                    try:
+                        data = json.loads(msg)
+                    except ValueError:
+                        continue
+                    for e in data if isinstance(data, list) else [data]:
+                        if isinstance(e, dict) and e.get("event_type") == "last_trade_price":
+                            ts = fnum(e.get("timestamp"), time.time() * 1000)
+                            ts = ts / 1000 if ts > 1e12 else ts
+                            with self.lock:
+                                self.buf.append((ts, str(e.get("asset_id")), fnum(e.get("price")), fnum(e.get("size")), e.get("side")))
+                                self.n += 1
+                                if len(self.sample) < 5:
+                                    self.sample.append(e)
+            except Exception as ex:  # noqa: BLE001
+                log("websocket reconecta:", str(ex)[:80])
+                time.sleep(5)
+
+    def drain(self):
+        with self.lock:
+            out, self.buf = self.buf, []
+        return out
 
 
 def log(*a):
@@ -175,7 +224,12 @@ def select(state, now):
         size = fnum(m.get("rewards_min_size"), 0)
         if not (0.15 <= mid <= 0.85) or v <= 0 or size <= 0 or size * mid > MAX_CAPITAL_MKT:
             continue
+        last = fnum(b.get("last_trade_price"))
+        if asks[0][0] - bids[0][0] > v or (last is not None and abs(last - mid) > v):
+            continue  # libro roto o punto medio sin sentido
         q1, q2 = book_q(bids, asks, mid, v)
+        if qmin(q1, q2, mid) <= 0:
+            continue
         qo = 2 * score(v, VARIANTS["cerca"] * v) * size
         share = qo / (qmin(q1, q2, mid) + qo)
         est = rate * share
@@ -196,63 +250,46 @@ def select(state, now):
 
 # --------------------------------------------------------------------------- simulación
 
-def trades_since(m, since):
-    d = get(f"{DATA}/trades", {"market": m["cid"], "limit": 500, "takerOnly": "true"})
-    if not os.path.exists(f"{OUT}/debug_trades.json") and d:
-        json.dump(d[:3], open(f"{OUT}/debug_trades.json", "w"), indent=1)
+def trades_for(m, evs):
     out = []
-    for t in d or []:
-        ts = fnum(t.get("timestamp"), 0)
-        if ts > 1e12:
-            ts /= 1000
-        if ts <= since:
+    for ts, asset, price, size, side in evs:
+        if price is None or size is None:
             continue
-        price, size, side, asset = fnum(t.get("price")), fnum(t.get("size")), (t.get("side") or "").upper(), str(t.get("asset"))
-        if price is None or size is None or side not in ("BUY", "SELL"):
-            continue
-        if asset == str(m["no"]):  # pasar a términos del SÍ
-            price, side = 1 - price, ("SELL" if side == "BUY" else "BUY")
+        if asset == str(m["no"]):
+            price = 1 - price
         elif asset != str(m["yes"]):
             continue
-        out.append((ts, price, size, side))
+        out.append((ts, round(price, 4), size))
     return sorted(out)
 
 
 def apply_trades(st, m, trades, fills_w):
-    for ts, price, size, side in trades:
-        left = size
-        if side == "SELL" and st["bid"]:  # un taker vende: puede llenar nuestra compra
-            o = st["bid"]
-            if ts > o["t"] and price <= o["p"]:
-                if price == o["p"]:
-                    eat = min(left, o["queue"])
-                    o["queue"] -= eat
-                    left -= eat
-                q = min(left, o["rem"])
-                if q > 0:
-                    o["rem"] -= q
-                    st["pos"] += q
-                    st["cash"] -= q * o["p"]
-                    st["fills"] += 1
-                    fills_w.writerow([int(ts), m["cid"], st["var"], "compra", o["p"], round(q, 4)])
-                if o["rem"] <= 1e-9:
-                    st["bid"] = None
-        if side == "BUY" and st["ask"]:  # un taker compra: puede llenar nuestra venta
-            o = st["ask"]
-            if ts > o["t"] and price >= o["p"]:
-                if price == o["p"]:
-                    eat = min(left, o["queue"])
-                    o["queue"] -= eat
-                    left -= eat
-                q = min(left, o["rem"])
-                if q > 0:
-                    o["rem"] -= q
-                    st["pos"] -= q
-                    st["cash"] += q * o["p"]
-                    st["fills"] += 1
-                    fills_w.writerow([int(ts), m["cid"], st["var"], "venta", o["p"], round(q, 4)])
-                if o["rem"] <= 1e-9:
-                    st["ask"] = None
+    """Llenado solo por precio: un trade a precio <= nuestra compra la llena; >= nuestra venta la llena.
+    Si el trade es justo a nuestro precio, primero se consume la cola que había delante."""
+    for ts, price, size in trades:
+        for side in ("bid", "ask"):
+            o = st[side]
+            if not o or ts <= o["t"]:
+                continue
+            hit = price <= o["p"] + 1e-9 if side == "bid" else price >= o["p"] - 1e-9
+            if not hit:
+                continue
+            left = size
+            if abs(price - o["p"]) < 1e-9:
+                eat = min(left, o["queue"])
+                o["queue"] -= eat
+                left -= eat
+            q = min(left, o["rem"])
+            if q > 0:
+                o["rem"] -= q
+                sgn = 1 if side == "bid" else -1
+                st["pos"] += sgn * q
+                st["cash"] -= sgn * q * o["p"]
+                st["fills"] += 1
+                fills_w.writerow([int(ts), m["cid"], st["var"], "compra" if side == "bid" else "venta", o["p"], round(q, 4), price])
+            if o["rem"] <= 1e-9:
+                st[side] = None
+            break
 
 
 def level_size(levels, p):
@@ -297,12 +334,14 @@ def run(hours):
     ff = open(f"{OUT}/fills.csv", "a", newline="")
     fills_w = csv.writer(ff)
     if newf:
-        fills_w.writerow(["ts", "cid", "variante", "lado", "precio", "cantidad"])
+        fills_w.writerow(["ts", "cid", "variante", "lado", "precio", "cantidad", "precio_trade"])
     news = not os.path.exists(f"{OUT}/snap.csv")
     sf = open(f"{OUT}/snap.csv", "a", newline="")
     snap_w = csv.writer(sf)
     if news:
         snap_w.writerow(["ts", "cid", "variante", "mid", "pos", "cash", "mtm", "recompensa", "llenados", "q_nuestro", "q_libro"])
+    act0 = [m for m in state["markets"].values() if m.get("active")]
+    feed = Feed([m["yes"] for m in act0] + [m["no"] for m in act0])
     deadline, last, cycle = now + hours * 3600, time.time(), 0
     while time.time() < min(deadline, END_TS):
         t0 = time.time()
@@ -311,6 +350,7 @@ def run(hours):
         bymap = {str(b.get("asset_id")): b for b in books if isinstance(b, dict)}
         dt = min(t0 - last, 120)
         last = t0
+        evs = feed.drain()
         for cid, m in act.items():
             b = bymap.get(str(m["yes"]))
             if not b:
@@ -319,9 +359,7 @@ def run(hours):
             if not bids or not asks:
                 continue
             mid = (bids[0][0] + asks[0][0]) / 2
-            tr = trades_since(m, state["last_trade_ts"].get(cid, t0 - 60))
-            if tr:
-                state["last_trade_ts"][cid] = tr[-1][0]
+            tr = trades_for(m, evs)
             q1, q2 = book_q(bids, asks, mid, m["v"])
             qb = qmin(q1, q2, mid)
             for var in VARIANTS:
@@ -346,7 +384,9 @@ def run(hours):
             tot = {v: (sum(s["reward"] for k, s in state["books"].items() if k.endswith(v)),
                        sum(s["cash"] + s["pos"] * s.get("mid", 0) for k, s in state["books"].items() if k.endswith(v)))
                    for v in VARIANTS}
-            log("ciclo", cycle, " | ".join(f"{v}: recompensa ${r:.2f}, mtm ${p:.2f}" for v, (r, p) in tot.items()))
+            if feed.sample and not os.path.exists(f"{OUT}/debug_ws.json"):
+                json.dump(feed.sample, open(f"{OUT}/debug_ws.json", "w"), indent=1)
+            log("ciclo", cycle, f"trades vistos {feed.n} |", " | ".join(f"{v}: recompensa ${r:.2f}, mtm ${p:.2f}" for v, (r, p) in tot.items()))
         time.sleep(max(5, 45 - (time.time() - t0)))
     ff.close(); sf.close()
     json.dump(state, open(STATE, "w"))
