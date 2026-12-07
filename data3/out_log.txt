@@ -1,0 +1,4 @@
+binance fapi códigos: {451: 702}
+venue
+hyperliquid    90
+Name: coin, dtype: int64
