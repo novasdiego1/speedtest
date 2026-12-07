@@ -1,0 +1,30 @@
+name: funding-listados
+on:
+  push:
+    branches: [pm-btc-study]
+    paths: ["collect3.py", "listings.json", ".github/workflows/collect3.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas
+      - run: python collect3.py 2>&1 | tee out_log.txt
+      - name: guardar
+        if: always()
+        run: |
+          mkdir -p data3 && cp -r out/funding_listings data3/ 2>/dev/null || true
+          cp out_log.txt data3/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data3
+          git commit -m "funding de listados" || echo "sin cambios"
+          git pull --rebase origin pm-btc-study || true
+          git push origin HEAD:pm-btc-study
