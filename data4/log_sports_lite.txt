@@ -1,0 +1,16 @@
+17:11:07 kalshi KXNBAGAME: 3776 listados
+17:11:07 kalshi KXNFLGAME: 1212 listados
+17:11:07 kalshi mercados resueltos desde 2025-06: 4674
+17:13:11 kalshi velas: 500/4674
+17:15:16 kalshi velas: 1000/4674
+17:17:21 kalshi velas: 1500/4674
+17:19:25 kalshi velas: 2000/4674
+17:21:30 kalshi velas: 2500/4674
+17:23:35 kalshi velas: 3000/4674
+17:25:40 kalshi velas: 3500/4674
+17:27:45 kalshi velas: 4000/4674
+17:29:50 kalshi velas: 4500/4674
+17:31:17 polymarket partidos: 2856
+17:31:40 pm sports: 1000/2856 historiales, 113209 puntos
+17:32:02 pm sports: 2000/2856 historiales, 223768 puntos
+17:32:10 LISTO en 1264s
