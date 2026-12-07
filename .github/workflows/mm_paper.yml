@@ -1,0 +1,654 @@
+name: market-making-en-papel
+on:
+  push:
+    branches: [pm-btc-study]
+    paths: ["mm_paper.py", ".github/workflows/mm_paper.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mm-paper
+  cancel-in-progress: false
+jobs:
+  t01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 0.15 2>&1 | tee -a mm_log_t01.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t01.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 1" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t02:
+    needs: t01
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t02.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t02.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 2" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t03:
+    needs: t02
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t03.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t03.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 3" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t04:
+    needs: t03
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t04.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t04.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 4" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t05:
+    needs: t04
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t05.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t05.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 5" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t06:
+    needs: t05
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t06.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t06.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 6" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t07:
+    needs: t06
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t07.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t07.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 7" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t08:
+    needs: t07
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t08.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t08.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 8" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t09:
+    needs: t08
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t09.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t09.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 9" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t10:
+    needs: t09
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t10.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t10.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 10" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t11:
+    needs: t10
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t11.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t11.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 11" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t12:
+    needs: t11
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t12.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t12.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 12" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t13:
+    needs: t12
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t13.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t13.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 13" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t14:
+    needs: t13
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t14.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t14.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 14" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t15:
+    needs: t14
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t15.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t15.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 15" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t16:
+    needs: t15
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t16.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t16.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 16" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t17:
+    needs: t16
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t17.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t17.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 17" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t18:
+    needs: t17
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t18.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t18.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 18" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t19:
+    needs: t18
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t19.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t19.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 19" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t20:
+    needs: t19
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t20.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t20.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 20" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t21:
+    needs: t20
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t21.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t21.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 21" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t22:
+    needs: t21
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t22.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t22.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 22" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t23:
+    needs: t22
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t23.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t23.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 23" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t24:
+    needs: t23
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t24.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t24.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 24" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t25:
+    needs: t24
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t25.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t25.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 25" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t26:
+    needs: t25
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t26.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t26.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 26" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t27:
+    needs: t26
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t27.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t27.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 27" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  t28:
+    needs: t27
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t28.txt
+      - name: guardar estado
+        if: always()
+        run: |
+          mkdir -p mm && mv mm_log_t28.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 28" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
