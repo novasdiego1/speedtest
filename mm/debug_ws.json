@@ -1,0 +1,57 @@
+[
+ {
+  "market": "0x46375e6b364dd2226b5026e608e931c833f9533d6be62ec56c65df95df1799b5",
+  "asset_id": "19911149085355716665861085655822618253983780633577263822015476686923456611887",
+  "price": "0.39",
+  "size": "542.61",
+  "fee_rate_bps": "0",
+  "side": "BUY",
+  "timestamp": "1796667157834",
+  "event_type": "last_trade_price",
+  "transaction_hash": "0x61e7927d217a7112efcfdc2585906a3b787f0c24190a9c27020edffd6a1cc041"
+ },
+ {
+  "market": "0x46375e6b364dd2226b5026e608e931c833f9533d6be62ec56c65df95df1799b5",
+  "asset_id": "19911149085355716665861085655822618253983780633577263822015476686923456611887",
+  "price": "0.4",
+  "size": "242.9",
+  "fee_rate_bps": "0",
+  "side": "BUY",
+  "timestamp": "1796667187496",
+  "event_type": "last_trade_price",
+  "transaction_hash": "0xd47c51e7b37cd5792d6f6fdb3f958a5f9aa2f9507c3b687b227411931cf217da"
+ },
+ {
+  "market": "0x914f77b6298fd736d6f477303de84c27fd5fef104fb3e81c1fbbce0cdd001b4e",
+  "asset_id": "106618226234420575464925687803810655149328378581404930412306724975458754634939",
+  "price": "0.22",
+  "size": "38",
+  "fee_rate_bps": "0",
+  "side": "BUY",
+  "timestamp": "1796667195719",
+  "event_type": "last_trade_price",
+  "transaction_hash": "0x236c7a8ee66744f1b14a2624eacf23fbc59c3159cd9f40b0030553b4d2c534a7"
+ },
+ {
+  "market": "0x914f77b6298fd736d6f477303de84c27fd5fef104fb3e81c1fbbce0cdd001b4e",
+  "asset_id": "110234370526287683894729327696614873707144855943099848995226737849576275505124",
+  "price": "0.79",
+  "size": "101.265823",
+  "fee_rate_bps": "0",
+  "side": "BUY",
+  "timestamp": "1796667218277",
+  "event_type": "last_trade_price",
+  "transaction_hash": "0x06d41713eb83eb3488640e65e8c80bdc40c380e16d18cbbd2eccfb446fbac96a"
+ },
+ {
+  "market": "0x914f77b6298fd736d6f477303de84c27fd5fef104fb3e81c1fbbce0cdd001b4e",
+  "asset_id": "110234370526287683894729327696614873707144855943099848995226737849576275505124",
+  "price": "0.77",
+  "size": "200.27",
+  "fee_rate_bps": "0",
+  "side": "SELL",
+  "timestamp": "1796667293554",
+  "event_type": "last_trade_price",
+  "transaction_hash": "0x0bf9e4756816d42befa9e9cea61c43c3d7ca79a26361bfabbf81661eac57968b"
+ }
+]
