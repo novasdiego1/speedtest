@@ -1,0 +1,22 @@
+17:49:12 candidatos con recompensa >= $20.0/día: 967
+17:49:28 + Next Israeli government formed by December 10, 2026? | $300/día | v=4.5c | min 20 | recompensa estimada $300.00/día
+17:49:28 + Will China GDP growth in Q4 2026 be between 4.3% and 4.6%? | $120/día | v=4.5c | min 20 | recompensa estimada $120.00/día
+17:49:28 + Will Javokhir Sindarov vs. Gukesh Dommaraju end in a draw on 2026-12-0 | $107/día | v=4.5c | min 20 | recompensa estimada $105.71/día
+17:49:28 + Next Israeli government formed by December 12, 2026? | $300/día | v=4.5c | min 20 | recompensa estimada $51.71/día
+17:49:28 + Will MrBeast Gaming's next video get between 62 and 68 million views o | $122/día | v=4.5c | min 100 | recompensa estimada $122.00/día
+17:49:28 + Next Israeli government formed by December 11, 2026? | $300/día | v=4.5c | min 100 | recompensa estimada $81.78/día
+17:49:28 + Will the Swiss National Bank increase the SNB policy rate by 25 bps at | $110/día | v=4.5c | min 20 | recompensa estimada $12.39/día
+17:49:28 + Will TIME’s 2026 Person of the Year fall under Democrats / Midterms? | $586/día | v=3.5c | min 200 | recompensa estimada $79.55/día
+17:49:28 + Will Anthropic's valuation hit (HIGH) $1.75T by December 31? | $125/día | v=6.5c | min 100 | recompensa estimada $45.47/día
+17:49:28 + Will Dejan Šoškić be the next Prime Minister of Serbia? | $237/día | v=6.5c | min 100 | recompensa estimada $24.64/día
+17:49:28 + Will a polynomial-time classical factoring algorithm be found by Decem | $200/día | v=4.5c | min 20 | recompensa estimada $2.60/día
+17:49:28 + Government shutdown by December 12? | $150/día | v=3.5c | min 200 | recompensa estimada $23.41/día
+17:49:28 + Will the average Ornn H200 rental price in December 2026 be above $6.0 | $285/día | v=4.5c | min 50 | recompensa estimada $13.86/día
+17:49:28 + Will the average Ornn B200 rental price in January 2027 be above $9.00 | $285/día | v=4.5c | min 200 | recompensa estimada $36.66/día
+17:49:28 + Will the average Ornn H200 rental price in December 2026 be above $6.2 | $285/día | v=4.5c | min 50 | recompensa estimada $8.99/día
+17:49:28 + Netanyahu out by December 13, 2026? | $200/día | v=4.5c | min 20 | recompensa estimada $5.86/día
+17:49:28 + Cloudflare warning revealed as an elliptic-curve weakness by March 31? | $300/día | v=4.5c | min 20 | recompensa estimada $4.08/día
+17:49:28 + Will the average Ornn H200 rental price in December 2026 be above $6.5 | $285/día | v=4.5c | min 50 | recompensa estimada $3.08/día
+17:49:28 + Will Annie Andrews be TIME Person of the Year 2026? | $128/día | v=5.5c | min 20 | recompensa estimada $0.94/día
+17:49:28 + Will the average Ornn H100 rental price in December 2026 be above $3.1 | $285/día | v=4.5c | min 200 | recompensa estimada $11.99/día
+17:58:28 fin del tramo
