@@ -1,0 +1,22 @@
+18:01:59 candidatos con recompensa >= $20.0/día: 971
+18:02:17 + Next Israeli government formed by December 12, 2026? | $300/día | v=4.5c | min 20 | recompensa estimada $46.07/día
+18:02:17 + Will TIME’s 2026 Person of the Year fall under Democrats / Midterms? | $586/día | v=3.5c | min 200 | recompensa estimada $128.07/día
+18:02:17 + Will Anthropic's valuation hit (HIGH) $1.75T by December 31? | $125/día | v=6.5c | min 100 | recompensa estimada $45.82/día
+18:02:17 + Will the average Ornn H200 rental price in December 2026 be above $6.5 | $285/día | v=4.5c | min 50 | recompensa estimada $7.20/día
+18:02:17 + Will the average Ornn H200 rental price in December 2026 be above $6.0 | $285/día | v=4.5c | min 50 | recompensa estimada $15.65/día
+18:02:17 + Will Abdul El-Sayed be TIME Person of the Year 2026? | $500/día | v=3.5c | min 200 | recompensa estimada $17.97/día
+18:02:17 + Will a polynomial-time classical factoring algorithm be found by Decem | $200/día | v=4.5c | min 20 | recompensa estimada $2.13/día
+18:02:17 + Will the average Ornn H200 rental price in December 2026 be above $6.2 | $285/día | v=4.5c | min 50 | recompensa estimada $8.62/día
+18:02:17 + Will the average Ornn H100 rental price in December 2026 be above $3.0 | $285/día | v=4.5c | min 200 | recompensa estimada $29.23/día
+18:02:17 + Will Annie Andrews be TIME Person of the Year 2026? | $128/día | v=5.5c | min 20 | recompensa estimada $1.17/día
+18:02:17 + Government shutdown by December 12? | $150/día | v=3.5c | min 200 | recompensa estimada $11.74/día
+18:02:17 + Will the average Ornn H100 rental price in December 2026 be above $3.1 | $285/día | v=4.5c | min 200 | recompensa estimada $10.86/día
+18:02:17 + Will the average Ornn H200 rental price in January 2027 be above $6.50 | $285/día | v=4.5c | min 50 | recompensa estimada $3.89/día
+18:02:17 + Will the average Ornn B200 rental price in December 2026 be above $9.2 | $285/día | v=4.5c | min 200 | recompensa estimada $7.86/día
+18:02:17 + Will Adam Hamilton be TIME Person of the Year 2026? | $106/día | v=5.5c | min 20 | recompensa estimada $0.71/día
+18:02:17 + Jensen Huang announced resignation or removal again by December 31, 20 | $300/día | v=3.5c | min 200 | recompensa estimada $17.66/día
+18:02:17 + Will the US Section 232 tariff rate on Canadian primary aluminum be >4 | $116/día | v=4.5c | min 50 | recompensa estimada $5.09/día
+18:02:17 + Bitcoin quantum-resistant upgrade activated by March 31, 2027? | $300/día | v=4.5c | min 50 | recompensa estimada $1.26/día
+18:02:17 + Will the average Ornn B200 rental price in December 2026 be above $8.8 | $285/día | v=4.5c | min 200 | recompensa estimada $12.01/día
+18:02:17 + Will the average Ornn H200 rental price in January 2027 be above $6.00 | $285/día | v=4.5c | min 50 | recompensa estimada $3.26/día
+18:11:17 fin del tramo
