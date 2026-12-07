@@ -1,7 +1,5 @@
 name: estudio-polymarket-btc
 on:
-  push:
-    branches: [pm-btc-study]
   workflow_dispatch:
     inputs:
       args:

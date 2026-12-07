@@ -1,0 +1,28 @@
+name: recolectar-datos
+on:
+  push:
+    branches: [pm-btc-study]
+    paths: ["collect.py", ".github/workflows/collect.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas numpy
+      - run: python collect.py 2>&1 | tee collect_log.txt
+      - name: guardar datos en la rama
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls -la data || true
+          git add -A data collect_log.txt
+          git commit -m "datos recolectados" || echo "sin cambios"
+          git push origin HEAD:pm-btc-study
