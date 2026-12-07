@@ -1,0 +1,71 @@
+== Polymarket: eventos generales
+  general: 1000 eventos
+  general: 2000 eventos
+== Polymarket: eventos BTC
+  btc/bitcoin: 1000 eventos
+  btc/bitcoin: 2000 eventos
+  btc/crypto-prices: 1000 eventos
+  btc/crypto-prices: 2000 eventos
+  btc/crypto: 1000 eventos
+  btc/crypto: 2000 eventos
+  mercados: 8000 (general 4500, btc 3500)  [41s]
+== Polymarket: historiales
+  500/8000 historiales, 1872796 puntos [189s]
+  1000/8000 historiales, 3317089 puntos [303s]
+  1500/8000 historiales, 4386404 puntos [399s]
+  2000/8000 historiales, 5349917 puntos [482s]
+  2500/8000 historiales, 6077560 puntos [550s]
+  3000/8000 historiales, 6812549 puntos [620s]
+  3500/8000 historiales, 7646584 puntos [693s]
+  4000/8000 historiales, 8423171 puntos [764s]
+  4500/8000 historiales, 9227055 puntos [838s]
+  5000/8000 historiales, 9333257 puntos [861s]
+  5500/8000 historiales, 9413765 puntos [884s]
+  6000/8000 historiales, 9494266 puntos [906s]
+  6500/8000 historiales, 9572491 puntos [928s]
+  7000/8000 historiales, 9648017 puntos [950s]
+  7500/8000 historiales, 9722818 puntos [972s]
+  8000/8000 historiales, 9792834 puntos [994s]
+== Binance velas 1h
+  BTC: ok
+  ETH: ok
+  SOL: ok
+  XRP: ok
+  DOGE: ok
+  BNB: ok
+  ADA: ok
+  AVAX: ok
+  LINK: ok
+  SUI: ok
+  LTC: ok
+  DOT: ok
+  NEAR: ok
+  APT: ok
+  ARB: ok
+  OP: ok
+  INJ: ok
+  TIA: ok
+  WIF: ok
+  PEPE: ok
+== Hyperliquid funding
+  BTC: 26432
+  ETH: 26432
+  SOL: 26432
+  XRP: 26432
+  DOGE: 26432
+  BNB: 26432
+  ADA: 26432
+  AVAX: 26432
+  LINK: 26432
+  SUI: 26432
+  LTC: 26432
+  DOT: 26432
+  NEAR: 26432
+  APT: 26432
+  ARB: 26432
+  OP: 26432
+  INJ: 26432
+  TIA: 26432
+  WIF: 25936
+  PEPE: 26432
+LISTO en 2376s
