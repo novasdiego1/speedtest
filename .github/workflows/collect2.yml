@@ -1,0 +1,50 @@
+name: recolectar-datos-v2
+on:
+  push:
+    branches: [pm-btc-study]
+    paths: ["collect2.py", ".github/workflows/collect2.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [pm_new, sports, wide, m5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas
+      - run: python collect2.py ${{ matrix.job }} 2>&1 | tee log_${{ matrix.job }}.txt
+      - run: mv log_${{ matrix.job }}.txt out/${{ matrix.job }}/ || true
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: data-${{ matrix.job }}
+          path: out/${{ matrix.job }}/
+  commit:
+    needs: collect
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: data2
+          pattern: data-*
+      - name: guardar datos en la rama
+        run: |
+          find data2 -type f -size +95M -print
+          ls -laR data2 | head -60
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data2
+          git commit -m "datos v2" || echo "sin cambios"
+          git pull --rebase origin pm-btc-study || true
+          git push origin HEAD:pm-btc-study
