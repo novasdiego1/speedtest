@@ -1,0 +1,13 @@
+06:44:09 ciclo 40 trades vistos 32 | cerca: recompensa $37.40, mtm $-20.84 | lejos: recompensa $11.87, mtm $-42.88
+07:14:09 ciclo 80 trades vistos 138 | cerca: recompensa $38.06, mtm $-33.42 | lejos: recompensa $12.01, mtm $-47.73
+07:44:09 ciclo 120 trades vistos 201 | cerca: recompensa $38.75, mtm $-25.45 | lejos: recompensa $12.17, mtm $-41.26
+08:14:09 ciclo 160 trades vistos 291 | cerca: recompensa $39.38, mtm $-42.72 | lejos: recompensa $12.29, mtm $-54.52
+08:44:09 ciclo 200 trades vistos 351 | cerca: recompensa $39.93, mtm $-25.11 | lejos: recompensa $12.42, mtm $-11.32
+09:14:09 ciclo 240 trades vistos 398 | cerca: recompensa $40.46, mtm $-9.08 | lejos: recompensa $12.53, mtm $9.95
+09:44:09 ciclo 280 trades vistos 474 | cerca: recompensa $41.09, mtm $-5.45 | lejos: recompensa $12.65, mtm $15.70
+10:14:09 ciclo 320 trades vistos 555 | cerca: recompensa $41.73, mtm $-4.96 | lejos: recompensa $12.76, mtm $14.53
+10:44:09 ciclo 360 trades vistos 621 | cerca: recompensa $42.34, mtm $-13.61 | lejos: recompensa $12.89, mtm $15.78
+11:07:38 websocket reconecta: Connection to remote host was lost.
+11:14:09 ciclo 400 trades vistos 658 | cerca: recompensa $42.99, mtm $6.39 | lejos: recompensa $13.02, mtm $54.14
+11:44:09 ciclo 440 trades vistos 701 | cerca: recompensa $43.62, mtm $2.07 | lejos: recompensa $13.14, mtm $49.93
+11:50:54 fin del tramo
