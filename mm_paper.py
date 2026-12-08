@@ -346,7 +346,7 @@ def run(hours):
     while time.time() < min(deadline, END_TS):
         t0 = time.time()
         act = {cid: m for cid, m in state["markets"].items() if m.get("active")}
-        books = post(f"{CLOB}/books", [{"token_id": m["yes"]} for m in act.values()]) or []
+        books = post(f"{CLOB}/books", [{"token_id": t} for m in act.values() for t in (m["yes"], m["no"])]) or []
         bymap = {str(b.get("asset_id")): b for b in books if isinstance(b, dict)}
         dt = min(t0 - last, 120)
         last = t0
@@ -360,7 +360,15 @@ def run(hours):
                 continue
             mid = (bids[0][0] + asks[0][0]) / 2
             tr = trades_for(m, evs)
-            q1, q2 = book_q(bids, asks, mid, m["v"])
+            # Competencia: libro del SÍ + libro del NO convertido (compra NO a q = venta SÍ a 1-q).
+            # Si el libro del SÍ ya incluyera el espejo, esto cuenta doble: sesgo conservador.
+            nb = bymap.get(str(m["no"]))
+            cb, ca = list(bids), list(asks)
+            if nb:
+                nbids, nasks, _ = parse_book(nb)
+                cb += [(round(1 - p, 4), sz) for p, sz in nasks]
+                ca += [(round(1 - p, 4), sz) for p, sz in nbids]
+            q1, q2 = book_q(cb, ca, mid, m["v"])
             qb = qmin(q1, q2, mid)
             for var in VARIANTS:
                 st = state["books"][f"{cid}|{var}"]
