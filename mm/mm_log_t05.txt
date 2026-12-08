@@ -1,0 +1,12 @@
+17:57:03 ciclo 40 trades vistos 29 | cerca: recompensa $54.01, mtm $1.55 | lejos: recompensa $15.46, mtm $43.09
+18:27:03 ciclo 80 trades vistos 59 | cerca: recompensa $54.70, mtm $-2.89 | lejos: recompensa $15.59, mtm $40.59
+18:57:03 ciclo 120 trades vistos 111 | cerca: recompensa $55.27, mtm $-6.29 | lejos: recompensa $15.68, mtm $38.97
+19:27:03 ciclo 160 trades vistos 173 | cerca: recompensa $55.92, mtm $-9.32 | lejos: recompensa $15.82, mtm $36.23
+19:57:03 ciclo 200 trades vistos 273 | cerca: recompensa $56.78, mtm $22.41 | lejos: recompensa $15.98, mtm $70.33
+20:27:03 ciclo 240 trades vistos 314 | cerca: recompensa $57.45, mtm $14.26 | lejos: recompensa $16.15, mtm $72.97
+20:57:03 ciclo 280 trades vistos 367 | cerca: recompensa $58.28, mtm $17.29 | lejos: recompensa $16.32, mtm $69.39
+21:27:03 ciclo 320 trades vistos 389 | cerca: recompensa $59.32, mtm $22.63 | lejos: recompensa $16.57, mtm $71.23
+21:57:03 ciclo 360 trades vistos 438 | cerca: recompensa $60.13, mtm $17.46 | lejos: recompensa $16.73, mtm $69.48
+22:27:04 ciclo 400 trades vistos 512 | cerca: recompensa $60.84, mtm $20.67 | lejos: recompensa $16.86, mtm $73.17
+22:57:03 ciclo 440 trades vistos 558 | cerca: recompensa $61.51, mtm $22.47 | lejos: recompensa $16.99, mtm $63.13
+23:03:48 fin del tramo
