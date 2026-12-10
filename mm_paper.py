@@ -9,7 +9,8 @@ No envía órdenes. Cada ~45 s:
   4. Estima la recompensa con la fórmula oficial (S=((v-s)/v)^2, Q_one/Q_two, factor 3 si
      es de un solo lado, reparto proporcional frente al resto del libro).
   5. Valora la posición al punto medio (pérdida por selección adversa).
-Dos variantes en paralelo: 'cerca' (35% del spread máximo) y 'lejos' (70%).
+Tres variantes en paralelo: 'cerca' (35% del spread máximo), 'lejos' (70%) y 'freno' (como cerca,
+pero retira sus órdenes 2 h si el punto medio se mueve más que el spread máximo en 30 min).
 Estado en mm/state.json; registros en mm/*.csv.
 """
 import argparse
@@ -30,7 +31,8 @@ DATA = "https://data-api.polymarket.com"
 OUT = "mm"
 STATE = f"{OUT}/state.json"
 END_TS = 1765756800 + 365 * 86400  # 2026-12-15 00:00 UTC: fin de la prueba
-VARIANTS = {"cerca": 0.35, "lejos": 0.70}
+VARIANTS = {"cerca": 0.35, "lejos": 0.70, "freno": 0.35}
+BREAK_WIN, BREAK_PAUSE = 1800, 7200  # freno: si el medio se mueve > spread máximo en 30 min, pausa 2 h
 N_MARKETS = 20
 MIN_RATE = 20.0          # USD/día mínimo de recompensa
 MAX_CAPITAL_MKT = 250.0  # capital máximo por mercado y variante (USD)
@@ -340,6 +342,11 @@ def run(hours):
     snap_w = csv.writer(sf)
     if news:
         snap_w.writerow(["ts", "cid", "variante", "mid", "pos", "cash", "mtm", "recompensa", "llenados", "q_nuestro", "q_libro"])
+    for cid in state["markets"]:
+        for var in VARIANTS:
+            state["books"].setdefault(f"{cid}|{var}", {"pos": 0.0, "cash": 0.0, "reward": 0.0, "fills": 0, "bid": None, "ask": None})
+    state.setdefault("mid_hist", {})
+    state.setdefault("pause_until", {})
     act0 = [m for m in state["markets"].values() if m.get("active")]
     feed = Feed([m["yes"] for m in act0] + [m["no"] for m in act0])
     deadline, last, cycle = now + hours * 3600, time.time(), 0
@@ -370,6 +377,13 @@ def run(hours):
                 ca += [(round(1 - p, 4), sz) for p, sz in nbids]
             q1, q2 = book_q(cb, ca, mid, m["v"])
             qb = qmin(q1, q2, mid)
+            hist = [x for x in state["mid_hist"].get(cid, []) if x[0] >= t0 - BREAK_WIN] + [[t0, mid]]
+            state["mid_hist"][cid] = hist
+            mids = [x[1] for x in hist]
+            if max(mids) - min(mids) > m["v"] and t0 >= state["pause_until"].get(cid, 0):
+                state["pause_until"][cid] = t0 + BREAK_PAUSE
+                log(f"freno activado 2h: {m['question'][:50]} (medio {min(mids):.3f}-{max(mids):.3f})")
+            paused = t0 < state["pause_until"].get(cid, 0)
             for var in VARIANTS:
                 st = state["books"][f"{cid}|{var}"]
                 st["var"] = var
@@ -377,7 +391,10 @@ def run(hours):
                 qo = our_q(st, m, mid)
                 if qo > 0:
                     st["reward"] += m["rate"] * (dt / 86400) * qo / (qb + qo)
-                requote(st, m, bids, asks, mid, t0)
+                if var == "freno" and paused:
+                    st["bid"] = st["ask"] = None
+                else:
+                    requote(st, m, bids, asks, mid, t0)
                 st["mid"] = mid
                 if cycle % 10 == 0:
                     mtm = st["cash"] + st["pos"] * mid
