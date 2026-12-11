@@ -1,0 +1,12 @@
+city,icao,tz,lat,lon,name,units
+dallas,KDAL,America/Chicago,32.92,-96.96,Dallas Love Field,F
+toronto,CYYZ,America/Toronto,43.67722,-79.63056,LESTER B PEARSON INTL,C
+sao-paulo,SBGR,America/Sao_Paulo,-23.43208,-46.46951,Sao Paulo,C
+milan,LIMC,Europe/Rome,45.63,8.72306,Milano,C
+beijing,ZBAA,Asia/Shanghai,40.07413,116.587,Beijing,C
+warsaw,EPWA,Europe/Warsaw,52.16278,20.96111,Warsaw,C
+denver,KBKF,,,,,F
+cape-town,FACT,Africa/Johannesburg,-33.9666666667,18.6,Cape Town,C
+amsterdam,EHAM,Europe/Amsterdam,52.31541,4.79016,Amsterdam,C
+wuhan,ZHHH,Asia/Shanghai,30.62,114.13,Wuhan,C
+panama-city,MPMG,America/Panama,8.9833333333,-79.5166666667,Panama,C
