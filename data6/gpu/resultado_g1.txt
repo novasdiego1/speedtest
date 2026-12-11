@@ -1,0 +1,4 @@
+H100 SXM: dias conocidos 10 media 2.926 ultimo 2.93 | mercado: media 2.922 sd 0.133 | sd diario 90d 0.055 razon de varianza {5: 0.45, 10: 0.3, 20: 0.13}
+  empirico (ventanas solapadas n=60): sd del promedio de diciembre 0.119 (mercado 0.133); centro neutral 2.926 -> P(>3.00)=0.289 (mercado 0.275)
+H200: dias conocidos 10 media 6.289 ultimo 6.55 | mercado: media 6.357 sd 0.480 | sd diario 90d 0.054 razon de varianza {5: 0.86, 10: 0.47, 20: 0.26}
+B200: dias conocidos 10 media 8.712 ultimo 8.56 | mercado: media 8.640 sd 0.375 | sd diario 90d 0.020 razon de varianza {5: 1.67, 10: 2.09, 20: 1.64}
