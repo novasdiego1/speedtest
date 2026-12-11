@@ -15,6 +15,7 @@ import io
 import json
 import re
 import time
+from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
@@ -27,6 +28,7 @@ FIRST_DAY = dt.date(2026, 1, 1)      # primer dia a buscar mercados
 OM_START = dt.date(2024, 1, 1)
 OM_URL = "https://previous-runs-api.open-meteo.com/v1/forecast"
 IEM_URL = "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
+ISD_URL = "https://www.ncei.noaa.gov/data/global-hourly/access/{y}/08221099999.csv"   # Madrid-Barajas en NOAA ISD
 # Los 3 primeros son el nucleo del analisis; el resto se guarda para reutilizar
 MODELS = ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "meteofrance_seamless", "ukmo_seamless",
           "gem_seamless", "jma_seamless", "ecmwf_aifs025_single"]
@@ -162,61 +164,158 @@ def window(r):
     return start, end
 
 
-VARIANTS = ["ts60", "ts10", "ts", "max60", "all60"]
+PH = "https://data-api.polymarket.com/v2/prices-history"   # el endpoint de CLOB fue retirado (HTTP 410)
 
 
-def hist_params(variant, tok, s, e):
-    p = {"market": tok}
-    if variant.startswith("ts"):
-        p.update({"startTs": int(s), "endTs": int(e)})
-        f = {"ts60": 60, "ts10": 10}.get(variant)
-        if f:
-            p["fidelity"] = f
-    else:
-        p.update({"interval": "max" if variant == "max60" else "all", "fidelity": 60})
-    return p
+def ph_get(params):
+    """Una pagina del historial v2 -> (status, json, texto). Respeta Retry-After."""
+    for i in range(6):
+        try:
+            r = C.S.get(PH, params=params, timeout=60)
+        except Exception:  # noqa: BLE001
+            time.sleep(2 * (i + 1))
+            continue
+        if r.status_code in (429, 503):
+            try:
+                time.sleep(min(float(r.headers.get("Retry-After", 3 + 3 * i)), 30))
+            except ValueError:
+                time.sleep(5)
+            continue
+        if r.status_code >= 500:
+            time.sleep(2 * (i + 1))
+            continue
+        try:
+            js = r.json()
+        except Exception:  # noqa: BLE001
+            js = None
+        return r.status_code, js, r.text[:300]
+    return None, None, ""
+
+
+def ph_series(tok, start, end, bucket=None, interval=None):
+    """Serie completa de un token (sigue la paginacion). Devuelve (puntos, status, texto)."""
+    pts, cur, st, txt = [], None, None, ""
+    for _ in range(60):
+        p = {"token_id": tok, "limit": 10000}
+        if interval:
+            p["interval"] = interval
+        else:
+            p.update({"start": int(start), "end": int(end)})
+        if bucket:
+            p["bucket_seconds"] = bucket
+        if cur:
+            p["cursor"] = cur
+        st, js, txt = ph_get(p)
+        if st != 200 or not js:
+            break
+        d = js.get("data") or []
+        pts += d if isinstance(d, list) else [d]
+        pg = js.get("pagination") or {}
+        cur = pg.get("next_cursor")
+        if not (pg.get("has_more") and cur):
+            break
+    return pts, st, txt
+
+
+def ph_asof(tok, ts_):
+    st, js, txt = ph_get({"token_id": tok, "as_of": int(ts_)})
+    if st != 200 or not js:
+        return None, st, txt
+    d = js.get("data")
+    d = d[0] if isinstance(d, list) and d else d
+    return (d if isinstance(d, dict) else None), st, txt
+
+
+def snapshot_times(event_date):
+    d0 = pd.Timestamp(event_date, tz="UTC")
+    return {1: int((d0 - pd.Timedelta(days=1) + pd.Timedelta(hours=21)).timestamp()),
+            2: int((d0 - pd.Timedelta(days=2) + pd.Timedelta(hours=21)).timestamp())}
+
+
+def _w(row):
+    return window(SimpleNamespace(**row.to_dict()))
+
+
+def _desc(pts):
+    if not pts:
+        return "sin puntos"
+    res = pd.Series([x.get("resolution_seconds") for x in pts]).value_counts().to_dict()
+    a = pd.to_datetime(pts[0]["timestamp"], unit="s", utc=True)
+    b = pd.to_datetime(pts[-1]["timestamp"], unit="s", utc=True)
+    return f"{len(pts)} pts, resoluciones={res}, {a:%m-%d %H:%M} -> {b:%m-%d %H:%M}"
 
 
 def probe_history(mk):
-    """El historial de precios vino vacio en la primera corrida: prueba formatos y devuelve el primero que sirve."""
-    c = mk[mk["won0"].notna() & (mk["volume"] > 5000)].sort_values("event_date")
-    for r in (c.iloc[-1], c.iloc[len(c) // 2]) if len(c) > 1 else ():
-        s, e = window(next(pd.DataFrame([r]).itertuples()))
-        for v in VARIANTS:
-            try:
-                resp = C.S.get(f"{C.CLOB}/prices-history", params=hist_params(v, r["token0"], s, e), timeout=60)
-                js = resp.json() if resp.status_code == 200 else None
-                n = len((js or {}).get("history") or [])
-                C.log(f"probe {r['event_date']} {v}: HTTP {resp.status_code} puntos={n} cuerpo={resp.text[:160]!r}")
-                if n >= 3:
-                    return v
-            except Exception as ex:  # noqa: BLE001
-                C.log(f"probe {v} error {ex}")
-    return None
+    """Sondeo de la API v2: registra como responde en mercados recientes y viejos y guarda, para los recientes,
+    el MISMO token a 1 min / 5 min / 30 min / 3 h y varios as_of, para entender que significa cada punto
+    (apertura/cierre del bucket) y poder evitar mirar el futuro."""
+    c = mk[mk["won0"].notna() & (mk["volume"] > 1000)].copy()
+    c["ed"] = pd.to_datetime(c["event_date"])
+    if c.empty:
+        return pd.DataFrame(), pd.DataFrame()
+    last = c["ed"].max()
+    rec = c[c["ed"] >= last - pd.Timedelta(days=5)].sort_values("volume", ascending=False).head(4)
+    old = c.sort_values("ed")
+    olds = [old.iloc[int(len(old) * q)] for q in (0.05, 0.3, 0.6)]
+    chk, achk = [], []
+    for kind, rows in (("reciente", [r for _, r in rec.iterrows()]), ("viejo", olds)):
+        for r in rows:
+            s_, e_ = _w(r)
+            tok, ed = r["token0"], r["event_date"]
+            plan = [("defecto", {})]
+            plan += [(f"bucket {b}", {"bucket": b}) for b in ((60, 300, 1800, 10800) if kind == "reciente" else (300, 1800, 10800, 43200))]
+            plan += [("interval=max", {"interval": "max"})]
+            for name, kw in plan:
+                pts, st, txt = ph_series(tok, s_, e_, **kw)
+                C.log(f"probe {kind} {ed} k={r['k']} vol={r['volume']:.0f} {name}: HTTP {st} {_desc(pts)}" + ("" if pts else f" {txt[:160]!r}"))
+                if kind == "reciente" and name.startswith("bucket"):
+                    chk += [(tok, kw["bucket"], int(x["timestamp"]), float(x["price"]), x.get("resolution_seconds")) for x in pts]
+            for lead, t in snapshot_times(ed).items():
+                for dt_, lab in ((0, "S"), (-1800, "S-30m"), (1800, "S+30m"), (-5400, "S-90m")):
+                    d, st, txt = ph_asof(tok, t + dt_)
+                    if d:
+                        achk.append((tok, lead, t + dt_, int(d["timestamp"]), float(d["price"]), d.get("resolution_seconds"), kind))
+                    if dt_ == 0:
+                        C.log(f"probe {kind} {ed} as_of L{lead} S={pd.to_datetime(t, unit='s', utc=True):%m-%d %H:%M}: HTTP {st} -> "
+                              + (f"t={pd.to_datetime(d['timestamp'], unit='s', utc=True):%m-%d %H:%M} p={d['price']} res={d.get('resolution_seconds')}" if d else txt[:160]))
+    return (pd.DataFrame(chk, columns=["token", "bucket", "t", "p", "res"]),
+            pd.DataFrame(achk, columns=["token", "lead", "req", "t", "p", "res", "kind"]))
 
 
 def job_prices(mk):
-    v = probe_history(mk)
-    if v is None:
-        C.log("ATENCION: ningun formato devolvio historial de precios")
-        return pd.DataFrame(columns=["token", "t", "p"])
-    C.log(f"formato de historial elegido: {v}")
+    """Serie de precios por token (resolucion que elija el servidor) + precio 'as_of' en los momentos de decision."""
+    rows = list(mk.itertuples())
 
     def one(r):
         s, e = window(r)
-        js = get_json(f"{C.CLOB}/prices-history", hist_params(v, r.token0, s, e), tries=4, label="clob")
-        return [(r.token0, int(x["t"]), float(x["p"])) for x in (js or {}).get("history") or []]
+        pts, st, txt = ph_series(r.token0, s, e)
+        for b in (1800, 10800, 43200):             # el servidor no devolvio nada: pido una resolucion mas gruesa
+            if pts or st != 200:
+                break
+            pts, st, txt = ph_series(r.token0, s, e, bucket=b)
+        ser = [(r.token0, int(x["timestamp"]), float(x["price"]), x.get("resolution_seconds")) for x in pts]
+        asof = []
+        if r.won0 == r.won0 and r.won0 is not None:   # solo mercados resueltos
+            for lead, t in snapshot_times(r.event_date).items():
+                d, _, _ = ph_asof(r.token0, t)
+                if d:
+                    asof.append((r.token0, lead, t, int(d["timestamp"]), float(d["price"]), d.get("resolution_seconds")))
+        return ser, asof, st
 
-    recs, done = [], 0
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for part in ex.map(one, list(mk.itertuples())):
-            recs += part
+    ser, asof, bad, done = [], [], {}, 0
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for s_, a_, st in ex.map(one, rows):
+            ser += s_
+            asof += a_
+            if not s_:
+                bad[st] = bad.get(st, 0) + 1
             done += 1
             if done % 500 == 0:
-                C.log(f"precios clima: {done}/{len(mk)} historiales, {len(recs)} puntos")
-    px = pd.DataFrame(recs, columns=["token", "t", "p"])
-    C.log(f"precios: {len(px)} puntos en {px['token'].nunique() if len(px) else 0} tokens")
-    return px
+                C.log(f"precios clima: {done}/{len(rows)} tokens, {len(ser)} puntos, {len(asof)} as_of | sin datos por status: {bad}")
+    px = pd.DataFrame(ser, columns=["token", "t", "p", "res"])
+    ao = pd.DataFrame(asof, columns=["token", "lead", "as_of", "t", "p", "res"])
+    C.log(f"precios: {len(px)} puntos en {px['token'].nunique() if len(px) else 0} tokens | as_of: {len(ao)} | sin datos por status: {bad}")
+    return px, ao
 
 
 def om_chunk(model, start, end):
@@ -300,18 +399,56 @@ def job_metar():
     return me
 
 
+def job_isd():
+    """NOAA ISD de Barajas: trae TODOS los METAR (tambien los de :30), que IEM casi no guarda."""
+    parts = []
+    for y in range(OM_START.year, TODAY.year + 1):
+        text = None
+        for i in range(3):
+            try:
+                r = C.S.get(ISD_URL.format(y=y), timeout=300)
+                if r.status_code == 200:
+                    text = r.text
+                    break
+                C.log(f"ISD {y} HTTP {r.status_code}")
+            except Exception as e:  # noqa: BLE001
+                C.log(f"ISD {y} error {e}")
+            time.sleep(5 * (i + 1))
+        if not text:
+            continue
+        try:
+            df = pd.read_csv(io.StringIO(text), usecols=lambda c: c in ("DATE", "REPORT_TYPE", "TMP", "REM"), dtype=str)
+        except Exception as e:  # noqa: BLE001
+            C.log(f"ISD {y}: no pude leer el CSV ({e}); inicio: {text[:200]!r}")
+            continue
+        tmp = df["TMP"].str.split(",").str[0].astype(float) / 10
+        df["tmpc"] = tmp.where(tmp.abs() < 90)
+        df["REM"] = df["REM"].fillna("").str.slice(0, 200)
+        C.log(f"ISD {y}: {len(df)} reportes | tipos {df['REPORT_TYPE'].value_counts().head(5).to_dict()} | con temperatura {int(df['tmpc'].notna().sum())}")
+        parts.append(df[["DATE", "REPORT_TYPE", "tmpc", "REM"]])
+    if not parts:
+        return pd.DataFrame(columns=["DATE", "REPORT_TYPE", "tmpc", "REM"])
+    return pd.concat(parts, ignore_index=True)
+
+
 def main():
     t0 = time.time()
     o = C.out("weather_madrid")
     mk = job_markets()
     if not mk.empty:
         mk.to_csv(f"{o}/pm_markets.csv.gz", index=False)
-        px = job_prices(mk)
+        chk, achk = probe_history(mk)
+        chk.to_csv(f"{o}/pm_bucket_check.csv.gz", index=False)
+        achk.to_csv(f"{o}/pm_asof_check.csv.gz", index=False)
+        px, ao = job_prices(mk)
         px.to_csv(f"{o}/pm_prices.csv.gz", index=False)
+        ao.to_csv(f"{o}/pm_asof.csv.gz", index=False)
     om = job_openmeteo()
     om.to_csv(f"{o}/om_prev.csv.gz", index=False)
     me = job_metar()
     me.to_csv(f"{o}/lemd_metar.csv.gz", index=False)
+    isd = job_isd()
+    isd.to_csv(f"{o}/isd_lemd.csv.gz", index=False)
     C.log(f"LISTO en {time.time() - t0:.0f}s")
 
 
