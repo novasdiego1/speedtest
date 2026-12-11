@@ -132,22 +132,26 @@ def poly_ladder_history(o):
                 tok = json.loads(m["clobTokenIds"])[0]
             except Exception:  # noqa: BLE001
                 continue
-            start = int(time.time()) - 25 * 86400
-            cur = None
-            for _ in range(20):
-                params = {"token_id": tok, "start": start, "end": int(time.time()), "limit": 10000, "bucket_seconds": 1800}
-                if cur:
-                    params["cursor"] = cur
-                r = get(PH, params=params)
-                if r is None or r.status_code != 200:
-                    C.log(f"PH {slug} {m.get('question')[-30:]}: HTTP {None if r is None else r.status_code} {None if r is None else r.text[:120]!r}")
-                    break
-                js = r.json()
-                for x in js.get("data", []):
-                    rows.append((slug, m.get("question"), tok, x["timestamp"], x["price"], x.get("resolution_seconds")))
-                cur = (js.get("pagination") or {}).get("next_cursor")
-                if not (js.get("pagination") or {}).get("has_more") or not cur:
-                    break
+            now = int(time.time())
+            t0 = now - 25 * 86400
+            while t0 < now:
+                t1 = min(t0 + 14 * 86400, now)
+                cur = None
+                for _ in range(20):
+                    params = {"token_id": tok, "start": t0, "end": t1, "limit": 10000, "bucket_seconds": 1800}
+                    if cur:
+                        params["cursor"] = cur
+                    r = get(PH, params=params)
+                    if r is None or r.status_code != 200:
+                        C.log(f"PH {slug} {m.get('question')[-30:]}: HTTP {None if r is None else r.status_code} {None if r is None else r.text[:120]!r}")
+                        break
+                    js = r.json()
+                    for x in js.get("data", []):
+                        rows.append((slug, m.get("question"), tok, x["timestamp"], x["price"], x.get("resolution_seconds")))
+                    cur = (js.get("pagination") or {}).get("next_cursor")
+                    if not (js.get("pagination") or {}).get("has_more") or not cur:
+                        break
+                t0 = t1
             time.sleep(0.3)
     import pandas as pd
     df = pd.DataFrame(rows, columns=["slug", "question", "token", "t", "p", "res"])
@@ -155,9 +159,21 @@ def poly_ladder_history(o):
     C.log(f"PH escalera: {len(df)} puntos, {df['token'].nunique() if len(df) else 0} tokens")
 
 
+def ornn_latest(o):
+    """Ultimo valor diario publicado (todas las GPUs) + hora de consulta, para ver si ya hay dato del dia."""
+    r = get("https://data.ornn.com/api/public-index/daily-index/all")
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    if r is None or r.status_code != 200:
+        C.log(f"ORNN daily-index/all: HTTP {None if r is None else r.status_code}")
+        return
+    open(f"{o}/ornn_daily_latest.json", "w").write(json.dumps({"consultado": stamp, "datos": r.json()}))
+    C.log(f"ORNN daily-index/all consultado {stamp}: {r.text[:700]!r}")
+
+
 if __name__ == "__main__":
     o = C.out("gpu")
     probe_poly(o)
     ornn_history(o)
+    ornn_latest(o)
     poly_ladder_history(o)
     C.log("LISTO")
