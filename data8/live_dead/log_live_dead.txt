@@ -44,3 +44,15 @@
 12:10:08 aviationweather HTTP 502 '<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>Micr'
 12:19:55 ciclo 61: ciudades 47, METAR 2107 de 47 estaciones con M, rangos imposibles 176 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
 12:30:23 LISTO: 74 ciclos, 0 filas
+12:30:25 autoprueba OK
+12:30:25 estaciones 47; duración 55.0 min
+12:30:26 eventos de hoy: 47 ciudades, 517 rangos
+12:30:33 METAR (aviationweather+IEM): 47 estaciones, obs por estación mediana 47 (min 31, max 50), más antiguo hace 36.5 h, tipos {'METAR': 2098, 'SPECI': 9}
+12:30:33 ciclo 1: ciudades 47, METAR 2107 de 47 estaciones con M, rangos imposibles 176 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
+12:30:33 ejemplo: nyc 39°F or below M=7 libro Sí: {"market": "0x020c612dd938639b3fd80c6c7204defc46000b00000000000000000000000000", "asset_id": "926498567413076512429825687955433471063381427630213582213176400186473185280", "timestamp": "1796992225223", "hash": "69926562f01f5a70674e43e4744db0f06396bf7f", "bids": [], "asks": [{"price": "0.999", "size"
+12:45:26 ciclo 21: ciudades 47, METAR 2107 de 47 estaciones con M, rangos imposibles 176 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
+13:00:26 eventos de hoy: 47 ciudades, 517 rangos
+13:00:27 ciclo 41: ciudades 47, METAR 2109 de 47 estaciones con M, rangos imposibles 178 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
+13:15:30 ciclo 61: ciudades 47, METAR 2152 de 47 estaciones con M, rangos imposibles 181 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
+13:20:40 aviationweather HTTP 502 '<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>Micr'
+13:25:55 LISTO: 74 ciclos, 0 filas
