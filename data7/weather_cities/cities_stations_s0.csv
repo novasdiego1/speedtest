@@ -1,0 +1,13 @@
+city,icao,tz,lat,lon,name,units
+nyc,KLGA,America/New_York,40.77945,-73.88028,NEW YORK/LA GUARDIA,F
+chicago,KORD,America/Chicago,41.98769949,-87.92879718,CHICAGO O HARE,F
+seattle,KSEA,America/Los_Angeles,47.44469,-122.31437,SEATTLE-TACOMA INTL,F
+buenos-aires,SAEZ,America/Argentina/Buenos_Aires,-34.82222,-58.53583,Buenos Aires,C
+munich,EDDM,Europe/Berlin,48.35833,11.80917,Munich,C
+shanghai,ZSPD,Asia/Shanghai,31.1166666667,121.766666667,Shanghai,C
+singapore,WSSS,Asia/Singapore,1.36667,103.98333,Singapore,C
+houston,KHOU,America/Chicago,29.63747,-95.28245,HOUSTON/HOBBY AIRPORT,F
+mexico-city,MMMX,America/Mexico_City,19.4363,-99.0721,Mexico City,C
+chongqing,ZUCK,Asia/Chongqing,29.52,106.48,Chongqing,C
+helsinki,EFHK,Europe/Helsinki,60.31722,24.96333,Helsinki,C
+manila,RPLL,Asia/Manila,14.5069,121.0042,Manila,C
