@@ -64,8 +64,22 @@ def parse_bracket2(title, question):
     return None, None, None, None
 
 
-ICAO_RES = [re.compile(r"/history/daily/\S*?/([A-Z0-9]{4})(?![A-Za-z0-9])"),
-            re.compile(r"station[^.]{0,80}?\(([A-Z]{4})\)")]
+ICAO_RES = [re.compile(r"[?&](?:site|station|id|icao)=([A-Z0-9]{4})(?![A-Za-z0-9])"),
+            re.compile(r"/history/daily/\S*?/([A-Z0-9]{4})(?![A-Za-z0-9])"),
+            re.compile(r"station[^.]{0,80}?\(([A-Z]{4})\)"),
+            re.compile(r"[Ss]tation(?: ID| id| code)?:?\s+([A-Z]{4})(?![A-Za-z])")]
+# respaldo por nombre del aeropuerto (texto de resolucion de Polymarket) si el texto no trae el codigo
+NAME2ICAO = {"laguardia": "KLGA", "o'hare": "KORD", "seattle-tacoma": "KSEA", "pistarini": "SAEZ", "munich airport": "EDDM",
+             "shanghai pudong": "ZSPD", "singapore changi": "WSSS", "hobby": "KHOU", "benito ju": "MMMX", "chongqing jiangbei": "ZUCK",
+             "helsinki vantaa": "EFHK", "ninoy aquino": "RPLL", "dallas love": "KDAL", "toronto pearson": "CYYZ",
+             "guarulhos": "SBGR", "malpensa": "LIMC", "beijing capital": "ZBAA", "warsaw chopin": "EPWA", "buckley": "KBKF",
+             "cape town intern": "FACT", "schiphol": "EHAM", "wuhan tianhe": "ZHHH", "gelabert": "MPMG", "london city": "EGLC",
+             "miami intl": "KMIA", "le bourget": "LFPB", "esenbo": "LTAC", "madrid-barajas": "LEMD", "haneda": "RJTT",
+             "vnukovo": "UUWW", "san francisco international": "KSFO", "istanbul airport": "LTFM", "shenzhen bao": "ZGSZ",
+             "jinnah": "OPKC", "gimhae": "RKPK", "incheon": "RKSI", "hartsfield": "KATL", "wellington intl": "NZWN",
+             "chaudhary charan": "VILK", "ben gurion": "LLBG", "los angeles international": "KLAX", "austin-bergstrom": "KAUS",
+             "chengdu shuangliu": "ZUUU", "kuala lumpur intl": "WMKK", "guangzhou baiyun": "ZGGG", "qingdao": "ZSQD",
+             "songshan": "RCSS", "taoyuan": "RCTP"}
 
 
 def find_icao(text):
@@ -73,6 +87,10 @@ def find_icao(text):
         m = rx.search(text or "")
         if m:
             return m.group(1)
+    low = (text or "").lower()
+    for name, code in NAME2ICAO.items():
+        if name in low:
+            return code
     return None
 
 
@@ -100,7 +118,7 @@ def rows_for(ev, city, d):
                     "unit": unit, "token0": toks[0], "won0": won0, "closed": closed, "volume": vol,
                     "start_ts": C.ts(m.get("startDate")) or C.ts(ev.get("startDate")),
                     "end_ts": C.ts(m.get("endDate")) or C.ts(ev.get("endDate")), "closed_ts": C.ts(m.get("closedTime")),
-                    "icao": find_icao(desc), "desc": desc[:260].replace("\n", " ")})
+                    "icao": find_icao(desc), "desc": desc[:900].replace("\n", " ")})
     return out
 
 
@@ -216,8 +234,10 @@ def main():
         C.log(f"{c}: {len(mk)} rangos en {mk['event_date'].nunique()} dias | resueltos {mk[mk['won0'].notna()]['event_date'].nunique()} | "
               f"icao={icao} ({icaos.to_dict()}) | unidades {units} | sin parsear {int(mk['kind'].isna().sum())} | "
               f"vol mediana/rango {mk['volume'].median():.0f}")
+        last = mk.sort_values("event_date").iloc[-1]
+        C.log(f"{c}: descripcion (ultimo evento): {last['desc']!r}")
         if not icao:
-            C.log(f"{c}: sin estacion; descripcion: {mk['desc'].iloc[0]!r}")
+            C.log(f"{c}: sin estacion")
             mk_all.append(mk)
             continue
         tz, lat, lon, nm = station_tz(icao)
