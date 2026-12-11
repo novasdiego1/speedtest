@@ -1,0 +1,33 @@
+08:10:15 autoprueba OK
+08:10:22 shard 2/4: ciudades candidatas 29; con mercados: ['london', 'miami', 'paris', 'ankara', 'madrid', 'tokyo', 'moscow', 'san-francisco', 'istanbul', 'taipei', 'shenzhen', 'karachi', 'busan', 'qingdao']
+08:10:24 london: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 2213
+08:10:24 london: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the London City Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically the"
+08:10:25 miami: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'F': 990} | sin parsear 0 | vol mediana/rango 1715
+08:10:25 miami: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Miami Intl Airport Station in degrees Fahrenheit on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically t"
+08:10:27 paris: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 2903
+08:10:27 paris: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Paris-Le Bourget Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specificall"
+08:10:28 ankara: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1266
+08:10:28 ankara: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Esenboğa Intl Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically t"
+08:10:30 madrid: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 2035
+08:10:30 madrid: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Adolfo Suárez Madrid-Barajas Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA,"
+08:10:32 tokyo: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 3359
+08:10:32 tokyo: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Tokyo Haneda Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically th"
+08:10:33 moscow: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1050
+08:10:33 moscow: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Vnukovo International Airport in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically t"
+08:10:35 san-francisco: 990 rangos en 90 dias | resueltos 87 | icao=None ({}) | unidades {'F': 990} | sin parsear 0 | vol mediana/rango 1872
+08:10:35 san-francisco: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the San Francisco International Airport Station in degrees Fahrenheit on 14 Sep '26.  The resolution source for this market will be information from NOA"
+08:10:36 istanbul: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1099
+08:10:36 istanbul: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Istanbul Airport in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically the highest re"
+08:10:38 taipei: 990 rangos en 90 dias | resueltos 88 | icao=RCSS ({'RCSS': 429}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1832
+08:10:39 taipei RCSS tz=Asia/Taipei: METAR IEM 4014 reportes, con temperatura 4014
+08:10:39 taipei: precios para 633 de 990 rangos
+08:11:01 taipei: acumulado 81829 puntos de precio
+08:11:03 shenzhen: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1679
+08:11:03 shenzhen: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Shenzhen Bao'an International Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA"
+08:11:05 karachi: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 751
+08:11:05 karachi: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Jinnah International Airport in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically th"
+08:11:06 busan: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1871
+08:11:06 busan: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Gimhae Intl Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically the"
+08:11:08 qingdao: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1085
+08:11:08 qingdao: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Qingdao Jiaodong International Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOA"
+08:11:08 LISTO
