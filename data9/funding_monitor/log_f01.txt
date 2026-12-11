@@ -1,0 +1,3 @@
+OK: autopruebas del monitor de funding
+13:15:46 2026-12-11: monedas con senal 20/20 | top sig7: BTC 8.3%, ETH 6.0%, LINK 5.6% | en cartera []
+18:55:46 tramo terminado
