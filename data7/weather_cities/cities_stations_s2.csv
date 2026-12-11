@@ -1,2 +1,15 @@
 city,icao,tz,lat,lon,name,units
+london,EGLC,Europe/London,51.50528,0.05528,London City,C
+miami,KMIA,America/New_York,25.78805,-80.31693,MIAMI INTL AIRPORT,F
+paris,LFPB,Europe/Paris,48.96722,2.42722,Paris,C
+ankara,LTAC,Europe/Istanbul,40.12808,32.99508,Ankara,C
+madrid,LEMD,Europe/Madrid,40.46667,-3.55556,Madrid,C
+tokyo,RJTT,Asia/Tokyo,35.55333,139.78111,Tokyo,C
+moscow,UUWW,Europe/Moscow,55.5915,37.2615,Moscow,C
+san-francisco,KSFO,America/Los_Angeles,37.61897,-122.37489,SAN FRANCISCO INTL,F
+istanbul,LTFM,Europe/Istanbul,41.2629,28.7413,Istanbul,C
 taipei,RCSS,Asia/Taipei,25.06944,121.55167,Taipei,C
+shenzhen,ZGSZ,Asia/Shanghai,22.63232493,113.8055854,Shenzhen,C
+karachi,OPKC,Asia/Karachi,24.84558,67.16137,Karachi,C
+busan,RKPK,Asia/Seoul,35.17953,128.93822,Busan,C
+qingdao,ZSQD,Asia/Shanghai,36.06667,120.33333,Qingdao,C
