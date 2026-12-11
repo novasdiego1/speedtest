@@ -123,6 +123,10 @@ def books(tokens):
     return res
 
 
+def best_bids(b):
+    return sorted(((float(x["price"]), float(x["size"])) for x in (b or {}).get("bids", [])), key=lambda z: -z[0])
+
+
 def best_ask(b):
     asks = sorted(((float(x["price"]), float(x["size"])) for x in (b or {}).get("asks", [])), key=lambda z: z[0])
     return asks
@@ -154,6 +158,11 @@ def main():
             C.log(f"eventos de hoy: {len(ev)} ciudades, {sum(len(e['brackets']) for e in ev.values())} rangos")
         mets = get_metars(sorted({e["icao"] for e in ev.values()}))
         dm = day_max(mets, ev)
+        if n == 0 and mets:
+            by = pd.Series([m.get("icaoId") for m in mets]).value_counts()
+            tt = [m.get("obsTime") for m in mets if m.get("obsTime")]
+            C.log(f"METAR: {len(by)} estaciones, obs por estación mediana {by.median():.0f} (min {by.min()}, max {by.max()}), "
+                  f"más antiguo hace {(time.time() - min(tt)) / 3600:.1f} h, tipos {pd.Series([str(m.get('metarType')) for m in mets]).value_counts().to_dict()}")
         dead = []
         for city, e in ev.items():
             M, tlast = dm.get(e["icao"], (None, 0))
@@ -162,24 +171,30 @@ def main():
             for kind, lo, hi, unit, tyes, tno, g in e["brackets"]:
                 if is_dead(kind, hi, unit, M):
                     dead.append((city, e["day"], g, M, tlast, tno, tyes))
-        bk = books([d[5] for d in dead]) if dead else {}
+        bk = books([d[5] for d in dead] + [d[6] for d in dead]) if dead else {}
         ts = int(time.time())
         cheap = 0
-        n_ok = sum(1 for d_ in dead if best_ask(bk.get(str(d_[5]))))
-        min_ask = min([best_ask(bk.get(str(d_[5])))[0][0] for d_ in dead if best_ask(bk.get(str(d_[5])))] or [float("nan")])
+        n_ok = sum(1 for d_ in dead if best_bids(bk.get(str(d_[6]))))
+        min_ask = max([best_bids(bk.get(str(d_[6])))[0][0] for d_ in dead if best_bids(bk.get(str(d_[6])))] or [float("nan")])
         for city, day, g, M, tlast, tno, tyes in dead:
+            bids = best_bids(bk.get(str(tyes)))
             asks = best_ask(bk.get(str(tno)))
-            a = asks[0] if asks else (None, 0)
-            if a[0] is not None and a[0] <= 0.99:
+            b = bids[0] if bids else (0.0, 0.0)
+            a = asks[0] if asks else (None, 0.0)
+            # costo efectivo de comprar "No": 1 - mejor compra de "Sí" (se cruza por complemento) o la mejor venta de "No"
+            c_yes = 1 - b[0] if bids else None
+            cost = min([x for x in (c_yes, a[0]) if x is not None] or [None]) if (c_yes is not None or a[0] is not None) else None
+            if cost is not None and cost <= 0.99:
                 cheap += 1
-                rows.append((ts, city, str(day), g, M, tlast, tno, a[0], a[1], ";".join(f"{p:.3f}x{s:.0f}" for p, s in asks[:4])))
+                rows.append((ts, city, str(day), g, M, tlast, tno, cost, b[0], b[1], a[0], a[1],
+                             ";".join(f"{p:.3f}x{sz:.0f}" for p, sz in bids[:4])))
         cyc.append((ts, len(ev), len(dead), cheap, len(mets), len(dm), n_ok, min_ask))
         n += 1
         if n % 20 == 1:
-            C.log(f"ciclo {n}: ciudades {len(ev)}, METAR {len(mets)} de {len(dm)} estaciones con M, rangos imposibles {len(dead)} (libro con ask: {n_ok}, ask mínimo {min_ask}), con ask<=0.99: {cheap}")
+            C.log(f"ciclo {n}: ciudades {len(ev)}, METAR {len(mets)} de {len(dm)} estaciones con M, rangos imposibles {len(dead)} (con compradores de Sí: {n_ok}, mejor compra de Sí {min_ask}), con costo del No <= 0.99: {cheap}")
             if n == 1 and dead:
                 d0 = dead[0]
-                C.log(f"ejemplo: {d0[0]} {d0[2]} M={d0[3]} libro No: {json.dumps(bk.get(str(d0[5])))[:400]}")
+                C.log(f"ejemplo: {d0[0]} {d0[2]} M={d0[3]} libro Sí: {json.dumps(bk.get(str(d0[6])))[:300]}")
         if n % 40 == 0:
             flush(o, rows, cyc, seg)
         time.sleep(max(1, CYCLE_S - (time.time() - t0)))
@@ -188,7 +203,7 @@ def main():
 
 
 def flush(o, rows, cyc, seg):
-    pd.DataFrame(rows, columns=["ts", "city", "day", "bracket", "M", "last_obs", "tok_no", "ask_no", "size_ask", "asks"]).to_csv(f"{o}/live_dead_s{seg}.csv.gz", index=False)
+    pd.DataFrame(rows, columns=["ts", "city", "day", "bracket", "M", "last_obs", "tok_no", "costo_no", "bid_si", "tam_bid_si", "ask_no", "tam_ask_no", "bids_si"]).to_csv(f"{o}/live_dead_s{seg}.csv.gz", index=False)
     pd.DataFrame(cyc, columns=["ts", "cities", "dead", "cheap", "metars", "stations_M", "books_with_ask", "min_ask"]).to_csv(f"{o}/live_dead_cycles_s{seg}.csv", index=False)
 
 
