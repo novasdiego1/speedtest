@@ -1,7 +1,7 @@
-08:40:08 autoprueba OK
-08:40:08 estaciones 47; duración 3.0 min
-08:40:08 eventos de hoy: 47 ciudades, 517 rangos
-08:40:13 METAR: 47 estaciones, obs por estación mediana 11 (min 4, max 14), más antiguo hace 5.3 h, tipos {'METAR': 383, 'SPECI': 17}
-08:40:13 ciclo 1: ciudades 47, METAR 400 de 44 estaciones con M, rangos imposibles 146 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
-08:40:13 ejemplo: nyc 39°F or below M=7 libro Sí: {"market": "0x020c612dd938639b3fd80c6c7204defc46000b00000000000000000000000000", "asset_id": "926498567413076512429825687955433471063381427630213582213176400186473185280", "timestamp": "1796978364231", "hash": "36e2ef3f6bf2055aa129545d906995685b83ffee", "bids": [], "asks": [{"price": "0.999", "size"
-08:43:08 LISTO: 4 ciclos, 0 filas
+08:44:25 autoprueba OK
+08:44:25 estaciones 47; duración 3.0 min
+08:44:26 eventos de hoy: 47 ciudades, 517 rangos
+08:44:29 METAR (aviationweather+IEM): 47 estaciones, obs por estación mediana 42 (min 31, max 47), más antiguo hace 32.7 h, tipos {'METAR': 1898, 'SPECI': 17}
+08:44:30 ciclo 1: ciudades 47, METAR 1915 de 44 estaciones con M, rangos imposibles 150 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
+08:44:30 ejemplo: nyc 39°F or below M=7 libro Sí: {"market": "0x020c612dd938639b3fd80c6c7204defc46000b00000000000000000000000000", "asset_id": "926498567413076512429825687955433471063381427630213582213176400186473185280", "timestamp": "1796978665241", "hash": "0dc0266c835738eb0d8f8621510ff67d3f2b35d0", "bids": [], "asks": [{"price": "0.999", "size"
+08:47:25 LISTO: 4 ciclos, 0 filas
