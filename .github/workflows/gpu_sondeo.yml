@@ -1,0 +1,31 @@
+name: gpu-sondeo
+on:
+  push:
+    branches: [pm-gpu-compute]
+    paths: ["collect6_gpu.py", ".github/workflows/gpu_sondeo.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  isd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas numpy
+      - run: timeout 15m python collect6_gpu.py 2>&1 | tee log_gpu.txt
+      - name: guardar
+        if: always()
+        run: |
+          mkdir -p data6/gpu
+          cp -r out/gpu/. data6/gpu/ 2>/dev/null || true
+          cp log_gpu.txt data6/gpu/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data6
+          git commit -m "datos gpu sondeo" || echo "sin cambios"
+          git pull --rebase origin pm-gpu-compute || true
+          git push origin HEAD:pm-gpu-compute
