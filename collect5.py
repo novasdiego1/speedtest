@@ -447,8 +447,7 @@ def main():
     om.to_csv(f"{o}/om_prev.csv.gz", index=False)
     me = job_metar()
     me.to_csv(f"{o}/lemd_metar.csv.gz", index=False)
-    isd = job_isd()
-    isd.to_csv(f"{o}/isd_lemd.csv.gz", index=False)
+    # ISD: lo baja collect5_isd.py (este job_isd daba KeyError 'TMP' con la URL vieja); ISD termina en 2025-08 y ya no se usa
     C.log(f"LISTO en {time.time() - t0:.0f}s")
 
 
