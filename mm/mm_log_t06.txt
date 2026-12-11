@@ -1,12 +1,21 @@
-23:33:24 ciclo 40 trades vistos 23 | cerca: recompensa $62.34, mtm $17.00 | lejos: recompensa $17.10, mtm $50.94
-00:03:24 ciclo 80 trades vistos 39 | cerca: recompensa $63.07, mtm $15.01 | lejos: recompensa $17.23, mtm $48.39
-00:33:24 ciclo 120 trades vistos 137 | cerca: recompensa $63.72, mtm $18.48 | lejos: recompensa $17.36, mtm $50.74
-01:03:24 ciclo 160 trades vistos 175 | cerca: recompensa $64.19, mtm $2.55 | lejos: recompensa $17.46, mtm $62.13
-01:33:24 ciclo 200 trades vistos 252 | cerca: recompensa $64.71, mtm $-11.51 | lejos: recompensa $17.56, mtm $30.02
-02:03:24 ciclo 240 trades vistos 306 | cerca: recompensa $65.10, mtm $-25.94 | lejos: recompensa $17.65, mtm $13.52
-02:33:24 ciclo 280 trades vistos 375 | cerca: recompensa $65.48, mtm $-5.81 | lejos: recompensa $17.74, mtm $32.77
-03:03:24 ciclo 320 trades vistos 431 | cerca: recompensa $66.05, mtm $13.62 | lejos: recompensa $17.88, mtm $51.52
-03:33:24 ciclo 360 trades vistos 513 | cerca: recompensa $66.59, mtm $17.65 | lejos: recompensa $18.01, mtm $55.02
-04:03:24 ciclo 400 trades vistos 521 | cerca: recompensa $67.00, mtm $9.65 | lejos: recompensa $18.09, mtm $51.02
-04:33:24 ciclo 440 trades vistos 545 | cerca: recompensa $67.38, mtm $9.08 | lejos: recompensa $18.16, mtm $51.02
-04:40:09 fin del tramo
+13:59:47 ciclo 40 trades vistos 85 | cerca: recompensa $174.99, mtm $-1159.67 | lejos: recompensa $43.43, mtm $-461.10 | freno: recompensa $26.62, mtm $11.86
+14:02:47 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.605-0.655)
+14:29:47 ciclo 80 trades vistos 205 | cerca: recompensa $175.79, mtm $-1169.83 | lejos: recompensa $43.54, mtm $-468.06 | freno: recompensa $27.17, mtm $20.88
+14:59:47 ciclo 120 trades vistos 266 | cerca: recompensa $176.54, mtm $-1160.29 | lejos: recompensa $43.64, mtm $-455.99 | freno: recompensa $27.71, mtm $20.68
+15:07:17 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.715-0.765)
+15:09:32 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.280-0.350)
+15:29:47 ciclo 160 trades vistos 363 | cerca: recompensa $177.39, mtm $-1145.96 | lejos: recompensa $43.78, mtm $-452.86 | freno: recompensa $28.33, mtm $25.98
+15:59:47 ciclo 200 trades vistos 380 | cerca: recompensa $177.89, mtm $-1148.40 | lejos: recompensa $43.89, mtm $-455.71 | freno: recompensa $28.83, mtm $24.73
+16:29:47 ciclo 240 trades vistos 421 | cerca: recompensa $178.45, mtm $-1134.60 | lejos: recompensa $44.01, mtm $-447.13 | freno: recompensa $29.49, mtm $34.93
+16:59:47 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.525-0.570)
+16:59:47 ciclo 280 trades vistos 448 | cerca: recompensa $178.92, mtm $-1137.77 | lejos: recompensa $44.10, mtm $-438.48 | freno: recompensa $30.06, mtm $32.99
+17:07:17 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.675-0.755)
+17:08:02 freno activado 2h: Will Anthropic's valuation hit (HIGH) $1.75T by De (medio 0.445-0.520)
+17:09:32 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.270-0.325)
+17:29:47 ciclo 320 trades vistos 514 | cerca: recompensa $179.91, mtm $-1165.48 | lejos: recompensa $44.30, mtm $-448.69 | freno: recompensa $30.49, mtm $24.38
+17:59:47 ciclo 360 trades vistos 597 | cerca: recompensa $180.79, mtm $-1163.59 | lejos: recompensa $44.41, mtm $-460.11 | freno: recompensa $30.83, mtm $26.75
+18:06:32 freno activado 2h: Will the average Ornn H100 rental price in Decembe (medio 0.225-0.285)
+18:29:47 ciclo 400 trades vistos 682 | cerca: recompensa $181.71, mtm $-1149.75 | lejos: recompensa $44.57, mtm $-431.00 | freno: recompensa $31.21, mtm $40.77
+18:59:47 ciclo 440 trades vistos 764 | cerca: recompensa $182.71, mtm $-1131.76 | lejos: recompensa $44.74, mtm $-425.63 | freno: recompensa $31.50, mtm $50.82
+19:03:32 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.470-0.570)
+19:06:31 fin del tramo
