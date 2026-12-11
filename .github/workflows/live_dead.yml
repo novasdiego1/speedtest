@@ -1,0 +1,32 @@
+name: registrador-rangos-imposibles
+on:
+  push:
+    branches: [pm-weather-cities]
+    paths: ["live_dead_recorder.py", "live_dead_minutes.txt", ".github/workflows/live_dead.yml"]
+permissions:
+  contents: write
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas numpy
+      - name: registrar en tramos de hasta 55 min y guardar tras cada uno
+        run: |
+          TOTAL=$(cat live_dead_minutes.txt)
+          DONE=0; SEG=0
+          while [ "$DONE" -lt "$TOTAL" ]; do
+            LEFT=$((TOTAL-DONE)); STEP=$((LEFT<55?LEFT:55))
+            timeout $((STEP*60+300)) python live_dead_recorder.py $STEP $SEG 2>&1 | tee -a log_live_dead.txt || true
+            mkdir -p data8/live_dead
+            cp out/live_dead/* data8/live_dead/ 2>/dev/null || true
+            cp log_live_dead.txt data8/live_dead/ || true
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A data8; git commit -m "registrador tramo $SEG" || true
+            for i in 1 2 3 4 5; do git pull --rebase origin pm-weather-cities && git push origin HEAD:pm-weather-cities && break; sleep 7; done
+            DONE=$((DONE+STEP)); SEG=$((SEG+1))
+          done
