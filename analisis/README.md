@@ -43,6 +43,7 @@ python w1_weather_madrid.py ../data5/weather_madrid   # datos: collect5.py en Gi
 | w3b | Rangos imposibles/seguros por METAR en 48 ciudades de Polymarket (`w3b_cities.py`; datos en `data7/`) | Pasa la regla escrita (330 compras, 50 días, +49%, t=4.3) pero es artefacto: 93% de las señales desaparecen en el siguiente punto de precio. Con precios de 5 min (desde 13-oct) da +1.5% por compra, t=0.2; comprando en el siguiente punto, -22% (t=-1.2). Sin edge ejecutable |
 | f1 | Carry de funding delta-neutral (spot largo + perp corto) en Hyperliquid, 20 monedas, 2023-2026 (`f1_funding_carry.py`) | Funding medio del conjunto: 67% (2023), 26% (2024), 6% (2025), 2.5% (2026). Train 20% APR sobre capital, validación 3%, holdout 0.9%. El carry murió con el régimen; no alcanza hoy. Útil como alerta si el funding vuelve a >20% |
 | s1 | Suma de probabilidades de los rangos de un evento de Madrid (negRisk) | Mediana +0.4c a +1.1c sobre 1; desvíos de ±20-30c son precios viejos, no ejecutables. Sin libro de órdenes no se puede probar |
+| live_dead | Registrador en vivo (solo lectura) de libros de órdenes de rangos imposibles, 47 ciudades (`../live_dead_recorder.py`, `live_dead_report.py`; datos en `data8/`) | Primera hora (08:50-09:43 UTC): 150-165 rangos imposibles por ciclo y NINGUNO con compradores de Sí en el libro. El resultado final de la corrida de 5.5 h se agrega al terminar |
 
 Errores encontrados y corregidos: precios viejos de Polymarket, retornos logarítmicos en shorts,
 y los puntos horarios de Polymarket vienen al inicio de la hora (no al final).
