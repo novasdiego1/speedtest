@@ -94,8 +94,70 @@ def probe_poly(o):
             C.log(f"   {m.get('question')} | precios={m.get('outcomePrices')} | mejor compra={m.get('bestBid')} venta={m.get('bestAsk')} | vol={m.get('volume')}")
 
 
+PH = "https://data-api.polymarket.com/v2/prices-history"
+
+
+def ornn_history(o):
+    """Historial diario publico (3 meses) que usa la propia pagina data.ornn.com, sin clave."""
+    out = {}
+    for g in ["H100 SXM", "H200", "B200", "B300", "A100 SXM4", "RTX 5090", "RTX PRO 6000 WS"]:
+        url = "https://data.ornn.com/api/public-index/gpu/" + g.replace(" ", "%20") + "/index-history"
+        r = get(url)
+        if r is None:
+            continue
+        C.log(f"ORNN historial {g}: HTTP {r.status_code} bytes={len(r.text)} inicio={r.text[:260]!r}")
+        if r.status_code == 200:
+            try:
+                out[g] = r.json()
+            except Exception:  # noqa: BLE001
+                out[g] = r.text[:100000]
+        time.sleep(1)
+    json.dump(out, open(f"{o}/ornn_history.json", "w"))
+
+
+def poly_ladder_history(o):
+    """Precio (serie v2) de cada umbral del promedio de diciembre H100/B200/H200, desde que abrieron."""
+    try:
+        evs = json.load(open(f"{o}/poly_gpu_events.json"))
+    except Exception:  # noqa: BLE001
+        return
+    rows = []
+    for slug in ("h100-average-rental-price-in-december-2026", "b200-average-rental-price-in-december-2026", "h200-average-rental-price-in-december-2026",
+                 "h100-average-rental-price-in-january-2027"):
+        e = evs.get(slug)
+        if not e:
+            continue
+        for m in e.get("markets", []):
+            try:
+                tok = json.loads(m["clobTokenIds"])[0]
+            except Exception:  # noqa: BLE001
+                continue
+            start = int(time.time()) - 25 * 86400
+            cur = None
+            for _ in range(20):
+                params = {"token_id": tok, "start": start, "end": int(time.time()), "limit": 10000, "bucket_seconds": 1800}
+                if cur:
+                    params["cursor"] = cur
+                r = get(PH, params=params)
+                if r is None or r.status_code != 200:
+                    C.log(f"PH {slug} {m.get('question')[-30:]}: HTTP {None if r is None else r.status_code} {None if r is None else r.text[:120]!r}")
+                    break
+                js = r.json()
+                for x in js.get("data", []):
+                    rows.append((slug, m.get("question"), tok, x["timestamp"], x["price"], x.get("resolution_seconds")))
+                cur = (js.get("pagination") or {}).get("next_cursor")
+                if not (js.get("pagination") or {}).get("has_more") or not cur:
+                    break
+            time.sleep(0.3)
+    import pandas as pd
+    df = pd.DataFrame(rows, columns=["slug", "question", "token", "t", "p", "res"])
+    df.to_csv(f"{o}/poly_ladder_prices.csv.gz", index=False)
+    C.log(f"PH escalera: {len(df)} puntos, {df['token'].nunique() if len(df) else 0} tokens")
+
+
 if __name__ == "__main__":
     o = C.out("gpu")
     probe_poly(o)
-    probe_ornn(o)
+    ornn_history(o)
+    poly_ladder_history(o)
     C.log("LISTO")
