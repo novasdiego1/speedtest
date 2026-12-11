@@ -1,0 +1,25 @@
+08:10:17 autoprueba OK
+08:10:24 shard 3/4: ciudades candidatas 29; con mercados: ['seoul', 'atlanta', 'wellington', 'lucknow', 'tel-aviv', 'hong-kong', 'los-angeles', 'austin', 'chengdu', 'kuala-lumpur', 'guangzhou']
+08:10:25 seoul: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 3619
+08:10:25 seoul: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Incheon Intl Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically th"
+08:10:26 atlanta: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'F': 990} | sin parsear 0 | vol mediana/rango 1515
+08:10:26 atlanta: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Hartsfield-Jackson International Airport Station in degrees Fahrenheit on 14 Sep '26.  The resolution source for this market will be information fro"
+08:10:28 wellington: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 2214
+08:10:28 wellington: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Wellington Intl Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically"
+08:10:29 lucknow: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 905
+08:10:29 lucknow: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Chaudhary Charan Singh Intl Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, "
+08:10:30 tel-aviv: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1111
+08:10:30 tel-aviv: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Ben Gurion International Airport in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specificall"
+08:10:31 hong-kong: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 3265
+08:10:31 hong-kong: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by the Hong Kong Observatory in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from the Hong Kong Observatory, specifica"
+08:10:33 los-angeles: 990 rangos en 90 dias | resueltos 87 | icao=None ({}) | unidades {'F': 990} | sin parsear 0 | vol mediana/rango 1695
+08:10:33 los-angeles: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Los Angeles International Airport Station in degrees Fahrenheit on 14 Sep '26.  The resolution source for this market will be information from NOAA,"
+08:10:34 austin: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'F': 990} | sin parsear 0 | vol mediana/rango 1277
+08:10:34 austin: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Austin-Bergstrom International Airport Station in degrees Fahrenheit on 14 Sep '26.  The resolution source for this market will be information from "
+08:10:35 chengdu: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 2145
+08:10:35 chengdu: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Chengdu Shuangliu International Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NO"
+08:10:37 kuala-lumpur: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1186
+08:10:37 kuala-lumpur: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Kuala Lumpur Intl Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifical"
+08:10:38 guangzhou: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1925
+08:10:38 guangzhou: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Guangzhou Baiyun International Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOA"
+08:10:38 LISTO
