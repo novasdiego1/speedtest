@@ -35,8 +35,11 @@ MONTHS = ["january", "february", "march", "april", "may", "june", "july", "augus
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 
 
+_ERRS = {"n": 0}
+
+
 def get_json(url, params=None, tries=6, label=""):
-    """Como C.get pero deja ver por que fallo (Open-Meteo explica el 400)."""
+    """Como C.get pero deja ver por que fallo (Open-Meteo explica el 400). Solo registra los primeros 25 errores."""
     last = None
     for i in range(tries):
         try:
@@ -52,7 +55,9 @@ def get_json(url, params=None, tries=6, label=""):
             except Exception:  # noqa: BLE001
                 js = None
             if r.status_code >= 400:
-                C.log(f"{label} HTTP {r.status_code}: {str(js)[:200]}")
+                _ERRS["n"] += 1
+                if _ERRS["n"] <= 25:
+                    C.log(f"{label} HTTP {r.status_code}: {str(js if js is not None else r.text)[:200]}")
                 return None
             return js
         except Exception as e:  # noqa: BLE001
@@ -157,8 +162,59 @@ def window(r):
     return start, end
 
 
+VARIANTS = ["ts60", "ts10", "ts", "max60", "all60"]
+
+
+def hist_params(variant, tok, s, e):
+    p = {"market": tok}
+    if variant.startswith("ts"):
+        p.update({"startTs": int(s), "endTs": int(e)})
+        f = {"ts60": 60, "ts10": 10}.get(variant)
+        if f:
+            p["fidelity"] = f
+    else:
+        p.update({"interval": "max" if variant == "max60" else "all", "fidelity": 60})
+    return p
+
+
+def probe_history(mk):
+    """El historial de precios vino vacio en la primera corrida: prueba formatos y devuelve el primero que sirve."""
+    c = mk[mk["won0"].notna() & (mk["volume"] > 5000)].sort_values("event_date")
+    for r in (c.iloc[-1], c.iloc[len(c) // 2]) if len(c) > 1 else ():
+        s, e = window(next(pd.DataFrame([r]).itertuples()))
+        for v in VARIANTS:
+            try:
+                resp = C.S.get(f"{C.CLOB}/prices-history", params=hist_params(v, r["token0"], s, e), timeout=60)
+                js = resp.json() if resp.status_code == 200 else None
+                n = len((js or {}).get("history") or [])
+                C.log(f"probe {r['event_date']} {v}: HTTP {resp.status_code} puntos={n} cuerpo={resp.text[:160]!r}")
+                if n >= 3:
+                    return v
+            except Exception as ex:  # noqa: BLE001
+                C.log(f"probe {v} error {ex}")
+    return None
+
+
 def job_prices(mk):
-    px = C.fetch_histories(mk, window, "precios clima")
+    v = probe_history(mk)
+    if v is None:
+        C.log("ATENCION: ningun formato devolvio historial de precios")
+        return pd.DataFrame(columns=["token", "t", "p"])
+    C.log(f"formato de historial elegido: {v}")
+
+    def one(r):
+        s, e = window(r)
+        js = get_json(f"{C.CLOB}/prices-history", hist_params(v, r.token0, s, e), tries=4, label="clob")
+        return [(r.token0, int(x["t"]), float(x["p"])) for x in (js or {}).get("history") or []]
+
+    recs, done = [], 0
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for part in ex.map(one, list(mk.itertuples())):
+            recs += part
+            done += 1
+            if done % 500 == 0:
+                C.log(f"precios clima: {done}/{len(mk)} historiales, {len(recs)} puntos")
+    px = pd.DataFrame(recs, columns=["token", "t", "p"])
     C.log(f"precios: {len(px)} puntos en {px['token'].nunique() if len(px) else 0} tokens")
     return px
 
