@@ -1,6 +1,6 @@
-08:30:08 autoprueba OK
-08:30:08 estaciones 47; duración 4.0 min
-08:30:09 eventos de hoy: 47 ciudades, 517 rangos
-08:30:09 aviationweather HTTP 502 '<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>Micr'
-08:30:14 ciclo 1: ciudades 47, METAR 400, rangos imposibles 146, con ask<=0.99: 0
-08:34:38 LISTO: 6 ciclos, 0 filas
+08:35:43 autoprueba OK
+08:35:43 estaciones 47; duración 3.0 min
+08:35:43 eventos de hoy: 47 ciudades, 517 rangos
+08:35:52 ciclo 1: ciudades 47, METAR 400 de 44 estaciones con M, rangos imposibles 146 (libro con ask: 0, ask mínimo nan), con ask<=0.99: 0
+08:35:52 ejemplo: nyc 39°F or below M=7 libro No: {"market": "0x020c612dd938639b3fd80c6c7204defc46000b00000000000000000000000000", "asset_id": "926498567413076512429825687955433471063381427630213582213176400186473185281", "timestamp": "1796978133210", "hash": "606d0f488647ddd0a70f370a3a8b16ee5583c193", "bids": [{"price": "0.001", "size": "35030"}, {"price": "0.002", "size": "3500"}, {"price": "0.006", "size": "2333.32"}, {"price": "0.007", "size"
+08:38:43 LISTO: 4 ciclos, 0 filas
