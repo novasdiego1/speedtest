@@ -10,8 +10,9 @@ REGLAS FIJADAS ANTES DE VER RESULTADOS (no se tocan después):
   - Pronóstico: media de ECMWF IFS, GFS e ICON de la corrida de hace 1 día (L1) o 2 días (L2), Open-Meteo
     Previous Runs, máximo de las 08-17 UTC (así solo usa corridas ya publicadas al momento de decidir).
   - Momento de decidir: L1 = 21:00 UTC del día anterior; L2 = 21:00 UTC de dos días antes.
-    Precio = último punto de la API v2 de Polymarket cuyo intervalo YA TERMINÓ (t + resolución <= momento), máx 3 h de antigüedad
-    medida desde el fin del intervalo (el endpoint viejo fue retirado; la nueva serie sella cada punto al inicio de su bucket).
+    Precio = último punto de la API v2 de Polymarket cuyo intervalo YA TERMINÓ (t + resolución <= momento) y cuyo sello
+    (inicio del bucket) tiene a lo sumo 3 h de antigüedad. El endpoint viejo fue retirado; la serie nueva sella cada punto al
+    INICIO del bucket y su precio coincide con el de la serie de 1 minuto en ese instante (verificado en 3 800 buckets recientes).
     Rangos o suma de precios raros -> se descarta el día.
   - Distribución: Normal(media + sesgo, sigma) con continuidad por rango. Sesgo y sigma de los últimos 60 días
     con verdad conocida en ese momento (mín 30 días; sigma >= 0.8). Nada del futuro.
@@ -148,16 +149,22 @@ def price_lookup(px):
     px = px.dropna(subset=["p"]).copy()
     px["te"] = px["t"] + px["res"].fillna(0).clip(lower=0)
     px = px.sort_values(["token", "te"])
-    return {tok: (g["te"].values, g["p"].values) for tok, g in px.groupby("token")}
+    return {tok: (g["te"].values, g["t"].values, g["p"].values) for tok, g in px.groupby("token")}
+
+
+def price_find(lk, tok, s):
+    """(precio, antigüedad en s) del último punto cuyo intervalo terminó <= s; NaN si no hay o su sello tiene más de 3 h."""
+    if tok not in lk:
+        return np.nan, np.nan
+    te, t, p = lk[tok]
+    i = np.searchsorted(te, s + TOL, side="right") - 1
+    if i < 0 or s - t[i] > STALE:
+        return np.nan, np.nan
+    return p[i], s - t[i]
 
 
 def price_at(lk, tok, s):
-    """Último punto cuyo intervalo terminó <= s (sin tolerancia: la API v2 sella en múltiplos exactos). Si terminó hace más de 3 h, está viejo."""
-    if tok not in lk:
-        return np.nan
-    t, p = lk[tok]
-    i = np.searchsorted(t, s + TOL, side="right") - 1
-    return p[i] if i >= 0 and s - t[i] <= STALE else np.nan
+    return price_find(lk, tok, s)[0]
 
 
 def build_table(ev, lk, fb, y):
@@ -176,14 +183,15 @@ def build_table(ev, lk, fb, y):
                 continue
             bias, sigma = cal
             s = int((day.tz_localize("UTC") - pd.Timedelta(days=lead) + pd.Timedelta(hours=S_HOUR)).timestamp())
-            q = np.array([price_at(lk, t, s) for t in g["token0"]])
+            qa = np.array([price_find(lk, t, s) for t in g["token0"]])
+            q, age = qa[:, 0], qa[:, 1]
             if np.isnan(q).any() or not 0.85 <= q.sum() <= 1.25:
                 skipped["precios"] += 1
                 continue
             p = probs(g["kind"].values, g["k"].values, f + bias, sigma)
             rows.append(pd.DataFrame({"day": day, "lead": name, "S": s, "token": g["token0"].values, "kind": g["kind"].values,
                                       "k": g["k"].values, "p": p, "q": q, "won0": g["won0"].values.astype(int),
-                                      "mu": f + bias, "sigma": sigma, "vol": g["volume"].values}))
+                                      "mu": f + bias, "sigma": sigma, "vol": g["volume"].values, "age": age.max()}))
     B = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
     return B, skipped
 
@@ -235,7 +243,7 @@ def diagnostics(B):
         qn = (g["q"] / g["q"].sum()).values
         w = g["won0"].values == 1
         p = g["p"].values
-        rows.append({"lead": lead, "day": day, "S": g["S"].iloc[0],
+        rows.append({"lead": lead, "day": day, "S": g["S"].iloc[0], "fino": g["age"].iloc[0] <= H,
                      "ll_model": -np.log(np.clip(p[w][0], 1e-4, 1)), "ll_mkt": -np.log(np.clip(qn[w][0], 1e-4, 1)),
                      "tv": 0.5 * np.abs(p - qn).sum(), "hit_model": int(p.argmax() == w.argmax()),
                      "hit_mkt": int(qn.argmax() == w.argmax())})
@@ -246,14 +254,17 @@ def diagnostics(B):
             continue
         sp = splits(e["S"].values)
         for part in ("train", "val"):
-            s = e[sp[part]]
-            if s.empty:
-                continue
-            d = s["ll_mkt"] - s["ll_model"]  # >0: el modelo asigna más probabilidad al rango que ganó
-            st = cluster_stats(d, s["day"].dt.strftime("%Y-%m-%d"))
-            print(f"  {lead} {part:5s} días={len(s):3d} | log-loss modelo {s['ll_model'].mean():.3f} vs mercado {s['ll_mkt'].mean():.3f} "
-                  f"| ventaja del modelo {st['mean']:+.3f} (t={st['t']:.2f}) | distancia modelo-mercado {s['tv'].mean():.3f} "
-                  f"| acierta el rango top: modelo {s['hit_model'].mean():.2f} mercado {s['hit_mkt'].mean():.2f}")
+            for reg, name in ((None, "todo"), (True, "fino"), (False, "grueso")):
+                s = e[sp[part]]
+                if reg is not None:
+                    s = s[s["fino"] == reg]
+                if s.empty:
+                    continue
+                d = s["ll_mkt"] - s["ll_model"]  # >0: el modelo asigna más probabilidad al rango que ganó
+                st = cluster_stats(d, s["day"].dt.strftime("%Y-%m-%d"))
+                print(f"  {lead} {part:5s} {name:6s} días={len(s):3d} | log-loss modelo {s['ll_model'].mean():.3f} vs mercado {s['ll_mkt'].mean():.3f} "
+                      f"| ventaja del modelo {st['mean']:+.3f} (t={st['t']:.2f}) | distancia modelo-mercado {s['tv'].mean():.3f} "
+                      f"| acierta el rango top: modelo {s['hit_model'].mean():.2f} mercado {s['hit_mkt'].mean():.2f}")
 
 
 def calibration_table(B):

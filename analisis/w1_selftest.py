@@ -111,14 +111,16 @@ def test_no_future():
     bad2 = pairs.copy()
     bad2.loc[idx[78], "y"] += 50          # día D-2: sí se conoce
     assert W.calibrate(bad2, day, 2) != base
-    # precio: cada punto describe [t, t+res]; un bucket que cierra DESPUES de decidir no puede usarse; un punto viejo (>3 h) se descarta
+    # precio: cada punto describe [t, t+res]; un bucket que cierra DESPUES de decidir no puede usarse; el sello (inicio) no puede tener >3 h
     s = (1_800_000_000 // 86400) * 86400 + 21 * 3600
     px = pd.DataFrame({"token": ["a"] * 3, "t": [s - 6 * 3600, s - 3 * 3600, s], "p": [0.1, 0.2, 0.9], "res": [10800] * 3})
     lk = W.price_lookup(px)
-    assert W.price_at(lk, "a", s) == 0.2, "debe usar el bucket que cierra justo al decidir"
-    assert W.price_at(lk, "a", s - 100) == 0.1, "el bucket que cierra a las 21:00 no se conoce a las 20:58"
-    assert W.price_at(lk, "a", s + 5 * 3600) == 0.9 and np.isnan(W.price_at(lk, "a", s + 7 * 3600)), "mas de 3 h desde el cierre = viejo"
+    assert W.price_at(lk, "a", s) == 0.2, "debe usar el bucket [s-3h, s) que cierra justo al decidir"
+    assert np.isnan(W.price_at(lk, "a", s - 100)), "a las 20:58 el bucket [15:00,18:00) ya tiene sello de >3 h y el de [18:00,21:00) no termino"
+    assert np.isnan(W.price_at(lk, "a", s + 3600)), "una hora despues, el sello del bucket usable (18:00) ya tiene 4 h"
     assert np.isnan(W.price_at(lk, "a", s - 10 * 3600)) and np.isnan(W.price_at(lk, "zz", s))
+    px5 = pd.DataFrame({"token": ["c"] * 3, "t": [s - 600, s - 300, s], "p": [0.30, 0.35, 0.99], "res": [300] * 3})
+    assert W.price_at(W.price_lookup(px5), "c", s) == 0.35 and W.price_find(W.price_lookup(px5), "c", s)[1] == 300
     px0 = pd.DataFrame({"token": ["b"] * 2, "t": [s - 3600, s + 60], "p": [0.4, 0.8], "res": [0, 0]})   # operaciones reales (res=0)
     assert W.price_at(W.price_lookup(px0), "b", s) == 0.4
     # probabilidades: suman 1
