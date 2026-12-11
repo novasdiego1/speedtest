@@ -1,0 +1,2161 @@
+name: alerta-funding
+on:
+  push:
+    branches: [pm-funding-alert]
+    paths: ["funding_monitor.py", ".github/workflows/funding_alert.yml"]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: funding-alert
+  cancel-in-progress: false
+jobs:
+  f01:
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f01.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f01.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 1" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f02:
+    needs: f01
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f02.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f02.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 2" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f03:
+    needs: f02
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f03.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f03.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 3" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f04:
+    needs: f03
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f04.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f04.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 4" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f05:
+    needs: f04
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f05.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f05.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 5" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f06:
+    needs: f05
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f06.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f06.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 6" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f07:
+    needs: f06
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f07.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f07.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 7" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f08:
+    needs: f07
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f08.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f08.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 8" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f09:
+    needs: f08
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f09.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f09.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 9" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f10:
+    needs: f09
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f10.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f10.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 10" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f11:
+    needs: f10
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f11.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f11.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 11" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f12:
+    needs: f11
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f12.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f12.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 12" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f13:
+    needs: f12
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f13.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f13.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 13" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f14:
+    needs: f13
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f14.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f14.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 14" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f15:
+    needs: f14
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f15.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f15.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 15" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f16:
+    needs: f15
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f16.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f16.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 16" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f17:
+    needs: f16
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f17.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f17.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 17" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f18:
+    needs: f17
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f18.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f18.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 18" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f19:
+    needs: f18
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f19.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f19.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 19" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f20:
+    needs: f19
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f20.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f20.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 20" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f21:
+    needs: f20
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f21.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f21.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 21" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f22:
+    needs: f21
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f22.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f22.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 22" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f23:
+    needs: f22
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f23.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f23.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 23" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f24:
+    needs: f23
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f24.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f24.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 24" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f25:
+    needs: f24
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f25.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f25.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 25" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f26:
+    needs: f25
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f26.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f26.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 26" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f27:
+    needs: f26
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f27.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f27.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 27" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f28:
+    needs: f27
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f28.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f28.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 28" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f29:
+    needs: f28
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f29.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f29.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 29" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f30:
+    needs: f29
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f30.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f30.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 30" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f31:
+    needs: f30
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f31.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f31.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 31" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f32:
+    needs: f31
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f32.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f32.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 32" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f33:
+    needs: f32
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f33.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f33.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 33" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f34:
+    needs: f33
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f34.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f34.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 34" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f35:
+    needs: f34
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f35.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f35.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 35" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f36:
+    needs: f35
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f36.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f36.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 36" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f37:
+    needs: f36
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f37.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f37.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 37" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f38:
+    needs: f37
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f38.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f38.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 38" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f39:
+    needs: f38
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f39.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f39.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 39" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f40:
+    needs: f39
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f40.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f40.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 40" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f41:
+    needs: f40
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f41.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f41.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 41" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f42:
+    needs: f41
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f42.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f42.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 42" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f43:
+    needs: f42
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f43.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f43.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 43" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f44:
+    needs: f43
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f44.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f44.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 44" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f45:
+    needs: f44
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f45.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f45.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 45" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f46:
+    needs: f45
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f46.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f46.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 46" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f47:
+    needs: f46
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f47.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f47.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 47" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f48:
+    needs: f47
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f48.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f48.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 48" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f49:
+    needs: f48
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f49.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f49.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 49" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f50:
+    needs: f49
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f50.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f50.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 50" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f51:
+    needs: f50
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f51.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f51.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 51" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f52:
+    needs: f51
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f52.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f52.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 52" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f53:
+    needs: f52
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f53.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f53.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 53" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f54:
+    needs: f53
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f54.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f54.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 54" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f55:
+    needs: f54
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f55.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f55.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 55" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f56:
+    needs: f55
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f56.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f56.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 56" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f57:
+    needs: f56
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f57.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f57.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 57" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f58:
+    needs: f57
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f58.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f58.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 58" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f59:
+    needs: f58
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f59.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f59.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 59" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f60:
+    needs: f59
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f60.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f60.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 60" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f61:
+    needs: f60
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f61.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f61.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 61" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f62:
+    needs: f61
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f62.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f62.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 62" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f63:
+    needs: f62
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f63.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f63.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 63" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f64:
+    needs: f63
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f64.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f64.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 64" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f65:
+    needs: f64
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f65.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f65.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 65" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f66:
+    needs: f65
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f66.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f66.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 66" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f67:
+    needs: f66
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f67.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f67.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 67" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f68:
+    needs: f67
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f68.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f68.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 68" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f69:
+    needs: f68
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f69.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f69.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 69" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f70:
+    needs: f69
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f70.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f70.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 70" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f71:
+    needs: f70
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f71.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f71.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 71" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f72:
+    needs: f71
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f72.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f72.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 72" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f73:
+    needs: f72
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f73.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f73.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 73" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f74:
+    needs: f73
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f74.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f74.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 74" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f75:
+    needs: f74
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f75.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f75.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 75" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f76:
+    needs: f75
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f76.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f76.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 76" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f77:
+    needs: f76
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f77.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f77.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 77" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f78:
+    needs: f77
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f78.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f78.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 78" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f79:
+    needs: f78
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f79.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f79.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 79" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f80:
+    needs: f79
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f80.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f80.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 80" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f81:
+    needs: f80
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f81.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f81.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 81" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f82:
+    needs: f81
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f82.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f82.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 82" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f83:
+    needs: f82
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f83.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f83.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 83" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f84:
+    needs: f83
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f84.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f84.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 84" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f85:
+    needs: f84
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f85.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f85.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 85" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
+  f86:
+    needs: f85
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-funding-alert
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python funding_monitor.py --hours 5.6 2>&1 | tee -a log_f86.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data9/funding_monitor && mv log_f86.txt data9/funding_monitor/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data9
+          git commit -m "monitor de funding: tramo 86" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-funding-alert && git push origin HEAD:pm-funding-alert && break; sleep 10; done
