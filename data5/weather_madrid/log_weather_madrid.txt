@@ -1,27 +1,104 @@
-07:22:42 mercados: 2970 rangos en 270 dias | resueltos: 267 dias | primer dia 2026-03-16 ultimo 2026-12-13
-07:22:42 fuente de resolucion (por rango): {'wunderground': 1738, '': 660, 'metar': 572} | sin parsear: 0
-07:22:43 probe 2026-12-10 ts60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 probe 2026-12-10 ts10: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 probe 2026-12-10 ts: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 probe 2026-12-10 max60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 probe 2026-12-10 all60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 probe 2026-07-01 ts60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 probe 2026-07-01 ts10: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 probe 2026-07-01 ts: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 probe 2026-07-01 max60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 probe 2026-07-01 all60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
-07:22:43 ATENCION: ningun formato devolvio historial de precios
-07:22:47 open-meteo ecmwf_ifs025: 25872 horas | con datos {'prev1': 25056, 'prev2': 25032, 'prev3': 25008} | primer dato {'prev1': '2024-02-04', 'prev2': '2024-02-05'}
-07:22:51 open-meteo gfs_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
-07:22:55 open-meteo icon_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
-07:23:01 open-meteo meteofrance_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
-07:23:05 open-meteo ukmo_seamless: 25872 horas | con datos {'prev1': 16145, 'prev2': 17914, 'prev3': 17107} | primer dato {'prev1': '2024-08-08', 'prev2': '2024-08-07'}
-07:23:09 open-meteo gem_seamless: 25872 horas | con datos {'prev1': 25311, 'prev2': 25404, 'prev3': 25263} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
-07:23:12 open-meteo jma_seamless: 25872 horas | con datos {'prev1': 25872, 'prev2': 25872, 'prev3': 25554} | primer dato {'prev1': '2024-01-01', 'prev2': '2024-01-01'}
-07:23:16 open-meteo ecmwf_aifs025_single: 25872 horas | con datos {'prev1': 15936, 'prev2': 15912, 'prev3': 15888} | primer dato {'prev1': '2025-02-18', 'prev2': '2025-02-19'}
-07:23:19 IEM 2024: 8784 reportes, con temperatura 8784
-07:23:19 IEM 2025 HTTP 429
-07:23:24 IEM 2025: 8761 reportes, con temperatura 8761
-07:23:24 IEM 2026 HTTP 429
-07:23:30 IEM 2026: 8267 reportes, con temperatura 8267
-07:23:30 LISTO en 55s
+07:27:45 mercados: 2970 rangos en 270 dias | resueltos: 267 dias | primer dia 2026-03-16 ultimo 2026-12-13
+07:27:45 fuente de resolucion (por rango): {'wunderground': 1738, '': 660, 'metar': 572} | sin parsear: 0
+07:27:45 probe reciente 2026-12-08 k=12 vol=11003 defecto: HTTP 200 798 pts, resoluciones={300: 796, 0: 2}, 12-06 05:10 -> 12-08 23:26
+07:27:45 probe reciente 2026-12-08 k=12 vol=11003 bucket 60: HTTP 200 3882 pts, resoluciones={60: 3880, 0: 2}, 12-06 05:13 -> 12-08 23:26
+07:27:45 probe reciente 2026-12-08 k=12 vol=11003 bucket 300: HTTP 200 798 pts, resoluciones={300: 796, 0: 2}, 12-06 05:10 -> 12-08 23:26
+07:27:46 probe reciente 2026-12-08 k=12 vol=11003 bucket 1800: HTTP 200 135 pts, resoluciones={1800: 133, 0: 2}, 12-06 05:00 -> 12-08 23:26
+07:27:46 probe reciente 2026-12-08 k=12 vol=11003 bucket 10800: HTTP 200 25 pts, resoluciones={10800: 23, 0: 2}, 12-06 03:00 -> 12-08 23:26
+07:27:46 probe reciente 2026-12-08 k=12 vol=11003 interval=max: HTTP 200 8 pts, resoluciones={43200: 6, 0: 2}, 12-06 00:00 -> 12-08 23:26
+07:27:46 probe reciente 2026-12-08 as_of L1 S=12-07 21:00: HTTP 200 -> t=12-07 20:59 p=0.295 res=0
+07:27:47 probe reciente 2026-12-08 as_of L2 S=12-06 21:00: HTTP 200 -> t=12-06 21:00 p=0.22 res=0
+07:27:47 probe reciente 2026-12-07 k=14 vol=9481 defecto: HTTP 200 803 pts, resoluciones={300: 801, 0: 2}, 12-05 05:10 -> 12-07 23:51
+07:27:47 probe reciente 2026-12-07 k=14 vol=9481 bucket 60: HTTP 200 3942 pts, resoluciones={60: 3940, 0: 2}, 12-05 05:13 -> 12-07 23:51
+07:27:48 probe reciente 2026-12-07 k=14 vol=9481 bucket 300: HTTP 200 803 pts, resoluciones={300: 801, 0: 2}, 12-05 05:10 -> 12-07 23:51
+07:27:48 probe reciente 2026-12-07 k=14 vol=9481 bucket 1800: HTTP 200 136 pts, resoluciones={1800: 134, 0: 2}, 12-05 05:00 -> 12-07 23:51
+07:27:48 probe reciente 2026-12-07 k=14 vol=9481 bucket 10800: HTTP 200 25 pts, resoluciones={10800: 23, 0: 2}, 12-05 03:00 -> 12-07 23:51
+07:27:48 probe reciente 2026-12-07 k=14 vol=9481 interval=max: HTTP 200 8 pts, resoluciones={43200: 6, 0: 2}, 12-05 00:00 -> 12-07 23:51
+07:27:48 probe reciente 2026-12-07 as_of L1 S=12-06 21:00: HTTP 200 -> t=12-06 20:59 p=0.475 res=0
+07:27:49 probe reciente 2026-12-07 as_of L2 S=12-05 21:00: HTTP 200 -> t=12-05 20:59 p=0.465 res=0
+07:27:50 probe reciente 2026-12-10 k=13 vol=8977 defecto: HTTP 200 799 pts, resoluciones={300: 797, 0: 2}, 12-08 05:10 -> 12-10 23:31
+07:27:50 probe reciente 2026-12-10 k=13 vol=8977 bucket 60: HTTP 200 3898 pts, resoluciones={60: 3896, 0: 2}, 12-08 05:13 -> 12-10 23:31
+07:27:50 probe reciente 2026-12-10 k=13 vol=8977 bucket 300: HTTP 200 799 pts, resoluciones={300: 797, 0: 2}, 12-08 05:10 -> 12-10 23:31
+07:27:50 probe reciente 2026-12-10 k=13 vol=8977 bucket 1800: HTTP 200 136 pts, resoluciones={1800: 134, 0: 2}, 12-08 05:00 -> 12-10 23:31
+07:27:50 probe reciente 2026-12-10 k=13 vol=8977 bucket 10800: HTTP 200 25 pts, resoluciones={10800: 23, 0: 2}, 12-08 03:00 -> 12-10 23:31
+07:27:50 probe reciente 2026-12-10 k=13 vol=8977 interval=max: HTTP 200 7 pts, resoluciones={43200: 5, 0: 2}, 12-08 00:00 -> 12-10 23:31
+07:27:51 probe reciente 2026-12-10 as_of L1 S=12-09 21:00: HTTP 200 -> t=12-09 20:59 p=0.475 res=0
+07:27:51 probe reciente 2026-12-10 as_of L2 S=12-08 21:00: HTTP 200 -> t=12-08 20:59 p=0.425 res=0
+07:27:52 probe reciente 2026-12-06 k=11 vol=8807 defecto: HTTP 200 799 pts, resoluciones={300: 797, 0: 2}, 12-04 05:10 -> 12-06 23:31
+07:27:52 probe reciente 2026-12-06 k=11 vol=8807 bucket 60: HTTP 200 3906 pts, resoluciones={60: 3904, 0: 2}, 12-04 05:13 -> 12-06 23:31
+07:27:52 probe reciente 2026-12-06 k=11 vol=8807 bucket 300: HTTP 200 799 pts, resoluciones={300: 797, 0: 2}, 12-04 05:10 -> 12-06 23:31
+07:27:52 probe reciente 2026-12-06 k=11 vol=8807 bucket 1800: HTTP 200 136 pts, resoluciones={1800: 134, 0: 2}, 12-04 05:00 -> 12-06 23:31
+07:27:53 probe reciente 2026-12-06 k=11 vol=8807 bucket 10800: HTTP 200 25 pts, resoluciones={10800: 23, 0: 2}, 12-04 03:00 -> 12-06 23:31
+07:27:53 probe reciente 2026-12-06 k=11 vol=8807 interval=max: HTTP 200 8 pts, resoluciones={43200: 6, 0: 2}, 12-04 00:00 -> 12-06 23:31
+07:27:53 probe reciente 2026-12-06 as_of L1 S=12-05 21:00: HTTP 200 -> t=12-05 20:59 p=0.445 res=0
+07:27:54 probe reciente 2026-12-06 as_of L2 S=12-04 21:00: HTTP 200 -> t=12-04 20:59 p=0.46 res=0
+07:27:54 probe viejo 2026-04-06 k=27 vol=6981 defecto: HTTP 200 4 pts, resoluciones={10800: 3, 0: 1}, 04-02 12:00 -> 04-06 15:00
+07:27:54 probe viejo 2026-04-06 k=27 vol=6981 bucket 300: HTTP 200 sin puntos '{"data":[],"pagination":{"limit":10000,"offset":0,"has_more":false,"next_cursor":null}}'
+07:27:55 probe viejo 2026-04-06 k=27 vol=6981 bucket 1800: HTTP 200 sin puntos '{"data":[],"pagination":{"limit":10000,"offset":0,"has_more":false,"next_cursor":null}}'
+07:27:55 probe viejo 2026-04-06 k=27 vol=6981 bucket 10800: HTTP 200 4 pts, resoluciones={10800: 3, 0: 1}, 04-02 12:00 -> 04-06 15:00
+07:27:55 probe viejo 2026-04-06 k=27 vol=6981 bucket 43200: HTTP 200 4 pts, resoluciones={43200: 3, 0: 1}, 04-02 12:00 -> 04-07 00:00
+07:27:55 probe viejo 2026-04-06 k=27 vol=6981 interval=max: HTTP 200 4 pts, resoluciones={43200: 3, 0: 1}, 04-02 12:00 -> 04-07 00:00
+07:27:55 probe viejo 2026-04-06 as_of L1 S=04-05 21:00: HTTP 200 -> t=04-03 12:00 p=0.28 res=10800
+07:27:56 probe viejo 2026-04-06 as_of L2 S=04-04 21:00: HTTP 200 -> t=04-03 12:00 p=0.28 res=10800
+07:27:57 probe viejo 2026-05-31 k=36 vol=12986 defecto: HTTP 200 6 pts, resoluciones={10800: 5, 0: 1}, 05-30 00:00 -> 06-01 03:00
+07:27:57 probe viejo 2026-05-31 k=36 vol=12986 bucket 300: HTTP 200 sin puntos '{"data":[],"pagination":{"limit":10000,"offset":0,"has_more":false,"next_cursor":null}}'
+07:27:57 probe viejo 2026-05-31 k=36 vol=12986 bucket 1800: HTTP 200 sin puntos '{"data":[],"pagination":{"limit":10000,"offset":0,"has_more":false,"next_cursor":null}}'
+07:27:57 probe viejo 2026-05-31 k=36 vol=12986 bucket 10800: HTTP 200 6 pts, resoluciones={10800: 5, 0: 1}, 05-30 00:00 -> 06-01 03:00
+07:27:57 probe viejo 2026-05-31 k=36 vol=12986 bucket 43200: HTTP 200 5 pts, resoluciones={43200: 4, 0: 1}, 05-30 00:00 -> 06-01 00:00
+07:27:57 probe viejo 2026-05-31 k=36 vol=12986 interval=max: HTTP 200 6 pts, resoluciones={43200: 5, 0: 1}, 05-30 00:00 -> 06-01 12:00
+07:27:58 probe viejo 2026-05-31 as_of L1 S=05-30 21:00: HTTP 200 -> t=05-30 12:00 p=0.17 res=10800
+07:27:58 probe viejo 2026-05-31 as_of L2 S=05-29 21:00: HTTP 200 -> {"data":[],"pagination":{"limit":10000,"offset":0,"has_more":false,"next_cursor":null}}
+07:27:59 probe viejo 2026-08-11 k=36 vol=25161 defecto: HTTP 200 24 pts, resoluciones={10800: 23, 0: 1}, 08-09 03:00 -> 08-12 00:00
+07:27:59 probe viejo 2026-08-11 k=36 vol=25161 bucket 300: HTTP 200 sin puntos '{"data":[],"pagination":{"limit":10000,"offset":0,"has_more":false,"next_cursor":null}}'
+07:27:59 probe viejo 2026-08-11 k=36 vol=25161 bucket 1800: HTTP 200 sin puntos '{"data":[],"pagination":{"limit":10000,"offset":0,"has_more":false,"next_cursor":null}}'
+07:27:59 probe viejo 2026-08-11 k=36 vol=25161 bucket 10800: HTTP 200 24 pts, resoluciones={10800: 23, 0: 1}, 08-09 03:00 -> 08-12 00:00
+07:28:00 probe viejo 2026-08-11 k=36 vol=25161 bucket 43200: HTTP 200 7 pts, resoluciones={43200: 6, 0: 1}, 08-09 00:00 -> 08-12 00:00
+07:28:00 probe viejo 2026-08-11 k=36 vol=25161 interval=max: HTTP 200 7 pts, resoluciones={43200: 6, 0: 1}, 08-09 00:00 -> 08-12 00:00
+07:28:00 probe viejo 2026-08-11 as_of L1 S=08-10 21:00: HTTP 200 -> t=08-10 18:00 p=0.305 res=10800
+07:28:01 probe viejo 2026-08-11 as_of L2 S=08-09 21:00: HTTP 200 -> t=08-09 18:00 p=0.15 res=10800
+07:28:52 precios clima: 500/2970 tokens, 2476 puntos, 648 as_of | sin datos por status: {200: 92}
+07:29:35 precios clima: 1000/2970 tokens, 5348 puntos, 1527 as_of | sin datos por status: {200: 92}
+07:30:19 precios clima: 1500/2970 tokens, 13127 puntos, 2511 as_of | sin datos por status: {200: 98}
+07:31:00 precios clima: 2000/2970 tokens, 28114 puntos, 3511 as_of | sin datos por status: {200: 98}
+07:31:42 precios clima: 2500/2970 tokens, 251186 puntos, 4511 as_of | sin datos por status: {200: 98}
+07:32:17 precios: 608339 puntos en 2872 tokens | as_of: 5385 | sin datos por status: {200: 98}
+07:32:24 open-meteo ecmwf_ifs025: 25872 horas | con datos {'prev1': 25056, 'prev2': 25032, 'prev3': 25008} | primer dato {'prev1': '2024-02-04', 'prev2': '2024-02-05'}
+07:32:27 open-meteo gfs_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
+07:32:32 open-meteo icon_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
+07:32:37 open-meteo meteofrance_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
+07:32:42 open-meteo ukmo_seamless: 25872 horas | con datos {'prev1': 16145, 'prev2': 17914, 'prev3': 17107} | primer dato {'prev1': '2024-08-08', 'prev2': '2024-08-07'}
+07:32:46 open-meteo gem_seamless: 25872 horas | con datos {'prev1': 25311, 'prev2': 25404, 'prev3': 25263} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
+07:32:49 open-meteo jma_seamless: 25872 horas | con datos {'prev1': 25872, 'prev2': 25872, 'prev3': 25554} | primer dato {'prev1': '2024-01-01', 'prev2': '2024-01-01'}
+07:32:53 open-meteo ecmwf_aifs025_single: 25872 horas | con datos {'prev1': 15936, 'prev2': 15912, 'prev3': 15888} | primer dato {'prev1': '2025-02-18', 'prev2': '2025-02-19'}
+07:32:55 IEM 2024: 8784 reportes, con temperatura 8784
+07:32:55 IEM 2025 HTTP 429
+07:33:01 IEM 2025: 8761 reportes, con temperatura 8761
+07:33:01 IEM 2026 HTTP 429
+07:33:06 IEM 2026: 8267 reportes, con temperatura 8267
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 3816, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 172, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 201, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7726, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7734, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'TMP'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/speedtest/speedtest/collect5.py", line 456, in <module>
+    main()
+  File "/home/runner/work/speedtest/speedtest/collect5.py", line 450, in main
+    isd = job_isd()
+          ^^^^^^^^^
+  File "/home/runner/work/speedtest/speedtest/collect5.py", line 424, in job_isd
+    tmp = df["TMP"].str.split(",").str[0].astype(float) / 10
+          ~~^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 4330, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 3823, in get_loc
+    raise KeyError(key) from err
+KeyError: 'TMP'
