@@ -6,8 +6,9 @@ suele quedar fijo (se compra "Sí" si el precio es menor que la frecuencia hist�
 
 REGLAS FIJADAS ANTES DE VER RESULTADOS (no se tocan después):
   - Muestra: eventos con precios finos (30 min o 5 min), del 2026-09-14 al último día resuelto, con rangos completos.
-  - Observaciones: METAR horario de IEM (solo hh:00; subestima la máxima real, así que los rangos "imposibles" lo son de verdad).
-    Un METAR válido a las hh:00 se considera conocido a las hh:10. Día local de Madrid. Se exigen >= 8 observaciones del día.
+  - Observaciones: v1 = METAR horario de IEM (solo hh:00). v2 (CORRECCIÓN DE DATOS, reglas idénticas) = METAR/SPECI completos de Ogimet
+    (incluye hh:30 y especiales), porque IEM omite los hh:30 y Polymarket resuelve ~10% de los días un grado más alto (ver chequeo de verdad).
+    Un METAR válido a las hh:mm se considera conocido a las hh:mm+10. Día local de Madrid. Se exigen >= 8 observaciones del día.
   - Momentos de decisión: cada hora en punto, 13:00 a 21:00 hora de Madrid.
   - Precio: último punto de la API v2 cuyo intervalo ya terminó (t + resolución <= momento) y cuyo sello tiene <= 30 min.
   - Familias:  dead   = rango "<=k"/"k" con k < M  -> comprar "No"   (ganancia esperada q - costo)
@@ -78,14 +79,14 @@ def lock_table(obs):
     """P(la máxima del día no sube después de la hora h | M observado a esa hora), oct-dic 2024-2025 (antes de la muestra)."""
     o = obs[(obs["day"] < START) & obs["day"].dt.month.isin([10, 11, 12])].copy()
     loc = o["utc"].dt.tz_convert(TZ)
-    o["lh"] = loc.dt.hour
+    o["lh"] = loc.dt.hour + loc.dt.minute / 60
     res = {}
     for h in range(LOCK_FROM, 22):
         k = n = 0
         for day, g in o.groupby("day"):
-            if len(g) < 20:
+            if len(g) < 40:                       # día completo: ~48 reportes (hh:00 y hh:30)
                 continue
-            known = g[g["lh"] <= h - 1]           # METAR hh:00 de la hora h-1 o antes (conocidos a las h:00)
+            known = g[g["lh"] <= h - KNOWN_DELAY / 3600]   # reportes ya conocidos a las h:00 (valid + 10 min <= h:00)
             if len(known) < MIN_OBS:
                 continue
             n += 1
@@ -153,12 +154,32 @@ def trades(T, fam, cost, theta):
     return x
 
 
-def main(data="../data5/weather_madrid"):
+def truth_check(obs, ev):
+    """Chequeo de verdad: ¿la máxima entera de Ogimet cae en el rango que Polymarket resolvió como ganador?"""
+    ok = n = 0
+    for day, g in ev.items():
+        if day < START:
+            continue
+        od = obs[obs["day"] == day]
+        if len(od) < 40 or not (g["won0"] == 1).any():
+            continue
+        M = od["t"].max()
+        w = g[g["won0"] == 1].iloc[0]
+        n += 1
+        ok += int(contains(w["kind"], int(w["k"]), M))
+    return ok, n
+
+
+def main(data="../data5/weather_madrid", fuente="ogimet"):
     test_runmax()
     mk, px, om, me = W.load(data)
+    if fuente == "ogimet":
+        me = pd.read_csv(f"{data}/ogimet_lemd.csv.gz")
     ev = W.resolved_events(mk)
     lk = W.price_lookup(px)
     obs = obs_table(me)
+    ok, n = truth_check(obs, ev)
+    print(f"Fuente METAR: {fuente} | chequeo de verdad: la máxima observada cae en el rango ganador de Polymarket en {ok}/{n} días ({ok / max(n, 1):.1%})")
     lock = lock_table(obs)
     print("P(la máxima no sube más) por hora local (oct-dic 2024-25, antes de la muestra): " +
           ", ".join(f"{h}h {p:.3f} (n={n})" for h, (p, n) in lock.items()))

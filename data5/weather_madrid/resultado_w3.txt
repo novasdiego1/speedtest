@@ -1,0 +1,48 @@
+OK: el máximo corrido no usa observaciones que aún no se conocían
+Fuente METAR: ogimet | chequeo de verdad: la máxima observada cae en el rango ganador de Polymarket en 88/88 días (100.0%)
+P(la máxima no sube más) por hora local (oct-dic 2024-25, antes de la muestra): 17h 0.842 (n=182), 18h 0.967 (n=182), 19h 0.989 (n=182), 20h 0.989 (n=182), 21h 0.995 (n=182)
+W3 | muestra: 88 días resueltos desde 2026-09-14 | filas candidatas: 4310 | días con alguna: 88
+  consistencia con lo que resolvió Polymarket: rangos 'imposibles' que ganaron = 0 de 3870 filas; rangos 'seguros' que perdieron = 0 de 0
+  dead  : filas=3870 | precio q medio 0.001 | ventaja bruta media +0.001 | q>=2c: 0.52% | q>=5c: 0.34% | antigüedad media del precio 12.5 min
+  locked: filas=440 | precio q medio 0.922 | ventaja bruta media -0.016 | q>=2c: 99.77% | q>=5c: 98.64% | antigüedad media del precio 13.2 min
+Rango que contiene a M (desde las 17h): lo que cobra el mercado vs lo que pasó
+     n  precio_mercado  se_quedo_fijo  p_lock
+h                                            
+17  88           0.703          0.648   0.842
+18  88           0.931          0.920   0.967
+19  88           0.987          0.989   0.989
+20  88           0.996          0.989   0.989
+21  88           0.994          0.989   0.995
+
+Tabla completa (una compra por día y rango):
+familia  costo_c  umbral_c  compras  dias  ret_medio_pct     t  aciertos  ventaja_esperada_c  peor_pct  gan_x_acc_c
+   dead      1.0       1.0       18  16.0          22.82  3.95      1.00               16.15      1.01        16.15
+   dead      1.0       2.0       15  13.0          27.83  4.39      1.00               19.16      2.72        19.16
+   dead      1.0       3.0       14  12.0          29.92  4.59      1.00               20.34      3.90        20.34
+   dead      2.0       1.0       15  13.0          26.17  4.24      1.00               18.16      1.68        18.16
+   dead      2.0       2.0       14  12.0          28.21  4.46      1.00               19.34      2.83        19.34
+   dead      2.0       3.0       13  12.0          29.34  4.71      1.00               20.61      9.29        20.61
+   dead      3.0       1.0       14  12.0          26.54  4.32      1.00               18.34      1.78        18.34
+   dead      3.0       2.0       13  12.0          27.65  4.56      1.00               19.61      8.11        19.61
+   dead      3.0       3.0       13  12.0          27.65  4.56      1.00               19.61      8.11        19.61
+   sure      1.0       1.0        0   NaN            NaN   NaN       NaN                 NaN       NaN          NaN
+   sure      1.0       2.0        0   NaN            NaN   NaN       NaN                 NaN       NaN          NaN
+   sure      1.0       3.0        0   NaN            NaN   NaN       NaN                 NaN       NaN          NaN
+   sure      2.0       1.0        0   NaN            NaN   NaN       NaN                 NaN       NaN          NaN
+   sure      2.0       2.0        0   NaN            NaN   NaN       NaN                 NaN       NaN          NaN
+   sure      2.0       3.0        0   NaN            NaN   NaN       NaN                 NaN       NaN          NaN
+   sure      3.0       1.0        0   NaN            NaN   NaN       NaN                 NaN       NaN          NaN
+   sure      3.0       2.0        0   NaN            NaN   NaN       NaN                 NaN       NaN          NaN
+   sure      3.0       3.0        0   NaN            NaN   NaN       NaN                 NaN       NaN          NaN
+ locked      1.0       1.0       62  43.0         -33.72 -4.13      0.50               33.27   -100.00        -5.95
+ locked      1.0       2.0       59  42.0         -34.65 -4.08      0.49               34.87   -100.00        -5.02
+ locked      1.0       3.0       55  41.0         -39.09 -4.33      0.45               37.30   -100.00        -5.77
+ locked      2.0       1.0       59  42.0         -35.50 -4.23      0.49               33.87   -100.00        -6.02
+ locked      2.0       2.0       55  41.0         -39.90 -4.49      0.45               36.30   -100.00        -6.77
+ locked      2.0       3.0       52  40.0         -42.99 -4.58      0.42               38.62   -100.00        -7.06
+ locked      3.0       1.0       55  41.0         -40.68 -4.64      0.45               35.30   -100.00        -7.77
+ locked      3.0       2.0       52  40.0         -43.75 -4.73      0.42               37.62   -100.00        -8.06
+ locked      3.0       3.0       50  38.0         -46.74 -4.92      0.40               39.02   -100.00        -8.81
+  dead  : no alcanza | 15 compras en 13 días (<30 compras o <20 días)
+  sure  : no alcanza | 0 compras en 0 días (<30 compras o <20 días)
+  locked: no alcanza | 59 compras / 42 días, retorno -35.50% t=-4.23, peor pérdida aceptable

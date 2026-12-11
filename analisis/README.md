@@ -38,6 +38,8 @@ python w1_weather_madrid.py ../data5/weather_madrid   # datos: collect5.py en Gi
 | n4 / r_short_pumps | Short a subidones en monedas chicas | Era sesgo por usar retornos log en shorts; corregido, nada |
 | n5 | Modelo 5m con órdenes límite | Señal 3x menor que comisiones; maker sufre selección adversa |
 | w1 | Temperatura máxima en Madrid (Polymarket) vs pronóstico ECMWF/GFS/ICON | Ninguna de 36 configuraciones pasa entrenamiento+validación; mezclar el modelo con el precio empeora el log-loss. El mercado ya sabe más que 3 modelos globales gratis. Holdout sin abrir. Muestra: 1 ciudad, ~157 días con precios usables (jul–dic 2026) |
+| w3 | Madrid, mismo día: rangos que el METAR ya volvió imposibles (`w3_nowcast.py`, METAR completo de Ogimet) | Rangos imposibles que ganaron: 0 de 3,870. Solo ~0.5% se cotizan a 2c o más (fila en la que se compra "No" a 97-99c): 15 compras en 13 días, 100% aciertos, ~18c por acción, pero sin llegar a 30 compras/20 días y con precio "estado", no ejecutable. Familia "rango fijo" (desde las 17h): -35% por compra, t=-4.2 (mi frecuencia histórica sobreestimaba; el mercado estaba mejor calibrado). Sin edge escalable. Muestra: 88 días, 1 ciudad |
+| g1 | Polymarket GPU: escalera "precio promedio de diciembre" H100/H200/B200 vs promedio parcial de Ornn (`g1_gpu_escalera.py`) | El mercado implica casi exactamente el centro neutral (H100: 2.922 vs 2.926 ya conocido) y una dispersión (0.133) parecida a la histórica (0.119). No hay edge visible; no es backtesteable (0 meses resueltos con escalera). Queda como seguimiento en papel |
 
 Errores encontrados y corregidos: precios viejos de Polymarket, retornos logarítmicos en shorts,
 y los puntos horarios de Polymarket vienen al inicio de la hora (no al final).
