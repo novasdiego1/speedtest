@@ -1,0 +1,11 @@
+city,icao,tz,lat,lon,name,units
+seoul,RKSI,Asia/Seoul,37.4666666667,126.45,Seoul,C
+atlanta,KATL,America/New_York,33.6301,-84.4418,ATLANTA INTL ARPT,F
+wellington,NZWN,Pacific/Auckland,-41.3272,174.8053,Wellington,C
+lucknow,VILK,Asia/Kolkata,26.76059,80.88934,Lucknow,C
+tel-aviv,LLBG,Asia/Jerusalem,32.01139,34.88667,Tel-aviv,C
+los-angeles,KLAX,America/Los_Angeles,33.93816,-118.38653,LOS ANGELES INTL,F
+austin,KAUS,America/Chicago,30.1945278,-97.6698889,Austin Bergstrom,F
+chengdu,ZUUU,Asia/Chongqing,30.6666666667,104.016666667,Chengdu,C
+kuala-lumpur,WMKK,Asia/Kuala_Lumpur,2.71667,101.7,Kuala Lumpur,C
+guangzhou,ZGGG,Asia/Shanghai,23.39639,113.30083,Guangzhou,C
