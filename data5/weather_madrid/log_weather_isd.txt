@@ -1,0 +1,21 @@
+07:38:33 ISD 2024: HTTP 200 tipo=text/html bytes=37683 url=https://www.ncei.noaa.gov/data/global-hourly/access/2024/08221099999.csv
+07:38:33 ISD 2024: no pude leer (Error tokenizing data. C error: Expected 1 fields in line 4, saw 2
+); inicio: '<!DOCTYPE html>\r\n\r\n<!--\r\nCopyright 2014-2018 Amazon.com, Inc. or its affiliates. All Rights Reserved.\r\n\r\nLicensed under the Apache License, Version 2.0 (the "License").\r\n\r\nYou may not use this file except in compliance with the License. A copy\r\nof the License is located at\r\n\r\nhttps://aws.amazon.com/'
+07:38:39 ISD 2024: HTTP 200 tipo=text/csv;charset=utf-8 bytes=14316925 url=https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=08221099999&startDate=2024-01
+07:38:40 ISD 2024: 25169 filas | columnas ['STATION', 'DATE', 'SOURCE', 'REPORT_TYPE', 'CALL_SIGN', 'QUALITY_CONTROL', 'AA1', 'AA2', 'AA3', 'AA4', 'AB1', 'AC1', 'AD1', 'AE1', 'AG1', 'AH1', 'AH2', 'AH3', 'AH4', 'AH5', 'AH6', 'AI1', 'AI2', 'AI3', 'AI4', 'AI5', 'AI6', 'AJ1', 'AK1', 'AL1']
+07:38:40 ISD 2024: TMP vs grupo del METAR crudo: coinciden 0.993 de 17136
+07:38:40 ISD 2024: tipos {'FM-15': 16781, 'FM-12': 8152, 'FM-16': 236} | con temperatura 25167 | minutos de los METAR (FM-15): {30: 8394, 0: 8387}
+07:38:40 ISD 2025: HTTP 200 tipo=text/html bytes=37683 url=https://www.ncei.noaa.gov/data/global-hourly/access/2025/08221099999.csv
+07:38:40 ISD 2025: no pude leer (Error tokenizing data. C error: Expected 1 fields in line 4, saw 2
+); inicio: '<!DOCTYPE html>\r\n\r\n<!--\r\nCopyright 2014-2018 Amazon.com, Inc. or its affiliates. All Rights Reserved.\r\n\r\nLicensed under the Apache License, Version 2.0 (the "License").\r\n\r\nYou may not use this file except in compliance with the License. A copy\r\nof the License is located at\r\n\r\nhttps://aws.amazon.com/'
+07:38:44 ISD 2025: HTTP 200 tipo=text/csv;charset=utf-8 bytes=10047450 url=https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=08221099999&startDate=2025-01
+07:38:44 ISD 2025: 16839 filas | columnas ['STATION', 'DATE', 'SOURCE', 'REPORT_TYPE', 'CALL_SIGN', 'QUALITY_CONTROL', 'AA1', 'AA2', 'AA3', 'AA4', 'AB1', 'AC1', 'AD1', 'AE1', 'AG1', 'AH1', 'AH2', 'AH3', 'AH4', 'AH5', 'AH6', 'AI1', 'AI2', 'AI3', 'AI4', 'AI5', 'AI6', 'AJ1', 'AK1', 'AL1']
+07:38:44 ISD 2025: TMP vs grupo del METAR crudo: coinciden 0.996 de 11434
+07:38:44 ISD 2025: tipos {'FM-15': 11194, 'FM-12': 5447, 'FM-16': 198} | con temperatura 16839 | minutos de los METAR (FM-15): {30: 5599, 0: 5595}
+07:38:45 ISD 2026: HTTP 200 tipo=text/html bytes=37683 url=https://www.ncei.noaa.gov/data/global-hourly/access/2026/08221099999.csv
+07:38:45 ISD 2026: no pude leer (Error tokenizing data. C error: Expected 1 fields in line 4, saw 2
+); inicio: '<!DOCTYPE html>\r\n\r\n<!--\r\nCopyright 2014-2018 Amazon.com, Inc. or its affiliates. All Rights Reserved.\r\n\r\nLicensed under the Apache License, Version 2.0 (the "License").\r\n\r\nYou may not use this file except in compliance with the License. A copy\r\nof the License is located at\r\n\r\nhttps://aws.amazon.com/'
+07:38:45 ISD 2026: HTTP 200 tipo=text/csv;charset=utf-8 bytes=1461 url=https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=08221099999&startDate=2026-01
+07:38:45 ISD 2026: 0 filas | columnas ['STATION', 'DATE', 'SOURCE', 'REPORT_TYPE', 'CALL_SIGN', 'QUALITY_CONTROL', 'AA1', 'AA2', 'AA3', 'AA4', 'AB1', 'AC1', 'AD1', 'AE1', 'AG1', 'AH1', 'AH2', 'AH3', 'AH4', 'AH5', 'AH6', 'AI1', 'AI2', 'AI3', 'AI4', 'AI5', 'AI6', 'AJ1', 'AK1', 'AL1']
+07:38:45 ISD 2026: tipos {} | con temperatura 0 | minutos de los METAR (FM-15): {}
+07:38:45 ISD LISTO: 42008 filas en 12s
