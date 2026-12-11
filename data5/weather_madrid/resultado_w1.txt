@@ -1,0 +1,67 @@
+W1 | mercados: 2970 rangos | días resueltos completos: 267 (2026-03-16 a 2026-12-10)
+  METAR horario de IEM coincide con el rango que resolvió Polymarket: 89.5% de 267 días (por eso se usa lo que resolvió Polymarket)
+  verdad: 1075 días (267 resueltos por Polymarket + 808 solo METAR horario)
+  pronóstico L1: 1044 días con los 3 modelos (2024-02-04 a 2026-12-13)
+    habilidad previa a los mercados (n=771): sesgo +0.43 °C | MAE 0.87 | sd 1.01
+  pronóstico L2: 1043 días con los 3 modelos (2024-02-05 a 2026-12-13)
+    habilidad previa a los mercados (n=770): sesgo +0.41 °C | MAE 0.94 | sd 1.10
+  tabla de rangos: 3410 filas | días-pronóstico usables: 310 | descartados: {'sin pronóstico': 0, 'sin calibración': 0, 'precios': 224}
+Diagnóstico (solo entrenamiento y validación):
+  L1 train todo   días= 78 | log-loss modelo 1.101 vs mercado 0.902 | ventaja del modelo -0.199 (t=-2.61) | distancia modelo-mercado 0.193 | acierta el rango top: modelo 0.58 mercado 0.65
+  L1 train fino   días= 10 | log-loss modelo 0.970 vs mercado 0.710 | ventaja del modelo -0.260 (t=-2.63) | distancia modelo-mercado 0.231 | acierta el rango top: modelo 0.50 mercado 0.80
+  L1 train grueso días= 68 | log-loss modelo 1.120 vs mercado 0.930 | ventaja del modelo -0.190 (t=-2.20) | distancia modelo-mercado 0.187 | acierta el rango top: modelo 0.59 mercado 0.63
+  L1 val   todo   días= 31 | log-loss modelo 1.572 vs mercado 1.190 | ventaja del modelo -0.382 (t=-2.62) | distancia modelo-mercado 0.251 | acierta el rango top: modelo 0.39 mercado 0.42
+  L1 val   fino   días= 31 | log-loss modelo 1.572 vs mercado 1.190 | ventaja del modelo -0.382 (t=-2.62) | distancia modelo-mercado 0.251 | acierta el rango top: modelo 0.39 mercado 0.42
+  L2 train todo   días= 77 | log-loss modelo 1.219 vs mercado 1.174 | ventaja del modelo -0.045 (t=-0.97) | distancia modelo-mercado 0.165 | acierta el rango top: modelo 0.44 mercado 0.43
+  L2 train fino   días= 11 | log-loss modelo 1.048 vs mercado 0.865 | ventaja del modelo -0.183 (t=-3.02) | distancia modelo-mercado 0.157 | acierta el rango top: modelo 0.45 mercado 0.55
+  L2 train grueso días= 66 | log-loss modelo 1.248 vs mercado 1.226 | ventaja del modelo -0.021 (t=-0.41) | distancia modelo-mercado 0.166 | acierta el rango top: modelo 0.44 mercado 0.41
+  L2 val   todo   días= 31 | log-loss modelo 1.655 vs mercado 1.482 | ventaja del modelo -0.173 (t=-1.47) | distancia modelo-mercado 0.240 | acierta el rango top: modelo 0.32 mercado 0.35
+  L2 val   fino   días= 31 | log-loss modelo 1.655 vs mercado 1.482 | ventaja del modelo -0.173 (t=-1.47) | distancia modelo-mercado 0.240 | acierta el rango top: modelo 0.32 mercado 0.35
+Calibración (entrenamiento+validación, todos los rangos y pronósticos):
+                 n  precio_mercado  prob_modelo   gano
+qn                                                    
+(0.0, 0.03]   1536           0.005        0.007  0.002
+(0.03, 0.08]   215           0.049        0.086  0.028
+(0.08, 0.15]   132           0.111        0.149  0.091
+(0.15, 0.25]   131           0.201        0.233  0.229
+(0.25, 0.4]    170           0.323        0.331  0.306
+(0.4, 0.6]     177           0.484        0.395  0.542
+(0.6, 1.0]      26           0.648        0.420  0.692
+                   config  train_k  train_media%  train_t  val_k  val_media%  val_t
+   L1 yes ventaja>=5c all       55        -9.168   -0.342     23      -6.110 -0.159
+  L1 yes ventaja>=5c top1       57       -23.320   -0.967     22      -1.514 -0.037
+  L1 yes ventaja>=10c all       36         7.928    0.234     15      -5.087 -0.096
+ L1 yes ventaja>=10c top1       36        -9.433   -0.308     14       1.692  0.030
+  L1 yes ventaja>=15c all       21        -8.832   -0.198      8     -48.980 -0.960
+ L1 yes ventaja>=15c top1       21        -8.832   -0.198      8     -48.980 -0.960
+    L1 no ventaja>=5c all       87       -14.384   -1.351     27     -11.143 -0.743
+   L1 no ventaja>=5c top1       75       -17.973   -1.421     30      -0.045 -0.002
+   L1 no ventaja>=10c all       70        -8.201   -0.612     22     -16.601 -0.887
+  L1 no ventaja>=10c top1       64       -15.235   -1.066     25       7.215  0.352
+   L1 no ventaja>=15c all       46        -4.917   -0.282     17      -5.148 -0.209
+  L1 no ventaja>=15c top1       45        -7.756   -0.435     17       4.585  0.179
+  L1 both ventaja>=5c all       85       -14.713   -1.041     26       1.138  0.051
+ L1 both ventaja>=5c top1       76       -15.352   -0.976     30      -9.850 -0.438
+ L1 both ventaja>=10c all       72        -6.176   -0.394     21       3.346  0.120
+L1 both ventaja>=10c top1       66       -15.832   -0.935     26       4.528  0.182
+ L1 both ventaja>=15c all       49        -4.995   -0.231     17      -5.439 -0.222
+L1 both ventaja>=15c top1       47        -2.952   -0.133     19      14.977  0.525
+   L2 yes ventaja>=5c all       60        18.620    0.606     20      11.595  0.266
+  L2 yes ventaja>=5c top1       58        20.684    0.646     22      17.399  0.405
+  L2 yes ventaja>=10c all       35        77.185    1.608     12      53.940  0.799
+ L2 yes ventaja>=10c top1       35        66.959    1.380     13      42.098  0.666
+  L2 yes ventaja>=15c all       15       -17.376   -0.380      5      51.808  0.555
+ L2 yes ventaja>=15c top1       15       -17.376   -0.380      5      51.808  0.555
+    L2 no ventaja>=5c all       75        -3.132   -0.340     24      -9.817 -0.711
+   L2 no ventaja>=5c top1       68       -10.122   -0.906     27     -10.829 -0.708
+   L2 no ventaja>=10c all       48       -12.282   -0.974     18     -30.436 -1.432
+  L2 no ventaja>=10c top1       45       -16.787   -1.236     18     -22.449 -1.032
+   L2 no ventaja>=15c all       24       -15.270   -0.795      9     -31.593 -1.033
+  L2 no ventaja>=15c top1       24       -13.255   -0.688      9     -38.635 -1.226
+  L2 both ventaja>=5c all       79        -0.038   -0.003     23      -7.268 -0.385
+ L2 both ventaja>=5c top1       71        20.058    0.849     28      28.294  0.863
+ L2 both ventaja>=10c all       51        26.978    1.141     19       0.430  0.013
+L2 both ventaja>=10c top1       51        33.662    1.063     20      31.178  0.762
+ L2 both ventaja>=15c all       28        -9.924   -0.420      9     -27.594 -0.627
+L2 both ventaja>=15c top1       29       -11.023   -0.490     11      -8.942 -0.161
+W1: NINGUNA configuración pasa entrenamiento + validación.

@@ -4,9 +4,11 @@ Idea: la máxima del día en Barajas (LEMD) se puede pronosticar con ECMWF/GFS/I
 para esa máxima y se compra el rango cuando (probabilidad del modelo - precio) supera un umbral.
 
 REGLAS FIJADAS ANTES DE VER RESULTADOS (no se tocan después):
-  - Verdad para calibrar el modelo: máxima del día en los METAR de rutina de LEMD (NOAA ISD: incluye los de hh:30; IEM solo trae
-    los de hh:00 y coincidía apenas 89.5% con Polymarket), día local de Madrid, entero. Se valida contra el rango que Polymarket
-    resolvió; el pago de cada apuesta SIEMPRE usa lo que resolvió Polymarket.
+  - Verdad para calibrar el modelo: en los días con mercado, lo que resolvió Polymarket (rango exacto si el ganador es un
+    número; en las colas se acota con el METAR horario de IEM); antes, la máxima entera del METAR horario de IEM (día local de
+    Madrid). Motivo: IEM solo trae los METAR de hh:00 y queda ~0.15 °C por debajo de lo que resuelve Polymarket (coincidió 89.5%
+    de 267 días; NOAA ISD, que sí trae los de hh:30, termina el 24-ago-2025 y no cubre el periodo de mercados). El pago de cada
+    apuesta SIEMPRE usa lo que resolvió Polymarket.
   - Pronóstico: media de ECMWF IFS, GFS e ICON de la corrida de hace 1 día (L1) o 2 días (L2), Open-Meteo
     Previous Runs, máximo de las 08-17 UTC (así solo usa corridas ya publicadas al momento de decidir).
   - Momento de decidir: L1 = 21:00 UTC del día anterior; L2 = 21:00 UTC de dos días antes.
@@ -52,22 +54,9 @@ def local_day(utc):
 
 
 def load(data):
-    isd = f"{data}/isd_lemd.csv.gz"
-    return (pd.read_csv(f"{data}/pm_markets.csv.gz"), pd.read_csv(f"{data}/pm_prices.csv.gz"),
-            pd.read_csv(f"{data}/om_prev.csv.gz"), pd.read_csv(f"{data}/lemd_metar.csv.gz"),
-            pd.read_csv(isd) if os.path.exists(isd) else None)
-
-
-def isd_truth(isd, types=("FM-15",), name=None):
-    """Máxima entera del día con todos los METAR (hh:00 y hh:30) de LEMD en NOAA ISD. {'local': serie, 'utc': serie}."""
-    m = isd[isd["REPORT_TYPE"].astype(str).str.strip().isin(types)].dropna(subset=["tmpc"]).copy()
-    m["utc"] = pd.to_datetime(m["DATE"], utc=True)
-    m = m.drop_duplicates(subset=["utc"])
-    out = {}
-    for nm, key in (("local", local_day(m["utc"])), ("utc", m["utc"].dt.tz_localize(None).dt.normalize())):
-        g = m.groupby(key)["tmpc"].agg(["max", "count"])
-        out[nm] = np.floor(g[g["count"] >= MIN_REPORTS]["max"] + 0.5)
-    return out
+    tk = {"token": str, "token0": str, "token1": str}
+    return (pd.read_csv(f"{data}/pm_markets.csv.gz", dtype=tk), pd.read_csv(f"{data}/pm_prices.csv.gz", dtype=tk),
+            pd.read_csv(f"{data}/om_prev.csv.gz"), pd.read_csv(f"{data}/lemd_metar.csv.gz"))
 
 
 def metar_truth(me):
@@ -79,6 +68,17 @@ def metar_truth(me):
         g = m.groupby(key)["tmpc"].agg(["max", "count"])
         out[name] = np.floor(g[g["count"] >= MIN_REPORTS]["max"] + 0.5)
     return out
+
+
+def resolved_truth(ev, iem):
+    """Máxima entera según lo que resolvió Polymarket; en las colas ('<=k', '>=k') se acota con el METAR horario de IEM."""
+    y = {}
+    for day, g in ev.items():
+        w = g[g["won0"] == 1].iloc[0]
+        k, kind = int(w["k"]), w["kind"]
+        h = iem.get(day, np.nan)
+        y[day] = k if kind == "eq" else (min(k, h) if h == h else k) if kind == "le" else (max(k, h) if h == h else k)
+    return pd.Series(y).sort_index()
 
 
 def valid_partition(g):
@@ -281,25 +281,17 @@ def calibration_table(B):
 # --------------------------------------------------------------------------- main
 
 def main(data="../data5/weather_madrid"):
-    mk, px, om, me, isd = load(data)
+    mk, px, om, me = load(data)
     ev = resolved_events(mk)
     print(f"W1 | mercados: {len(mk)} rangos | días resueltos completos: {len(ev)} "
           f"({min(ev):%Y-%m-%d} a {max(ev):%Y-%m-%d})" if ev else "W1 | sin días resueltos")
     if not ev:
         return
-    print(f"  fuente de resolución por rango: {mk['src'].value_counts(dropna=False).to_dict()}")
-    cands = {f"IEM {k}": v for k, v in metar_truth(me).items()}
-    if isd is not None and len(isd):
-        print(f"  ISD: {len(isd)} reportes | tipos {isd['REPORT_TYPE'].astype(str).str.strip().value_counts().head(6).to_dict()}")
-        for types in (("FM-15",), ("FM-15", "FM-16")):
-            for k, v in isd_truth(isd, types).items():
-                cands[f"ISD {'+'.join(types)} {k}"] = v
-    agree = {k: poly_matches(ev, v) for k, v in cands.items()}
-    for k, (a, n) in agree.items():
-        print(f"  verdad {k} coincide con el rango que resolvió Polymarket: {a:.1%} de {n} días")
-    best = max(agree, key=lambda k: (round(agree[k][0], 3), "local" in k, "FM-16" not in k))
-    y = cands[best]
-    print(f"  verdad usada: {best} | días con >={MIN_REPORTS} reportes: {len(y)}")
+    iem = metar_truth(me)["local"]
+    a, n = poly_matches(ev, iem)
+    print(f"  METAR horario de IEM coincide con el rango que resolvió Polymarket: {a:.1%} de {n} días (por eso se usa lo que resolvió Polymarket)")
+    y = pd.concat([iem[~iem.index.isin(list(ev))], resolved_truth(ev, iem)]).sort_index()
+    print(f"  verdad: {len(y)} días ({int(y.index.isin(list(ev)).sum())} resueltos por Polymarket + {int((~y.index.isin(list(ev))).sum())} solo METAR horario)")
     fb = forecasts(om)
     for lead, s in fb.items():
         print(f"  pronóstico L{lead}: {len(s)} días con los 3 modelos ({s.index.min():%Y-%m-%d} a {s.index.max():%Y-%m-%d})" if len(s) else f"  pronóstico L{lead}: SIN DATOS")
