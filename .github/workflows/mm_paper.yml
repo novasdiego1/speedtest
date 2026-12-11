@@ -10,29 +10,7 @@ concurrency:
   group: mm-paper
   cancel-in-progress: false
 jobs:
-  t01:
-    runs-on: ubuntu-latest
-    timeout-minutes: 355
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: pm-btc-study
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 0.15 2>&1 | tee -a mm_log_t01.txt
-      - name: guardar estado
-        if: ${{ !cancelled() }}
-        run: |
-          mkdir -p mm && mv mm_log_t01.txt mm/ || true
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A mm
-          git commit -m "mm en papel: tramo 1" || echo "sin cambios"
-          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t02:
-    needs: t01
+  u01:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -44,18 +22,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t02.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u01.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t02.txt mm/ || true
+          mkdir -p mm && mv mm_log_u01.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 2" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 29" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t03:
-    needs: t02
+  u02:
+    needs: u01
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -67,18 +45,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t03.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u02.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t03.txt mm/ || true
+          mkdir -p mm && mv mm_log_u02.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 3" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 30" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t04:
-    needs: t03
+  u03:
+    needs: u02
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -90,18 +68,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t04.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u03.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t04.txt mm/ || true
+          mkdir -p mm && mv mm_log_u03.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 4" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 31" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t05:
-    needs: t04
+  u04:
+    needs: u03
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -113,18 +91,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t05.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u04.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t05.txt mm/ || true
+          mkdir -p mm && mv mm_log_u04.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 5" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 32" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t06:
-    needs: t05
+  u05:
+    needs: u04
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -136,18 +114,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t06.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u05.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t06.txt mm/ || true
+          mkdir -p mm && mv mm_log_u05.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 6" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 33" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t07:
-    needs: t06
+  u06:
+    needs: u05
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -159,18 +137,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t07.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u06.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t07.txt mm/ || true
+          mkdir -p mm && mv mm_log_u06.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 7" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 34" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t08:
-    needs: t07
+  u07:
+    needs: u06
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -182,18 +160,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t08.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u07.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t08.txt mm/ || true
+          mkdir -p mm && mv mm_log_u07.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 8" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 35" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t09:
-    needs: t08
+  u08:
+    needs: u07
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -205,18 +183,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t09.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u08.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t09.txt mm/ || true
+          mkdir -p mm && mv mm_log_u08.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 9" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 36" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t10:
-    needs: t09
+  u09:
+    needs: u08
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -228,18 +206,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t10.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u09.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t10.txt mm/ || true
+          mkdir -p mm && mv mm_log_u09.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 10" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 37" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t11:
-    needs: t10
+  u10:
+    needs: u09
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -251,18 +229,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t11.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u10.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t11.txt mm/ || true
+          mkdir -p mm && mv mm_log_u10.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 11" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 38" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t12:
-    needs: t11
+  u11:
+    needs: u10
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -274,18 +252,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t12.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u11.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t12.txt mm/ || true
+          mkdir -p mm && mv mm_log_u11.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 12" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 39" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t13:
-    needs: t12
+  u12:
+    needs: u11
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -297,18 +275,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t13.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u12.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t13.txt mm/ || true
+          mkdir -p mm && mv mm_log_u12.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 13" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 40" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t14:
-    needs: t13
+  u13:
+    needs: u12
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -320,18 +298,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t14.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u13.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t14.txt mm/ || true
+          mkdir -p mm && mv mm_log_u13.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 14" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 41" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t15:
-    needs: t14
+  u14:
+    needs: u13
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -343,18 +321,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t15.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u14.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t15.txt mm/ || true
+          mkdir -p mm && mv mm_log_u14.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 15" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 42" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t16:
-    needs: t15
+  u15:
+    needs: u14
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -366,18 +344,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t16.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u15.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t16.txt mm/ || true
+          mkdir -p mm && mv mm_log_u15.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 16" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 43" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t17:
-    needs: t16
+  u16:
+    needs: u15
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -389,18 +367,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t17.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u16.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t17.txt mm/ || true
+          mkdir -p mm && mv mm_log_u16.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 17" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 44" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t18:
-    needs: t17
+  u17:
+    needs: u16
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -412,18 +390,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t18.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u17.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t18.txt mm/ || true
+          mkdir -p mm && mv mm_log_u17.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 18" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 45" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t19:
-    needs: t18
+  u18:
+    needs: u17
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -435,18 +413,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t19.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u18.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t19.txt mm/ || true
+          mkdir -p mm && mv mm_log_u18.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 19" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 46" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t20:
-    needs: t19
+  u19:
+    needs: u18
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -458,18 +436,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t20.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u19.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t20.txt mm/ || true
+          mkdir -p mm && mv mm_log_u19.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 20" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 47" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t21:
-    needs: t20
+  u20:
+    needs: u19
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -481,18 +459,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t21.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u20.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t21.txt mm/ || true
+          mkdir -p mm && mv mm_log_u20.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 21" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 48" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t22:
-    needs: t21
+  u21:
+    needs: u20
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -504,18 +482,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t22.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u21.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t22.txt mm/ || true
+          mkdir -p mm && mv mm_log_u21.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 22" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 49" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t23:
-    needs: t22
+  u22:
+    needs: u21
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -527,18 +505,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t23.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u22.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t23.txt mm/ || true
+          mkdir -p mm && mv mm_log_u22.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 23" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 50" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t24:
-    needs: t23
+  u23:
+    needs: u22
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -550,18 +528,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t24.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u23.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t24.txt mm/ || true
+          mkdir -p mm && mv mm_log_u23.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 24" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 51" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t25:
-    needs: t24
+  u24:
+    needs: u23
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -573,18 +551,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t25.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u24.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t25.txt mm/ || true
+          mkdir -p mm && mv mm_log_u24.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 25" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 52" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t26:
-    needs: t25
+  u25:
+    needs: u24
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -596,18 +574,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t26.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u25.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t26.txt mm/ || true
+          mkdir -p mm && mv mm_log_u25.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 26" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 53" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t27:
-    needs: t26
+  u26:
+    needs: u25
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -619,18 +597,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t27.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u26.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t27.txt mm/ || true
+          mkdir -p mm && mv mm_log_u26.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 27" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 54" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
-  t28:
-    needs: t27
+  u27:
+    needs: u26
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -642,13 +620,818 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_t28.txt
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u27.txt
       - name: guardar estado
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p mm && mv mm_log_t28.txt mm/ || true
+          mkdir -p mm && mv mm_log_u27.txt mm/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A mm
-          git commit -m "mm en papel: tramo 28" || echo "sin cambios"
+          git commit -m "mm en papel: tramo 55" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u28:
+    needs: u27
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u28.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u28.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 56" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u29:
+    needs: u28
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u29.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u29.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 57" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u30:
+    needs: u29
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u30.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u30.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 58" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u31:
+    needs: u30
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u31.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u31.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 59" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u32:
+    needs: u31
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u32.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u32.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 60" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u33:
+    needs: u32
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u33.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u33.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 61" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u34:
+    needs: u33
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u34.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u34.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 62" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u35:
+    needs: u34
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u35.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u35.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 63" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u36:
+    needs: u35
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u36.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u36.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 64" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u37:
+    needs: u36
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u37.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u37.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 65" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u38:
+    needs: u37
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u38.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u38.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 66" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u39:
+    needs: u38
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u39.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u39.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 67" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u40:
+    needs: u39
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u40.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u40.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 68" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u41:
+    needs: u40
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u41.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u41.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 69" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u42:
+    needs: u41
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u42.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u42.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 70" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u43:
+    needs: u42
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u43.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u43.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 71" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u44:
+    needs: u43
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u44.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u44.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 72" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u45:
+    needs: u44
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u45.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u45.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 73" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u46:
+    needs: u45
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u46.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u46.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 74" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u47:
+    needs: u46
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u47.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u47.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 75" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u48:
+    needs: u47
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u48.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u48.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 76" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u49:
+    needs: u48
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u49.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u49.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 77" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u50:
+    needs: u49
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u50.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u50.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 78" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u51:
+    needs: u50
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u51.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u51.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 79" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u52:
+    needs: u51
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u52.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u52.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 80" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u53:
+    needs: u52
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u53.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u53.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 81" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u54:
+    needs: u53
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u54.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u54.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 82" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u55:
+    needs: u54
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u55.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u55.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 83" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u56:
+    needs: u55
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u56.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u56.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 84" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u57:
+    needs: u56
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u57.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u57.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 85" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u58:
+    needs: u57
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u58.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u58.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 86" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u59:
+    needs: u58
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u59.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u59.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 87" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u60:
+    needs: u59
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u60.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u60.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 88" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u61:
+    needs: u60
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u61.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u61.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 89" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  u62:
+    needs: u61
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python mm_paper.py --hours 5.6 2>&1 | tee -a mm_log_u62.txt
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p mm && mv mm_log_u62.txt mm/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mm
+          git commit -m "mm en papel: tramo 90" || echo "sin cambios"
           for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
