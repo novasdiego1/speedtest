@@ -85,6 +85,34 @@ def get_metars(icaos):
     return []
 
 
+def get_iem(icaos):
+    """Reportes rutinarios de hoy y ayer (UTC) de IEM: cubre el día local completo (aviationweather solo da ~5 h)."""
+    import io
+    now = dt.datetime.now(dt.timezone.utc)
+    a, b = now - dt.timedelta(days=1), now + dt.timedelta(days=1)
+    params = [("station", i) for i in icaos] + [("data", "tmpc"), ("data", "metar"), ("year1", a.year), ("month1", a.month), ("day1", a.day),
+                                               ("year2", b.year), ("month2", b.month), ("day2", b.day), ("tz", "Etc/UTC"), ("format", "onlycomma"),
+                                               ("latlon", "no"), ("elev", "no"), ("missing", "empty"), ("trace", "empty"), ("direct", "no"), ("report_type", "3")]
+    for _ in range(3):
+        try:
+            r = C.S.get(K5.IEM_URL, params=params, timeout=120)
+            if r.status_code == 200:
+                df = pd.read_csv(io.StringIO(r.text), comment="#")
+                out = []
+                for _, x in df.dropna(subset=["tmpc"]).iterrows():
+                    st = str(x["station"])
+                    st = st if len(st) == 4 else "K" + st
+                    t = int(pd.Timestamp(x["valid"], tz="UTC").timestamp())
+                    out.append({"icaoId": st, "obsTime": t, "temp": float(x["tmpc"]),
+                                "metarType": "SPECI" if str(x.get("metar", "")).startswith("SPECI") else "METAR"})
+                return out
+            C.log(f"IEM HTTP {r.status_code} {r.text[:100]!r}")
+        except Exception as e:  # noqa: BLE001
+            C.log(f"IEM error {e}")
+        time.sleep(3)
+    return []
+
+
 def day_max(metars, ev):
     """{icao: (M, hora_ultimo_reporte_utc)} máxima entera del día local con reportes rutinarios."""
     best = {}
@@ -147,6 +175,7 @@ def main():
     st = load_stations()
     C.log(f"estaciones {len(st)}; duración {minutes} min")
     ev, last_ref = {}, 0
+    iem_cache = []
     rows, cyc = [], []
     t_end = time.time() + minutes * 60
     n = 0
@@ -156,12 +185,15 @@ def main():
             ev = refresh_events(st)
             last_ref = t0
             C.log(f"eventos de hoy: {len(ev)} ciudades, {sum(len(e['brackets']) for e in ev.values())} rangos")
-        mets = get_metars(sorted({e["icao"] for e in ev.values()}))
+        icaos = sorted({e["icao"] for e in ev.values()})
+        if n % 4 == 0 or not iem_cache:
+            iem_cache = get_iem(icaos) or iem_cache
+        mets = get_metars(icaos) + iem_cache
         dm = day_max(mets, ev)
         if n == 0 and mets:
             by = pd.Series([m.get("icaoId") for m in mets]).value_counts()
             tt = [m.get("obsTime") for m in mets if m.get("obsTime")]
-            C.log(f"METAR: {len(by)} estaciones, obs por estación mediana {by.median():.0f} (min {by.min()}, max {by.max()}), "
+            C.log(f"METAR (aviationweather+IEM): {len(by)} estaciones, obs por estación mediana {by.median():.0f} (min {by.min()}, max {by.max()}), "
                   f"más antiguo hace {(time.time() - min(tt)) / 3600:.1f} h, tipos {pd.Series([str(m.get('metarType')) for m in mets]).value_counts().to_dict()}")
         dead = []
         for city, e in ev.items():
