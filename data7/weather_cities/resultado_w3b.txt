@@ -1,0 +1,70 @@
+OK: autopruebas de W3b
+W3b | ciudades con mercados 48, con METAR+zona 46 | eventos resueltos desde 2026-09-14: 4219 | filas candidatas 190432
+consistencia: 'imposibles' que ganaron = 103 de 190147; 'seguros' que perdieron = 18 de 285
+  dead: filas=190147 | q medio 0.0014 | ventaja bruta media +0.0014 | q>=2c 0.31% | q>=5c 0.20%
+  sure: filas=285 | q medio 0.9613 | ventaja bruta media +0.0387 | q>=2c 96.84% | q>=5c 96.84%
+
+Tabla completa (todas las ciudades):
+familia  costo_c  umbral_c  compras  dias  ciudades  ret_medio_pct     t  aciertos  ventaja_c  peor_pct  gan_x_acc_c
+   dead      1.0       1.0      418    59        40          38.92  4.06      0.97      19.20    -100.0        16.09
+   dead      1.0       2.0      330    50        40          55.17  4.21      0.96      24.28    -100.0        20.34
+   dead      1.0       3.0      294    48        38          62.66  4.37      0.96      27.07    -100.0        22.64
+   dead      2.0       1.0      330    50        40          49.07  4.29      0.96      23.28    -100.0        19.34
+   dead      2.0       2.0      294    48        38          55.91  4.45      0.96      26.07    -100.0        21.64
+   dead      2.0       3.0      264    47        37          65.57  4.26      0.95      28.89    -100.0        23.96
+   dead      3.0       1.0      294    48        38          50.43  4.45      0.96      25.07    -100.0        20.64
+   dead      3.0       2.0      264    47        37          58.99  4.34      0.95      27.89    -100.0        22.96
+   dead      3.0       3.0      246    45        37          66.70  4.18      0.95      29.77    -100.0        24.48
+   sure      1.0       1.0        9     9         5         -13.44 -0.79      0.78      18.93    -100.0        -3.29
+   sure      1.0       2.0        7     7         4         -17.78 -0.81      0.71      23.85    -100.0        -4.72
+   sure      1.0       3.0        7     7         4         -17.78 -0.81      0.71      23.85    -100.0        -4.72
+   sure      2.0       1.0        7     7         4         -18.73 -0.86      0.71      22.85    -100.0        -5.72
+   sure      2.0       2.0        7     7         4         -18.73 -0.86      0.71      22.85    -100.0        -5.72
+   sure      2.0       3.0        6     6         4         -22.25 -0.88      0.67      26.28    -100.0        -7.06
+   sure      3.0       1.0        7     7         4         -19.67 -0.92      0.71      21.85    -100.0        -6.72
+   sure      3.0       2.0        6     6         4         -23.16 -0.93      0.67      25.28    -100.0        -8.06
+   sure      3.0       3.0        4     4         3         -35.84 -0.96      0.50      36.84    -100.0       -13.16
+
+Veredicto con la configuración fijada (costo 2c, umbral 1c):
+  dead: VALE LA PENA (paper trading) | 330 compras / 50 días, retorno 49.07% t=4.29, peor pérdida aceptable
+  sure: no alcanza | 7 compras en 7 días (<30 compras o <20 días)
+
+[dead] costo 2c, umbral 1c: por unidad
+      compras  dias  ret_medio  aciertos
+unit                                    
+C         326    49      0.692     0.963
+F           4     3      0.065     0.750
+[dead] persistentes (el siguiente punto aún cumple): 13% | compras por día (media sobre días con alguna): 6.60 | volumen mediano del rango $8,164
+              compras  ret_medio  ganancia_c_x_acc
+city                                              
+mexico-city        40      0.322            19.906
+guangzhou          19      0.299            16.182
+london             18      0.757            17.944
+beijing            17      0.152            15.579
+kuala-lumpur       17      0.340            17.641
+milan              16      0.704            27.869
+helsinki           16      1.088            25.650
+karachi            16      0.874            30.906
+madrid             15      0.250            18.157
+istanbul           15      1.161            36.277
+ankara             14      0.241            23.818
+munich             12      1.463            32.325
+
+[sure] costo 2c, umbral 1c: por unidad
+      compras  dias  ret_medio  aciertos
+unit                                    
+C           7     7     -0.187     0.714
+[sure] persistentes (el siguiente punto aún cumple): 29% | compras por día (media sobre días con alguna): 1.00 | volumen mediano del rango $10,870
+             compras  ret_medio  ganancia_c_x_acc
+city                                             
+mexico-city        4      0.164             12.40
+ankara             1      0.034              3.30
+cape-town          1     -1.000              9.20
+toronto            1     -1.000             97.85
+
+REALISMO (diagnóstico posterior al veredicto formal):
+  precio de 30 min (hasta 12-oct), precio inmediato costo 2c umbral 1c | compras  277 días  27 | ret  +89.57% t=5.34 | aciertos 0.978
+  precio de 30 min (hasta 12-oct), siguiente punto costo 2c umbral 1c | compras   22 días   4 | ret  -11.24% t=-1.21 | aciertos 0.727
+  precio de 5 min (desde 13-oct), precio inmediato costo 2c umbral 1c | compras   53 días  23 | ret   +1.53% t=0.21 | aciertos 0.868
+  precio de 5 min (desde 13-oct), siguiente punto costo 2c umbral 1c | compras   28 días  11 | ret  -22.34% t=-1.25 | aciertos 0.750
+  persistencia (el rango imposible seguía caro en el siguiente punto): 30 min 22.7% de los casos con señal

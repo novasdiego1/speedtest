@@ -6,8 +6,8 @@ sin cambios, escritas ANTES de bajar los datos de las otras ciudades:
 REGLAS FIJADAS ANTES DE VER RESULTADOS
   - Muestra: eventos 'Highest temperature in <ciudad>' del 2026-09-14 al último día resuelto, con todos los rangos resueltos
     (exactamente un ganador y >= 5 rangos). Ciudades: todas las que el recolector (collect7_cities.py) encuentre con estación METAR.
-  - Observaciones: METAR de IEM (rutinarios y especiales; en muchas estaciones solo hh:00, lo que SUBESTIMA la máxima, así que
-    'imposible' lo es de verdad). Un METAR válido a las hh:mm se conoce a las hh:mm+10. Día local de la estación. >= 8 observaciones.
+  - Observaciones: METAR de IEM, SIN los reportes SPECI (el texto de resolución de Polymarket dice que un SPECI no cuenta; corrección
+    hecha antes de ver resultados). En muchas estaciones solo hay hh:00, lo que SUBESTIMA la máxima, así que 'imposible' lo es de verdad. Un METAR válido a las hh:mm se conoce a las hh:mm+10. Día local de la estación. >= 8 observaciones.
   - Máxima M = entero de °C redondeado. Rangos en °F: se usa la cota inferior segura de la máxima en °F = floor(1.8*(M-0.5)+32).
   - Momentos de decisión: cada hora en punto, 13:00 a 21:00 hora local.
   - Precio: último punto de la API v2 cuyo intervalo ya terminó y cuyo sello tiene <= 30 min.
@@ -62,7 +62,7 @@ def obs_tables(me, st):
         z = tz.get(city)
         if not isinstance(z, str):
             continue
-        g = g.copy()
+        g = g[~g["metar"].fillna("").str.startswith("SPECI")].copy()
         u = pd.to_datetime(g["valid"], utc=True)
         g["epoch"] = (u - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta(seconds=1)
         g["day"] = u.dt.tz_convert(z).dt.tz_localize(None).dt.normalize()
@@ -184,6 +184,32 @@ def verdict(T):
     return res
 
 
+def realismo(T):
+    """DIAGNÓSTICO añadido DESPUÉS de ver el veredicto formal (no cambia las reglas): ¿sobrevive la familia 'dead' cuando el precio es fino
+    (eventos desde 2026-10-13, puntos de 5 min) y cuando se compra en el SIGUIENTE punto de precio (latencia de un punto)?"""
+    def run(T_, cost, th, label, execute):
+        t = T_[T_["fam"] == "dead"].sort_values(["day", "h"]).copy()
+        t["tok"] = t["kind"] + t["lo"].astype(str) + t["hi"].astype(str)
+        q = t["q"] if execute == "same" else t["q_next"]
+        ok = ((q - cost) >= th) & (((1 - q) + cost) < 0.995) & q.notna()
+        if execute == "next":
+            ok &= ((t["q"] - cost) >= th)
+        x = t[ok].drop_duplicates(["city", "day", "tok"]).copy()
+        qq = x["q"] if execute == "same" else x["q_next"]
+        x["ret"] = (1 - x["won"]) / ((1 - qq) + cost) - 1
+        s_ = cluster_stats(x["ret"], x["day"].dt.strftime("%Y-%m-%d"))
+        print(f"  {label:36s} costo {cost * 100:.0f}c umbral {th * 100:.0f}c | compras {len(x):4d} días {x['day'].nunique():3d} | "
+              f"ret {s_['mean'] * 100:+7.2f}% t={s_['t']:.2f} | aciertos {(1 - x['won']).mean():.3f}")
+    fine, coarse = T[T["day"] >= "2026-10-13"], T[T["day"] < "2026-10-13"]
+    print("\nREALISMO (diagnóstico posterior al veredicto formal):")
+    for lab, d in (("precio de 30 min (hasta 12-oct)", coarse), ("precio de 5 min (desde 13-oct)", fine)):
+        run(d, 0.02, 0.01, lab + ", precio inmediato", "same")
+        run(d, 0.02, 0.01, lab + ", siguiente punto", "next")
+    dd = T[(T["fam"] == "dead") & (T["day"] < "2026-10-13")]
+    print("  persistencia (el rango imposible seguía caro en el siguiente punto): "
+          f"30 min {((dd['q_next'] - 0.02) >= 0.01).mean() / max(((dd['q'] - 0.02) >= 0.01).mean(), 1e-9):.1%} de los casos con señal")
+
+
 def selftest():
     rows = [dict(city="x", event_date="2026-11-01", kind="le", lo=None, hi=10, unit="C", token0="a", won0=0, volume=1),
             dict(city="x", event_date="2026-11-01", kind="eq", lo=11, hi=11, unit="C", token0="b", won0=0, volume=1),
@@ -239,6 +265,7 @@ def main(data="../data7/weather_cities"):
         print(f"[{fam}] persistentes (el siguiente punto aún cumple): {x['persist'].mean():.0%} | compras por día (media sobre días con alguna): "
               f"{x.groupby('day').size().mean():.2f} | volumen mediano del rango ${x['vol'].median():,.0f}")
         print(x.groupby("city").agg(compras=("ret", "size"), ret_medio=("ret", "mean"), ganancia_c_x_acc=("edge", lambda e: e.mean() * 100)).sort_values("compras", ascending=False).head(12).round(3).to_string())
+    realismo(T)
     return T, R
 
 
