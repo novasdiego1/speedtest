@@ -1,0 +1,6 @@
+08:30:08 autoprueba OK
+08:30:08 estaciones 47; duración 4.0 min
+08:30:09 eventos de hoy: 47 ciudades, 517 rangos
+08:30:09 aviationweather HTTP 502 '<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>Micr'
+08:30:14 ciclo 1: ciudades 47, METAR 400, rangos imposibles 146, con ask<=0.99: 0
+08:34:38 LISTO: 6 ciclos, 0 filas
