@@ -1,0 +1,31 @@
+name: clima-madrid
+on:
+  push:
+    branches: [pm-weather-madrid]
+    paths: ["collect5.py", ".github/workflows/weather_madrid.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas
+      - run: timeout 40m python collect5.py 2>&1 | tee log_weather_madrid.txt
+      - name: guardar
+        if: always()
+        run: |
+          mkdir -p data5/weather_madrid
+          cp -r out/weather_madrid/. data5/weather_madrid/ 2>/dev/null || true
+          cp log_weather_madrid.txt data5/weather_madrid/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data5
+          git commit -m "datos clima madrid" || echo "sin cambios"
+          git pull --rebase origin pm-weather-madrid || true
+          git push origin HEAD:pm-weather-madrid
