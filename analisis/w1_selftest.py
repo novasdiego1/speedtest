@@ -72,11 +72,13 @@ def make_world(world, outdir, seed=1):
             tok = f"{day:%Y%m%d}_{j}"
             mk.append({"event_date": f"{day:%Y-%m-%d}", "kind": kinds[j], "k": int(ks[j]), "token0": tok, "won0": float(won[j]),
                        "closed": True, "volume": 5000.0, "src": "metar"})
-            ts_ = np.arange(day0[i] - 4 * 86400, day0[i] + 86400, 3600) + 3  # puntos al inicio de la hora (+3 s)
-            p = np.where(ts_ <= s1 + 60, q[j] + rng.normal(0, 0.002, len(ts_)), 0)
-            drift = np.clip((ts_ - s1) / (day0[i] + 20 * 3600 - s1), 0, 1)       # después de decidir, la noticia llega
-            p = np.where(ts_ > s1 + 60, (1 - drift) * q[j] + drift * won[j], p)
-            px.append(pd.DataFrame({"token": tok, "t": ts_, "p": np.clip(p, 0.001, 0.999)}))
+            # API v2: buckets de 3 h sellados al INICIO; el precio es el del CIERRE del bucket (el peor caso para mirar el futuro)
+            ts_ = np.arange(day0[i] - 4 * 86400, day0[i] + 86400, 10800)
+            tc = ts_ + 10800
+            p = np.where(tc <= s1 + 60, q[j] + rng.normal(0, 0.002, len(ts_)), 0)
+            drift = np.clip((tc - s1) / (day0[i] + 20 * 3600 - s1), 0, 1)        # después de decidir, la noticia llega
+            p = np.where(tc > s1 + 60, (1 - drift) * q[j] + drift * won[j], p)
+            px.append(pd.DataFrame({"token": tok, "t": ts_, "p": np.clip(p, 0.001, 0.999), "res": 10800}))
     os.makedirs(outdir, exist_ok=True)
     pd.DataFrame(mk).to_csv(f"{outdir}/pm_markets.csv.gz", index=False)
     pd.concat(px).to_csv(f"{outdir}/pm_prices.csv.gz", index=False)
@@ -109,12 +111,16 @@ def test_no_future():
     bad2 = pairs.copy()
     bad2.loc[idx[78], "y"] += 50          # día D-2: sí se conoce
     assert W.calibrate(bad2, day, 2) != base
-    # precio: el punto de las 22:00 no puede usarse a las 21:00; un punto de hace más de 3 h está viejo
+    # precio: cada punto describe [t, t+res]; un bucket que cierra DESPUES de decidir no puede usarse; un punto viejo (>3 h) se descarta
     s = (1_800_000_000 // 86400) * 86400 + 21 * 3600
-    px = pd.DataFrame({"token": ["a"] * 3, "t": [s - 3600 + 3, s + 3, s + 3600 + 3], "p": [0.2, 0.3, 0.9]})
+    px = pd.DataFrame({"token": ["a"] * 3, "t": [s - 6 * 3600, s - 3 * 3600, s], "p": [0.1, 0.2, 0.9], "res": [10800] * 3})
     lk = W.price_lookup(px)
-    assert W.price_at(lk, "a", s) == 0.3 and W.price_at(lk, "a", s - 100) == 0.2
-    assert np.isnan(W.price_at(lk, "a", s - 5 * 3600)) and np.isnan(W.price_at(lk, "zz", s))
+    assert W.price_at(lk, "a", s) == 0.2, "debe usar el bucket que cierra justo al decidir"
+    assert W.price_at(lk, "a", s - 100) == 0.1, "el bucket que cierra a las 21:00 no se conoce a las 20:58"
+    assert W.price_at(lk, "a", s + 5 * 3600) == 0.9 and np.isnan(W.price_at(lk, "a", s + 7 * 3600)), "mas de 3 h desde el cierre = viejo"
+    assert np.isnan(W.price_at(lk, "a", s - 10 * 3600)) and np.isnan(W.price_at(lk, "zz", s))
+    px0 = pd.DataFrame({"token": ["b"] * 2, "t": [s - 3600, s + 60], "p": [0.4, 0.8], "res": [0, 0]})   # operaciones reales (res=0)
+    assert W.price_at(W.price_lookup(px0), "b", s) == 0.4
     # probabilidades: suman 1
     kinds, ks = np.array(["le"] + ["eq"] * 9 + ["ge"]), np.arange(5, 16)
     assert abs(W.probs(kinds, ks, 10.2, 1.3).sum() - 1) < 1e-12

@@ -4,12 +4,15 @@ Idea: la máxima del día en Barajas (LEMD) se puede pronosticar con ECMWF/GFS/I
 para esa máxima y se compra el rango cuando (probabilidad del modelo - precio) supera un umbral.
 
 REGLAS FIJADAS ANTES DE VER RESULTADOS (no se tocan después):
-  - Verdad para calibrar el modelo: máxima del día en METAR de rutina de LEMD (uno por hora), día local de Madrid, entero
-    (se valida contra el rango que Polymarket resolvió; el pago de cada apuesta SIEMPRE usa lo que resolvió Polymarket).
+  - Verdad para calibrar el modelo: máxima del día en los METAR de rutina de LEMD (NOAA ISD: incluye los de hh:30; IEM solo trae
+    los de hh:00 y coincidía apenas 89.5% con Polymarket), día local de Madrid, entero. Se valida contra el rango que Polymarket
+    resolvió; el pago de cada apuesta SIEMPRE usa lo que resolvió Polymarket.
   - Pronóstico: media de ECMWF IFS, GFS e ICON de la corrida de hace 1 día (L1) o 2 días (L2), Open-Meteo
     Previous Runs, máximo de las 08-17 UTC (así solo usa corridas ya publicadas al momento de decidir).
   - Momento de decidir: L1 = 21:00 UTC del día anterior; L2 = 21:00 UTC de dos días antes.
-    Precio = último punto horario <= ese momento (máx 3 h de antigüedad). Rangos o suma de precios raros -> se descarta el día.
+    Precio = último punto de la API v2 de Polymarket cuyo intervalo YA TERMINÓ (t + resolución <= momento), máx 3 h de antigüedad
+    medida desde el fin del intervalo (el endpoint viejo fue retirado; la nueva serie sella cada punto al inicio de su bucket).
+    Rangos o suma de precios raros -> se descarta el día.
   - Distribución: Normal(media + sesgo, sigma) con continuidad por rango. Sesgo y sigma de los últimos 60 días
     con verdad conocida en ese momento (mín 30 días; sigma >= 0.8). Nada del futuro.
   - Costo: 1 centavo sobre el precio (se prueba 2 y 3 solo para la ganadora). No se compra por debajo de 5 centavos.
@@ -30,7 +33,7 @@ from common import MIN_CLUSTERS, cluster_stats, evaluate, holdout_pass, show, sp
 H, D = 3600, 86400
 CORE = ["ecmwf_ifs025", "gfs_seamless", "icon_seamless"]
 WIN, MIN_TRAIN, SIGMA_MIN = 60, 30, 0.8
-COST, PMIN, STALE, TOL = 0.01, 0.05, 3 * H, 90
+COST, PMIN, STALE, TOL = 0.01, 0.05, 3 * H, 0
 S_HOUR = 21
 MIN_REPORTS = 20  # LEMD publica METAR cada hora (24 al día)
 FC_HOURS = list(range(8, 18))
@@ -48,8 +51,22 @@ def local_day(utc):
 
 
 def load(data):
+    isd = f"{data}/isd_lemd.csv.gz"
     return (pd.read_csv(f"{data}/pm_markets.csv.gz"), pd.read_csv(f"{data}/pm_prices.csv.gz"),
-            pd.read_csv(f"{data}/om_prev.csv.gz"), pd.read_csv(f"{data}/lemd_metar.csv.gz"))
+            pd.read_csv(f"{data}/om_prev.csv.gz"), pd.read_csv(f"{data}/lemd_metar.csv.gz"),
+            pd.read_csv(isd) if os.path.exists(isd) else None)
+
+
+def isd_truth(isd, types=("FM-15",), name=None):
+    """Máxima entera del día con todos los METAR (hh:00 y hh:30) de LEMD en NOAA ISD. {'local': serie, 'utc': serie}."""
+    m = isd[isd["REPORT_TYPE"].astype(str).str.strip().isin(types)].dropna(subset=["tmpc"]).copy()
+    m["utc"] = pd.to_datetime(m["DATE"], utc=True)
+    m = m.drop_duplicates(subset=["utc"])
+    out = {}
+    for nm, key in (("local", local_day(m["utc"])), ("utc", m["utc"].dt.tz_localize(None).dt.normalize())):
+        g = m.groupby(key)["tmpc"].agg(["max", "count"])
+        out[nm] = np.floor(g[g["count"] >= MIN_REPORTS]["max"] + 0.5)
+    return out
 
 
 def metar_truth(me):
@@ -127,12 +144,15 @@ def probs(kinds, ks, mu, sigma):
 
 
 def price_lookup(px):
-    px = px.dropna(subset=["p"]).sort_values(["token", "t"])
-    return {tok: (g["t"].values, g["p"].values) for tok, g in px.groupby("token")}
+    """Cada punto describe el intervalo [t, t+res] (res = resolution_seconds; 0 = operación real). Solo se conoce al terminar."""
+    px = px.dropna(subset=["p"]).copy()
+    px["te"] = px["t"] + px["res"].fillna(0).clip(lower=0)
+    px = px.sort_values(["token", "te"])
+    return {tok: (g["te"].values, g["p"].values) for tok, g in px.groupby("token")}
 
 
 def price_at(lk, tok, s):
-    """Último punto con t <= s (+90 s: los puntos horarios vienen sellados hh:00:0x). Si tiene más de 3 h, está viejo."""
+    """Último punto cuyo intervalo terminó <= s (sin tolerancia: la API v2 sella en múltiplos exactos). Si terminó hace más de 3 h, está viejo."""
     if tok not in lk:
         return np.nan
     t, p = lk[tok]
@@ -250,20 +270,25 @@ def calibration_table(B):
 # --------------------------------------------------------------------------- main
 
 def main(data="../data5/weather_madrid"):
-    mk, px, om, me = load(data)
+    mk, px, om, me, isd = load(data)
     ev = resolved_events(mk)
     print(f"W1 | mercados: {len(mk)} rangos | días resueltos completos: {len(ev)} "
           f"({min(ev):%Y-%m-%d} a {max(ev):%Y-%m-%d})" if ev else "W1 | sin días resueltos")
     if not ev:
         return
     print(f"  fuente de resolución por rango: {mk['src'].value_counts(dropna=False).to_dict()}")
-    tr = metar_truth(me)
-    agree = {k: poly_matches(ev, tr[k]) for k in tr}
+    cands = {f"IEM {k}": v for k, v in metar_truth(me).items()}
+    if isd is not None and len(isd):
+        print(f"  ISD: {len(isd)} reportes | tipos {isd['REPORT_TYPE'].astype(str).str.strip().value_counts().head(6).to_dict()}")
+        for types in (("FM-15",), ("FM-15", "FM-16")):
+            for k, v in isd_truth(isd, types).items():
+                cands[f"ISD {'+'.join(types)} {k}"] = v
+    agree = {k: poly_matches(ev, v) for k, v in cands.items()}
     for k, (a, n) in agree.items():
-        print(f"  verdad METAR ({k}) coincide con el rango que resolvió Polymarket: {a:.1%} de {n} días")
-    daydef = "utc" if agree["utc"][0] > agree["local"][0] + 0.03 else "local"
-    y = tr[daydef]
-    print(f"  día usado: {daydef} | días de METAR con >=20 reportes: {len(y)}")
+        print(f"  verdad {k} coincide con el rango que resolvió Polymarket: {a:.1%} de {n} días")
+    best = max(agree, key=lambda k: (round(agree[k][0], 3), "local" in k, "FM-16" not in k))
+    y = cands[best]
+    print(f"  verdad usada: {best} | días con >={MIN_REPORTS} reportes: {len(y)}")
     fb = forecasts(om)
     for lead, s in fb.items():
         print(f"  pronóstico L{lead}: {len(s)} días con los 3 modelos ({s.index.min():%Y-%m-%d} a {s.index.max():%Y-%m-%d})" if len(s) else f"  pronóstico L{lead}: SIN DATOS")
