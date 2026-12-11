@@ -1,0 +1,34 @@
+F1 | monedas 20 | horas 26432 | 2023-12-02 -> 2026-12-07
+funding medio anualizado por moneda (todo el periodo): WIF 25.9%, PEPE 24.1%, NEAR 19.4%, DOGE 19.4%, LINK 17.8%, LTC 14.9% ... TIA 7.3%, APT 5.0%, BNB 4.8%
+funding medio anualizado del conjunto por año: 2023 66.9%, 2024 25.9%, 2025 6.2%, 2026 2.5%
+  entrada 10% costo 0.30%: 206 posiciones | neto medio por posición +1.269% | funding +1.517% base +0.052% | duración media 23.1 d | % posiciones con neto>0 83%
+  entrada 10% costo 0.50%: 206 posiciones | neto medio por posición +1.069% | funding +1.517% base +0.052% | duración media 23.1 d | % posiciones con neto>0 74%
+  entrada 20% costo 0.30%: 109 posiciones | neto medio por posición +2.230% | funding +2.463% base +0.067% | duración media 25.0 d | % posiciones con neto>0 91%
+  entrada 20% costo 0.50%: 109 posiciones | neto medio por posición +2.030% | funding +2.463% base +0.067% | duración media 25.0 d | % posiciones con neto>0 90%
+  entrada 30% costo 0.30%: 76 posiciones | neto medio por posición +2.790% | funding +3.016% base +0.074% | duración media 24.4 d | % posiciones con neto>0 92%
+  entrada 30% costo 0.50%: 76 posiciones | neto medio por posición +2.590% | funding +3.016% base +0.074% | duración media 24.4 d | % posiciones con neto>0 91%
+
+Tabla completa (APR = retorno anualizado simple; capital = nocional/(1+1/3)):
+entrada costo tramo  dias  apr_nocional  apr_capital  meses_pos  peor_caida  peor_dia
+    10% 0.30% train   552         0.296        0.222      1.000      -0.006    -0.006
+    10% 0.30%   val   220         0.075        0.056      1.000      -0.000    -0.000
+    10% 0.30%  hold   330         0.034        0.025      0.667      -0.002    -0.000
+    10% 0.50% train   552         0.267        0.201      0.895      -0.007    -0.006
+    10% 0.50%   val   220         0.046        0.035      1.000      -0.001    -0.000
+    10% 0.50%  hold   330         0.009        0.007      0.500      -0.005    -0.000
+    20% 0.30% train   552         0.290        0.217      1.000      -0.006    -0.006
+    20% 0.30%   val   220         0.052        0.039      0.750       0.000     0.000
+    20% 0.30%  hold   330         0.018        0.014      0.500       0.000     0.000
+    20% 0.50% train   552         0.269        0.201      1.000      -0.007    -0.006
+    20% 0.50%   val   220         0.042        0.031      0.750       0.000     0.000
+    20% 0.50%  hold   330         0.012        0.009      0.500       0.000     0.000
+    30% 0.30% train   552         0.263        0.198      0.895      -0.006    -0.006
+    30% 0.30%   val   220         0.033        0.025      0.625       0.000     0.000
+    30% 0.30%  hold   330         0.006        0.005      0.250       0.000     0.000
+    30% 0.50% train   552         0.247        0.185      0.842      -0.007    -0.006
+    30% 0.50%   val   220         0.027        0.020      0.625       0.000     0.000
+    30% 0.50%  hold   330         0.004        0.003      0.250       0.000     0.000
+
+Elegida en entrenamiento (costo 0.50%): entrada 20% | APR capital train 20.1% | val 3.1%
+HOLDOUT (una vez): APR capital 0.9% | meses positivos 50% | peor caída 0.00% | peor día 0.00%
+VEREDICTO: no alcanza
