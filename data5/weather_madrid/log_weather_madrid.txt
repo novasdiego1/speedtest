@@ -1,19 +1,27 @@
-07:17:03 mercados: 2970 rangos en 270 dias | resueltos: 267 dias | primer dia 2026-03-16 ultimo 2026-12-13
-07:17:03 fuente de resolucion (por rango): {'wunderground': 1738, '': 660, 'metar': 572} | sin parsear: 0
-07:17:05 precios clima: 1000/2970 historiales, 0 puntos
-07:17:07 precios clima: 2000/2970 historiales, 0 puntos
-07:17:08 precios: 0 puntos en 0 tokens
-07:17:13 open-meteo ecmwf_ifs025: 25872 horas | con datos {'prev1': 25056, 'prev2': 25032, 'prev3': 25008} | primer dato {'prev1': '2024-02-04', 'prev2': '2024-02-05'}
-07:17:17 open-meteo gfs_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
-07:17:38 open-meteo icon_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
-07:18:32 open-meteo meteofrance_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
-07:18:37 open-meteo ukmo_seamless: 25872 horas | con datos {'prev1': 16145, 'prev2': 17914, 'prev3': 17107} | primer dato {'prev1': '2024-08-08', 'prev2': '2024-08-07'}
-07:18:46 open-meteo gem_seamless: 25872 horas | con datos {'prev1': 25311, 'prev2': 25404, 'prev3': 25263} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
-07:18:50 open-meteo jma_seamless: 25872 horas | con datos {'prev1': 25872, 'prev2': 25872, 'prev3': 25554} | primer dato {'prev1': '2024-01-01', 'prev2': '2024-01-01'}
-07:18:54 open-meteo ecmwf_aifs025_single: 25872 horas | con datos {'prev1': 15936, 'prev2': 15912, 'prev3': 15888} | primer dato {'prev1': '2025-02-18', 'prev2': '2025-02-19'}
-07:18:56 IEM 2024: 8784 reportes, con temperatura 8784
-07:18:56 IEM 2025 HTTP 429
-07:19:02 IEM 2025: 8761 reportes, con temperatura 8761
-07:19:02 IEM 2026 HTTP 429
-07:19:07 IEM 2026: 8267 reportes, con temperatura 8267
-07:19:07 LISTO en 133s
+07:22:42 mercados: 2970 rangos en 270 dias | resueltos: 267 dias | primer dia 2026-03-16 ultimo 2026-12-13
+07:22:42 fuente de resolucion (por rango): {'wunderground': 1738, '': 660, 'metar': 572} | sin parsear: 0
+07:22:43 probe 2026-12-10 ts60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 probe 2026-12-10 ts10: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 probe 2026-12-10 ts: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 probe 2026-12-10 max60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 probe 2026-12-10 all60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 probe 2026-07-01 ts60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 probe 2026-07-01 ts10: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 probe 2026-07-01 ts: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 probe 2026-07-01 max60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 probe 2026-07-01 all60: HTTP 410 puntos=0 cuerpo='{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p'
+07:22:43 ATENCION: ningun formato devolvio historial de precios
+07:22:47 open-meteo ecmwf_ifs025: 25872 horas | con datos {'prev1': 25056, 'prev2': 25032, 'prev3': 25008} | primer dato {'prev1': '2024-02-04', 'prev2': '2024-02-05'}
+07:22:51 open-meteo gfs_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
+07:22:55 open-meteo icon_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
+07:23:01 open-meteo meteofrance_seamless: 25872 horas | con datos {'prev1': 25428, 'prev2': 25404, 'prev3': 25380} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
+07:23:05 open-meteo ukmo_seamless: 25872 horas | con datos {'prev1': 16145, 'prev2': 17914, 'prev3': 17107} | primer dato {'prev1': '2024-08-08', 'prev2': '2024-08-07'}
+07:23:09 open-meteo gem_seamless: 25872 horas | con datos {'prev1': 25311, 'prev2': 25404, 'prev3': 25263} | primer dato {'prev1': '2024-01-19', 'prev2': '2024-01-20'}
+07:23:12 open-meteo jma_seamless: 25872 horas | con datos {'prev1': 25872, 'prev2': 25872, 'prev3': 25554} | primer dato {'prev1': '2024-01-01', 'prev2': '2024-01-01'}
+07:23:16 open-meteo ecmwf_aifs025_single: 25872 horas | con datos {'prev1': 15936, 'prev2': 15912, 'prev3': 15888} | primer dato {'prev1': '2025-02-18', 'prev2': '2025-02-19'}
+07:23:19 IEM 2024: 8784 reportes, con temperatura 8784
+07:23:19 IEM 2025 HTTP 429
+07:23:24 IEM 2025: 8761 reportes, con temperatura 8761
+07:23:24 IEM 2026 HTTP 429
+07:23:30 IEM 2026: 8267 reportes, con temperatura 8267
+07:23:30 LISTO en 55s
