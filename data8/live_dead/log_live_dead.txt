@@ -21,3 +21,14 @@
 10:13:51 ciclo 41: ciudades 47, METAR 2016 de 47 estaciones con M, rangos imposibles 167 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
 10:28:50 ciclo 61: ciudades 47, METAR 2017 de 47 estaciones con M, rangos imposibles 169 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
 10:39:18 LISTO: 74 ciclos, 0 filas
+10:39:21 autoprueba OK
+10:39:21 estaciones 47; duración 55.0 min
+10:39:22 eventos de hoy: 47 ciudades, 517 rangos
+10:39:22 METAR (aviationweather+IEM): 47 estaciones, obs por estación mediana 45 (min 31, max 49), más antiguo hace 34.7 h, tipos {'METAR': 2004, 'SPECI': 13}
+10:39:23 ciclo 1: ciudades 47, METAR 2017 de 47 estaciones con M, rangos imposibles 169 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
+10:39:23 ejemplo: nyc 39°F or below M=7 libro Sí: {"market": "0x020c612dd938639b3fd80c6c7204defc46000b00000000000000000000000000", "asset_id": "926498567413076512429825687955433471063381427630213582213176400186473185280", "timestamp": "1796985535045", "hash": "e774e5ef544cab0b98a26d210e258ad69b137a7e", "bids": [], "asks": [{"price": "0.999", "size"
+10:54:22 ciclo 21: ciudades 47, METAR 2018 de 47 estaciones con M, rangos imposibles 169 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
+11:09:21 eventos de hoy: 47 ciudades, 517 rangos
+11:09:22 ciclo 41: ciudades 47, METAR 2037 de 47 estaciones con M, rangos imposibles 164 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
+11:24:22 ciclo 61: ciudades 47, METAR 2062 de 47 estaciones con M, rangos imposibles 165 (con compradores de Sí: 0, mejor compra de Sí nan), con costo del No <= 0.99: 0
+11:34:51 LISTO: 74 ciclos, 0 filas
