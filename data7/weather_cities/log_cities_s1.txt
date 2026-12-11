@@ -1,0 +1,25 @@
+08:10:15 autoprueba OK
+08:10:24 shard 1/4: ciudades candidatas 30; con mercados: ['dallas', 'toronto', 'sao-paulo', 'milan', 'beijing', 'warsaw', 'denver', 'cape-town', 'amsterdam', 'wuhan', 'panama-city']
+08:10:25 dallas: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'F': 990} | sin parsear 0 | vol mediana/rango 1662
+08:10:25 dallas: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Dallas Love Field Station in degrees Fahrenheit on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically th"
+08:10:27 toronto: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1596
+08:10:27 toronto: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Toronto Pearson Intl Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifi"
+08:10:29 sao-paulo: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 2136
+08:10:29 sao-paulo: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Sao Paulo-Guarulhos International Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from "
+08:10:30 milan: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1794
+08:10:30 milan: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Malpensa Intl Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically t"
+08:10:32 beijing: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 3167
+08:10:32 beijing: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Beijing Capital International Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA"
+08:10:33 warsaw: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1249
+08:10:33 warsaw: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Warsaw Chopin Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifically t"
+08:10:35 denver: 990 rangos en 90 dias | resueltos 87 | icao=None ({}) | unidades {'F': 990} | sin parsear 0 | vol mediana/rango 1298
+08:10:35 denver: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Buckley Space Force Base Station in degrees Fahrenheit on 14 Sep '26.  The resolution source for this market will be information from NOAA, specific"
+08:10:37 cape-town: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1514
+08:10:37 cape-town: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Cape Town International Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, spec"
+08:10:38 amsterdam: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1182
+08:10:38 amsterdam: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Amsterdam Airport Schiphol Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, specifica"
+08:10:40 wuhan: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 1864
+08:10:40 wuhan: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Wuhan Tianhe International Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, s"
+08:10:42 panama-city: 990 rangos en 90 dias | resueltos 88 | icao=None ({}) | unidades {'C': 990} | sin parsear 0 | vol mediana/rango 433
+08:10:42 panama-city: sin estacion; descripcion: "This market will resolve to the temperature range that contains the highest temperature recorded by NOAA at the Marcos A. Gelabert Intl Airport Station in degrees Celsius on 14 Sep '26.  The resolution source for this market will be information from NOAA, spec"
+08:10:42 LISTO
