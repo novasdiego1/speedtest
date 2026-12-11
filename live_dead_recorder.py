@@ -165,16 +165,21 @@ def main():
         bk = books([d[5] for d in dead]) if dead else {}
         ts = int(time.time())
         cheap = 0
+        n_ok = sum(1 for d_ in dead if best_ask(bk.get(str(d_[5]))))
+        min_ask = min([best_ask(bk.get(str(d_[5])))[0][0] for d_ in dead if best_ask(bk.get(str(d_[5])))] or [float("nan")])
         for city, day, g, M, tlast, tno, tyes in dead:
             asks = best_ask(bk.get(str(tno)))
             a = asks[0] if asks else (None, 0)
             if a[0] is not None and a[0] <= 0.99:
                 cheap += 1
                 rows.append((ts, city, str(day), g, M, tlast, tno, a[0], a[1], ";".join(f"{p:.3f}x{s:.0f}" for p, s in asks[:4])))
-        cyc.append((ts, len(ev), len(dead), cheap, len(mets)))
+        cyc.append((ts, len(ev), len(dead), cheap, len(mets), len(dm), n_ok, min_ask))
         n += 1
         if n % 20 == 1:
-            C.log(f"ciclo {n}: ciudades {len(ev)}, METAR {len(mets)}, rangos imposibles {len(dead)}, con ask<=0.99: {cheap}")
+            C.log(f"ciclo {n}: ciudades {len(ev)}, METAR {len(mets)} de {len(dm)} estaciones con M, rangos imposibles {len(dead)} (libro con ask: {n_ok}, ask mínimo {min_ask}), con ask<=0.99: {cheap}")
+            if n == 1 and dead:
+                d0 = dead[0]
+                C.log(f"ejemplo: {d0[0]} {d0[2]} M={d0[3]} libro No: {json.dumps(bk.get(str(d0[5])))[:400]}")
         if n % 40 == 0:
             flush(o, rows, cyc, seg)
         time.sleep(max(1, CYCLE_S - (time.time() - t0)))
@@ -184,7 +189,7 @@ def main():
 
 def flush(o, rows, cyc, seg):
     pd.DataFrame(rows, columns=["ts", "city", "day", "bracket", "M", "last_obs", "tok_no", "ask_no", "size_ask", "asks"]).to_csv(f"{o}/live_dead_s{seg}.csv.gz", index=False)
-    pd.DataFrame(cyc, columns=["ts", "cities", "dead", "cheap", "metars"]).to_csv(f"{o}/live_dead_cycles_s{seg}.csv", index=False)
+    pd.DataFrame(cyc, columns=["ts", "cities", "dead", "cheap", "metars", "stations_M", "books_with_ask", "min_ask"]).to_csv(f"{o}/live_dead_cycles_s{seg}.csv", index=False)
 
 
 if __name__ == "__main__":
