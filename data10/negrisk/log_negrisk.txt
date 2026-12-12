@@ -1,0 +1,5 @@
+OK: autopruebas de NR1
+22:04:50 gamma events HTTP 422: {'type': 'validation error', 'error': 'offset too large, use /events/keyset for deeper pagination'}
+22:04:50 eventos activos revisados 2100; negRisk completos con >=3 mercados abiertos: 114; tokens 1326
+22:04:52 ciclo 1: eventos 114, tokens 1326, libros 1326, eventos con libros completos 47, mejor ganancia A -0.004 B +0.000, 4s
+22:10:48 LISTO: 6 ciclos, 55 filas
