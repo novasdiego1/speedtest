@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """NR1 (reporte): arbitraje de conjunto completo en eventos negRisk de Polymarket, con libros en vivo (negrisk_recorder.py).
 
-  python nr1_report.py ../data10/negrisk
+  python nr1_report.py ../data10/negrisk2
 
 Criterio fijado ANTES de ver datos: hay algo ejecutable si hay >= 20 episodios distintos (evento-direccion) con ganancia >= 2c por conjunto,
 tamano >= 20 conjuntos, que duren >= 2 ciclos seguidos (ciclos separados <= 150 s), y rendimiento anualizado mediano >= 15% sobre el capital
@@ -63,4 +63,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "../data10/negrisk")
+    main(sys.argv[1] if len(sys.argv) > 1 else "../data10/negrisk2")

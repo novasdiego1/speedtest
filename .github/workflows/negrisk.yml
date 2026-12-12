@@ -23,9 +23,9 @@ jobs:
             LEFT=$((TOTAL-DONE)); STEP=$((LEFT<55?LEFT:55))
             if [ "$SEG" -eq 0 ]; then STEP=6; fi
             timeout $((STEP*60+300)) python negrisk_recorder.py $STEP $SEG 2>&1 | tee -a log_negrisk.txt || true
-            mkdir -p data10/negrisk
-            cp out/negrisk/* data10/negrisk/ 2>/dev/null || true
-            cp log_negrisk.txt data10/negrisk/ || true
+            mkdir -p data10/negrisk2
+            cp out/negrisk2/* data10/negrisk2/ 2>/dev/null || true
+            cp log_negrisk.txt data10/negrisk2/ || true
             git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A data10; git commit -m "negrisk tramo $SEG" || true
             for i in 1 2 3 4 5; do git pull --rebase origin pm-negrisk && git push origin HEAD:pm-negrisk && break; sleep 7; done
