@@ -3,3 +3,15 @@ OK: autopruebas de NR1
 22:04:50 eventos activos revisados 2100; negRisk completos con >=3 mercados abiertos: 114; tokens 1326
 22:04:52 ciclo 1: eventos 114, tokens 1326, libros 1326, eventos con libros completos 47, mejor ganancia A -0.004 B +0.000, 4s
 22:10:48 LISTO: 6 ciclos, 55 filas
+OK: autopruebas de NR1
+22:10:52 gamma events HTTP 422: {'type': 'validation error', 'error': 'offset too large, use /events/keyset for deeper pagination'}
+22:10:52 eventos activos revisados 2100; negRisk completos con >=3 mercados abiertos: 114; tokens 1326
+22:10:55 ciclo 1: eventos 114, tokens 1326, libros 1326, eventos con libros completos 47, mejor ganancia A -0.004 B +0.000, 5s
+22:20:53 ciclo 11: eventos 114, tokens 1326, libros 1326, eventos con libros completos 47, mejor ganancia A +0.009 B +0.000, 3s
+22:30:53 ciclo 21: eventos 114, tokens 1326, libros 1326, eventos con libros completos 48, mejor ganancia A -0.004 B +0.000, 2s
+22:40:52 gamma events HTTP 422: {'type': 'validation error', 'error': 'offset too large, use /events/keyset for deeper pagination'}
+22:40:52 eventos activos revisados 2100; negRisk completos con >=3 mercados abiertos: 114; tokens 1326
+22:40:55 ciclo 31: eventos 114, tokens 1326, libros 1326, eventos con libros completos 47, mejor ganancia A -0.005 B +0.000, 5s
+22:50:53 ciclo 41: eventos 114, tokens 1326, libros 1326, eventos con libros completos 47, mejor ganancia A -0.004 B +0.000, 2s
+23:00:53 ciclo 51: eventos 114, tokens 1326, libros 1326, eventos con libros completos 47, mejor ganancia A +0.009 B +0.000, 2s
+23:05:50 LISTO: 55 ciclos, 498 filas
