@@ -1,12 +1,18 @@
-10:46:15 ciclo 40 trades vistos 40 | cerca: recompensa $73.03, mtm $-21.76 | lejos: recompensa $19.38, mtm $-15.39
-11:16:15 ciclo 80 trades vistos 76 | cerca: recompensa $73.49, mtm $-30.49 | lejos: recompensa $19.48, mtm $-33.05
-11:46:15 ciclo 120 trades vistos 110 | cerca: recompensa $74.00, mtm $-24.34 | lejos: recompensa $19.58, mtm $-40.37
-12:16:15 ciclo 160 trades vistos 139 | cerca: recompensa $74.49, mtm $-24.33 | lejos: recompensa $19.68, mtm $-42.54
-12:46:15 ciclo 200 trades vistos 161 | cerca: recompensa $74.90, mtm $-41.60 | lejos: recompensa $19.77, mtm $-59.23
-13:16:15 ciclo 240 trades vistos 224 | cerca: recompensa $75.43, mtm $-24.16 | lejos: recompensa $19.89, mtm $-32.06
-13:46:15 ciclo 280 trades vistos 270 | cerca: recompensa $76.19, mtm $-27.81 | lejos: recompensa $20.04, mtm $-36.90
-14:16:15 ciclo 320 trades vistos 354 | cerca: recompensa $77.13, mtm $-28.77 | lejos: recompensa $20.25, mtm $-26.22
-14:46:15 ciclo 360 trades vistos 429 | cerca: recompensa $78.13, mtm $-15.18 | lejos: recompensa $20.43, mtm $-14.53
-15:16:15 ciclo 400 trades vistos 512 | cerca: recompensa $79.09, mtm $-17.21 | lejos: recompensa $20.63, mtm $-29.23
-15:46:15 ciclo 440 trades vistos 566 | cerca: recompensa $80.01, mtm $-27.25 | lejos: recompensa $20.82, mtm $-36.50
-15:53:00 fin del tramo
+01:12:32 ciclo 40 trades vistos 50 | cerca: recompensa $198.16, mtm $-1119.04 | lejos: recompensa $47.87, mtm $-425.56 | freno: recompensa $39.95, mtm $31.47
+01:42:32 ciclo 80 trades vistos 236 | cerca: recompensa $198.69, mtm $-1121.69 | lejos: recompensa $47.95, mtm $-427.74 | freno: recompensa $40.54, mtm $29.60
+02:12:32 ciclo 120 trades vistos 289 | cerca: recompensa $199.20, mtm $-1133.64 | lejos: recompensa $48.00, mtm $-445.63 | freno: recompensa $41.10, mtm $21.79
+02:42:32 ciclo 160 trades vistos 316 | cerca: recompensa $199.70, mtm $-1137.10 | lejos: recompensa $48.08, mtm $-452.12 | freno: recompensa $41.65, mtm $19.79
+03:12:32 freno activado 2h: Will Anthropic's valuation hit (HIGH) $1.75T by De (medio 0.520-0.605)
+03:12:32 ciclo 200 trades vistos 340 | cerca: recompensa $200.17, mtm $-1138.65 | lejos: recompensa $48.16, mtm $-469.72 | freno: recompensa $42.18, mtm $18.44
+03:14:02 freno activado 2h: Jensen Huang announced resignation or removal agai (medio 0.365-0.415)
+03:42:32 ciclo 240 trades vistos 364 | cerca: recompensa $201.20, mtm $-1177.78 | lejos: recompensa $48.36, mtm $-503.65 | freno: recompensa $42.36, mtm $9.50
+04:12:32 ciclo 280 trades vistos 373 | cerca: recompensa $202.12, mtm $-1163.50 | lejos: recompensa $48.55, mtm $-482.77 | freno: recompensa $42.53, mtm $14.61
+04:42:32 ciclo 320 trades vistos 390 | cerca: recompensa $202.58, mtm $-1164.08 | lejos: recompensa $48.64, mtm $-480.61 | freno: recompensa $42.73, mtm $14.36
+05:09:32 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.400-0.450)
+05:12:32 freno activado 2h: Will the average Ornn H200 rental price in January (medio 0.535-0.585)
+05:12:32 ciclo 360 trades vistos 426 | cerca: recompensa $203.19, mtm $-1165.90 | lejos: recompensa $48.75, mtm $-484.36 | freno: recompensa $43.05, mtm $8.68
+05:23:47 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.160-0.225)
+05:42:32 ciclo 400 trades vistos 480 | cerca: recompensa $203.73, mtm $-1175.12 | lejos: recompensa $48.84, mtm $-494.67 | freno: recompensa $43.63, mtm $1.92
+06:12:32 ciclo 440 trades vistos 507 | cerca: recompensa $204.35, mtm $-1186.70 | lejos: recompensa $48.92, mtm $-497.57 | freno: recompensa $44.23, mtm $-5.05
+06:17:47 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.585-0.635)
+06:19:17 fin del tramo
