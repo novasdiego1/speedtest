@@ -1,12 +1,17 @@
-05:09:50 ciclo 40 trades vistos 17 | cerca: recompensa $67.80, mtm $11.78 | lejos: recompensa $18.25, mtm $53.02
-05:39:51 ciclo 80 trades vistos 37 | cerca: recompensa $68.19, mtm $11.98 | lejos: recompensa $18.33, mtm $54.16
-06:09:50 ciclo 120 trades vistos 65 | cerca: recompensa $68.57, mtm $11.60 | lejos: recompensa $18.41, mtm $54.09
-06:39:51 ciclo 160 trades vistos 115 | cerca: recompensa $68.98, mtm $-7.56 | lejos: recompensa $18.51, mtm $3.60
-07:09:51 ciclo 200 trades vistos 186 | cerca: recompensa $69.51, mtm $-11.48 | lejos: recompensa $18.63, mtm $-4.08
-07:39:50 ciclo 240 trades vistos 216 | cerca: recompensa $69.98, mtm $-10.03 | lejos: recompensa $18.74, mtm $-15.16
-08:09:50 ciclo 280 trades vistos 309 | cerca: recompensa $70.45, mtm $-12.47 | lejos: recompensa $18.84, mtm $-8.70
-08:39:50 ciclo 320 trades vistos 369 | cerca: recompensa $71.02, mtm $-27.82 | lejos: recompensa $18.95, mtm $-21.81
-09:09:51 ciclo 360 trades vistos 422 | cerca: recompensa $71.56, mtm $-27.52 | lejos: recompensa $19.07, mtm $-21.20
-09:39:50 ciclo 400 trades vistos 473 | cerca: recompensa $72.03, mtm $-23.77 | lejos: recompensa $19.17, mtm $-14.87
-10:09:50 ciclo 440 trades vistos 518 | cerca: recompensa $72.46, mtm $-27.41 | lejos: recompensa $19.26, mtm $-17.39
-10:16:35 fin del tramo
+19:09:57 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.225-0.320)
+19:24:57 freno activado 2h: Will Anthropic's valuation hit (HIGH) $1.75T by De (medio 0.440-0.510)
+19:34:42 freno activado 2h: Government shutdown by December 12? (medio 0.077-0.114)
+19:36:12 ciclo 40 trades vistos 89 | cerca: recompensa $184.04, mtm $-1106.32 | lejos: recompensa $45.04, mtm $-432.91 | freno: recompensa $32.26, mtm $57.80
+20:06:12 ciclo 80 trades vistos 148 | cerca: recompensa $185.18, mtm $-1121.78 | lejos: recompensa $45.20, mtm $-439.25 | freno: recompensa $32.53, mtm $49.56
+20:36:12 ciclo 120 trades vistos 248 | cerca: recompensa $186.88, mtm $-1096.46 | lejos: recompensa $45.68, mtm $-406.71 | freno: recompensa $32.93, mtm $46.16
+21:06:12 ciclo 160 trades vistos 327 | cerca: recompensa $188.14, mtm $-1092.99 | lejos: recompensa $45.81, mtm $-402.06 | freno: recompensa $33.47, mtm $44.83
+21:24:57 freno activado 2h: Will Anthropic's valuation hit (HIGH) $1.75T by De (medio 0.510-0.600)
+21:36:12 ciclo 200 trades vistos 403 | cerca: recompensa $189.78, mtm $-1094.89 | lejos: recompensa $46.20, mtm $-413.59 | freno: recompensa $34.21, mtm $51.47
+21:36:57 freno activado 2h: Government shutdown by December 12? (medio 0.086-0.121)
+22:06:12 ciclo 240 trades vistos 438 | cerca: recompensa $191.76, mtm $-1102.21 | lejos: recompensa $46.69, mtm $-424.81 | freno: recompensa $35.02, mtm $55.95
+22:36:12 ciclo 280 trades vistos 566 | cerca: recompensa $193.32, mtm $-1109.60 | lejos: recompensa $46.94, mtm $-411.13 | freno: recompensa $35.98, mtm $38.83
+23:06:12 ciclo 320 trades vistos 598 | cerca: recompensa $194.87, mtm $-1112.19 | lejos: recompensa $47.32, mtm $-417.90 | freno: recompensa $36.61, mtm $36.20
+23:36:12 ciclo 360 trades vistos 624 | cerca: recompensa $195.76, mtm $-1113.24 | lejos: recompensa $47.47, mtm $-419.43 | freno: recompensa $37.30, mtm $35.95
+00:06:12 ciclo 400 trades vistos 737 | cerca: recompensa $196.71, mtm $-1113.98 | lejos: recompensa $47.64, mtm $-420.16 | freno: recompensa $38.33, mtm $35.48
+00:36:12 ciclo 440 trades vistos 790 | cerca: recompensa $197.55, mtm $-1116.57 | lejos: recompensa $47.76, mtm $-423.46 | freno: recompensa $39.25, mtm $32.63
+00:42:56 fin del tramo
