@@ -1,0 +1,6 @@
+OK: autopruebas de NR1
+22:14:52 keyset: claves {'events': 100, 'next_cursor': 'lT__KSRlAyymBu7_gGyo0BS5Y_q9PDs_tSi--uRn'}
+22:15:03 keyset: eventos leidos 15444, negRisk completos 465
+22:15:03 eventos negRisk completos con >=3 mercados abiertos: 465; tokens 6734
+22:15:08 ciclo 1: eventos 465, tokens 6734, libros 6734, eventos con libros A 414 / B 303, mejor ganancia A +0.032 B +0.000, 16s
+22:20:52 LISTO: 6 ciclos, 489 filas
