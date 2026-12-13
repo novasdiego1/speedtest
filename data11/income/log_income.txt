@@ -1,0 +1,59 @@
+04:10:58 bovedas: 9482; claves de la primera: ['apr', 'pnls', 'summary']
+04:10:58 ejemplo: {"apr": 0.0, "pnls": [["day", ["0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0"]], ["week", ["0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0"]], ["month", ["0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0"]], ["allTime", ["0.0", "7737.619464", "9189.359817", "2610.092706", "260.080016", "260.080016", "260.080016", "260.080016", "260.080016", "260.080016", "260.080016", "260.080016"]]], "summary": {"name": "Snipe Trading", "vaultAddress": "0x00043d4a2c258892172dc6ce5f62e2e3936ae0dc", "lea
+04:10:58 HLP: Hyperliquidity Provider (HLP) 0xdfc24b077bc1425ad1dea75bcb6f8158e10df303 tvl 138458615 apr 0.03938682005511467
+04:10:59 vaultDetails 0xdfc24b07: claves ['name', 'vaultAddress', 'leader', 'description', 'portfolio', 'apr', 'followerState', 'leaderFraction', 'leaderCommission', 'followers', 'maxDistributable', 'maxWithdrawable', 'isClosed', 'relationship', 'allowDeposits', 'alwaysCloseOnWithdraw']; periodos ['day', 'week', 'month', 'allTime', 'perpDay', 'perpWeek', 'perpMonth', 'perpAllTime']
+04:10:59    day: puntos valor 43, pnl 43
+04:10:59    week: puntos valor 63, pnl 63
+04:10:59    month: puntos valor 45, pnl 45
+04:10:59    allTime: puntos valor 105, pnl 105
+04:10:59    perpDay: puntos valor 43, pnl 43
+04:10:59    perpWeek: puntos valor 64, pnl 64
+04:10:59    perpMonth: puntos valor 47, pnl 47
+04:10:59    perpAllTime: puntos valor 95, pnl 95
+04:10:59 vaultDetails 0x469f6902: claves ['name', 'vaultAddress', 'leader', 'description', 'portfolio', 'apr', 'followerState', 'leaderFraction', 'leaderCommission', 'followers', 'maxDistributable', 'maxWithdrawable', 'isClosed', 'relationship', 'allowDeposits', 'alwaysCloseOnWithdraw']; periodos ['day', 'week', 'month', 'allTime', 'perpDay', 'perpWeek', 'perpMonth', 'perpAllTime']
+04:10:59    day: puntos valor 13, pnl 13
+04:10:59    week: puntos valor 65, pnl 65
+04:10:59    month: puntos valor 45, pnl 45
+04:10:59    allTime: puntos valor 57, pnl 57
+04:10:59    perpDay: puntos valor 13, pnl 13
+04:10:59    perpWeek: puntos valor 65, pnl 65
+04:10:59    perpMonth: puntos valor 45, pnl 45
+04:10:59    perpAllTime: puntos valor 57, pnl 57
+04:11:00 vaultDetails 0xb0a55f13: claves ['name', 'vaultAddress', 'leader', 'description', 'portfolio', 'apr', 'followerState', 'leaderFraction', 'leaderCommission', 'followers', 'maxDistributable', 'maxWithdrawable', 'isClosed', 'relationship', 'allowDeposits', 'alwaysCloseOnWithdraw']; periodos ['day', 'week', 'month', 'allTime', 'perpDay', 'perpWeek', 'perpMonth', 'perpAllTime']
+04:11:00    day: puntos valor 13, pnl 13
+04:11:00    week: puntos valor 62, pnl 62
+04:11:00    month: puntos valor 44, pnl 44
+04:11:00    allTime: puntos valor 89, pnl 89
+04:11:00    perpDay: puntos valor 13, pnl 13
+04:11:00    perpWeek: puntos valor 62, pnl 62
+04:11:00    perpMonth: puntos valor 44, pnl 44
+04:11:00    perpAllTime: puntos valor 89, pnl 89
+04:11:01 vaultDetails 0xd6e56265: claves ['name', 'vaultAddress', 'leader', 'description', 'portfolio', 'apr', 'followerState', 'leaderFraction', 'leaderCommission', 'followers', 'maxDistributable', 'maxWithdrawable', 'isClosed', 'relationship', 'allowDeposits', 'alwaysCloseOnWithdraw']; periodos ['day', 'week', 'month', 'allTime', 'perpDay', 'perpWeek', 'perpMonth', 'perpAllTime']
+04:11:01    day: puntos valor 27, pnl 27
+04:11:01    week: puntos valor 59, pnl 59
+04:11:01    month: puntos valor 46, pnl 46
+04:11:01    allTime: puntos valor 71, pnl 71
+04:11:01    perpDay: puntos valor 27, pnl 27
+04:11:01    perpWeek: puntos valor 59, pnl 59
+04:11:01    perpMonth: puntos valor 46, pnl 46
+04:11:01    perpAllTime: puntos valor 71, pnl 71
+04:11:01 vaultDetails 0x1e37a337: claves ['name', 'vaultAddress', 'leader', 'description', 'portfolio', 'apr', 'followerState', 'leaderFraction', 'leaderCommission', 'followers', 'maxDistributable', 'maxWithdrawable', 'isClosed', 'relationship', 'allowDeposits', 'alwaysCloseOnWithdraw']; periodos ['day', 'week', 'month', 'allTime', 'perpDay', 'perpWeek', 'perpMonth', 'perpAllTime']
+04:11:01    day: puntos valor 13, pnl 13
+04:11:01    week: puntos valor 60, pnl 60
+04:11:01    month: puntos valor 46, pnl 46
+04:11:01    allTime: puntos valor 73, pnl 73
+04:11:01    perpDay: puntos valor 13, pnl 13
+04:11:01    perpWeek: puntos valor 60, pnl 60
+04:11:01    perpMonth: puntos valor 46, pnl 46
+04:11:01    perpAllTime: puntos valor 73, pnl 73
+04:11:02 vaultDetails 0x53f8f390: claves ['name', 'vaultAddress', 'leader', 'description', 'portfolio', 'apr', 'followerState', 'leaderFraction', 'leaderCommission', 'followers', 'maxDistributable', 'maxWithdrawable', 'isClosed', 'relationship', 'allowDeposits', 'alwaysCloseOnWithdraw']; periodos ['day', 'week', 'month', 'allTime', 'perpDay', 'perpWeek', 'perpMonth', 'perpAllTime']
+04:11:02    day: puntos valor 13, pnl 13
+04:11:02    week: puntos valor 63, pnl 63
+04:11:02    month: puntos valor 47, pnl 47
+04:11:02    allTime: puntos valor 40, pnl 40
+04:11:02    perpDay: puntos valor 13, pnl 13
+04:11:02    perpWeek: puntos valor 63, pnl 63
+04:11:02    perpMonth: puntos valor 47, pnl 47
+04:11:02    perpAllTime: puntos valor 40, pnl 40
+04:11:04 DeFiLlama: 15082 pools, stablecoin con TVL>=20M: 208
+04:11:04 LISTO
