@@ -15,3 +15,17 @@ OK: autopruebas de NR1
 22:50:53 ciclo 41: eventos 114, tokens 1326, libros 1326, eventos con libros completos 47, mejor ganancia A -0.004 B +0.000, 2s
 23:00:53 ciclo 51: eventos 114, tokens 1326, libros 1326, eventos con libros completos 47, mejor ganancia A +0.009 B +0.000, 2s
 23:05:50 LISTO: 55 ciclos, 498 filas
+OK: autopruebas de NR1
+23:05:53 keyset: claves {'events': 100, 'next_cursor': 'lT__KSRlAyymBu7_gGyo0BS5Y_q9PDs_tSi--uRn'}
+23:07:07 keyset: eventos leidos 15357, negRisk completos 465
+23:07:07 eventos negRisk completos con >=3 mercados abiertos: 465; tokens 6734
+23:07:16 ciclo 1: eventos 465, tokens 6734, libros 6734, eventos con libros A 413 / B 303, mejor ganancia A +0.032 B +0.000, 83s
+23:16:25 ciclo 11: eventos 465, tokens 6734, libros 6734, eventos con libros A 411 / B 303, mejor ganancia A +0.036 B +0.000, 9s
+23:26:26 ciclo 21: eventos 465, tokens 6734, libros 6734, eventos con libros A 412 / B 303, mejor ganancia A +0.032 B +0.000, 9s
+23:36:17 keyset: claves {'events': 100, 'next_cursor': 'lT__KSRlAyymBu7_gGyo0BS5Y_q9PDs_tSi--uRn'}
+23:36:50 keyset: eventos leidos 15332, negRisk completos 465
+23:36:50 eventos negRisk completos con >=3 mercados abiertos: 465; tokens 6734
+23:37:00 ciclo 31: eventos 465, tokens 6734, libros 6734, eventos con libros A 412 / B 302, mejor ganancia A +0.032 B +0.004, 43s
+23:46:27 ciclo 41: eventos 465, tokens 6734, libros 6734, eventos con libros A 413 / B 302, mejor ganancia A +0.032 B +0.000, 10s
+23:56:25 ciclo 51: eventos 465, tokens 6734, libros 6734, eventos con libros A 413 / B 301, mejor ganancia A +0.032 B +0.000, 9s
+00:01:17 LISTO: 55 ciclos, 4560 filas
