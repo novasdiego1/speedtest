@@ -1,0 +1,25 @@
+name: escaneo-ingresos
+on:
+  push:
+    branches: [pm-income]
+    paths: ["income_scan.py", ".github/workflows/income_scan.yml"]
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python income_scan.py 2>&1 | tee log_income.txt
+      - name: guardar
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data11/income && cp log_income.txt data11/income/ || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data11; git commit -m "escaneo de ingresos" || true
+          for i in 1 2 3 4 5; do git pull --rebase origin pm-income && git push origin HEAD:pm-income && break; sleep 7; done
