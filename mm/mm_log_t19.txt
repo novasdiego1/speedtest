@@ -1,0 +1,15 @@
+14:36:46 freno activado 2h: Will Anthropic's valuation hit (HIGH) $1.75T by De (medio 0.460-0.525)
+14:52:31 ciclo 40 trades vistos 41 | cerca: recompensa $254.11, mtm $-1121.67 | lejos: recompensa $58.19, mtm $-428.95 | freno: recompensa $94.57, mtm $28.25
+15:22:31 ciclo 80 trades vistos 103 | cerca: recompensa $254.63, mtm $-1158.37 | lejos: recompensa $58.27, mtm $-490.67 | freno: recompensa $94.93, mtm $34.43
+15:52:31 ciclo 120 trades vistos 169 | cerca: recompensa $255.38, mtm $-1125.65 | lejos: recompensa $58.37, mtm $-459.83 | freno: recompensa $95.28, mtm $33.76
+16:22:31 ciclo 160 trades vistos 200 | cerca: recompensa $255.80, mtm $-1169.26 | lejos: recompensa $58.42, mtm $-510.36 | freno: recompensa $95.57, mtm $35.57
+16:36:46 freno activado 2h: Will Anthropic's valuation hit (HIGH) $1.75T by De (medio 0.730-0.875)
+16:52:31 ciclo 200 trades vistos 248 | cerca: recompensa $256.20, mtm $-1132.55 | lejos: recompensa $58.48, mtm $-462.92 | freno: recompensa $95.85, mtm $32.09
+17:22:31 ciclo 240 trades vistos 275 | cerca: recompensa $256.69, mtm $-1125.76 | lejos: recompensa $58.56, mtm $-461.13 | freno: recompensa $96.09, mtm $32.52
+17:52:31 ciclo 280 trades vistos 301 | cerca: recompensa $257.60, mtm $-1112.97 | lejos: recompensa $58.68, mtm $-447.61 | freno: recompensa $96.45, mtm $33.02
+18:22:31 ciclo 320 trades vistos 329 | cerca: recompensa $258.04, mtm $-1141.40 | lejos: recompensa $58.73, mtm $-476.78 | freno: recompensa $96.79, mtm $35.50
+18:36:46 freno activado 2h: Will Anthropic's valuation hit (HIGH) $1.75T by De (medio 0.740-0.850)
+18:52:31 ciclo 360 trades vistos 349 | cerca: recompensa $258.30, mtm $-1150.31 | lejos: recompensa $58.77, mtm $-488.16 | freno: recompensa $97.07, mtm $34.94
+19:22:31 ciclo 400 trades vistos 371 | cerca: recompensa $258.53, mtm $-1151.13 | lejos: recompensa $58.80, mtm $-490.18 | freno: recompensa $97.35, mtm $33.43
+19:52:31 ciclo 440 trades vistos 434 | cerca: recompensa $258.73, mtm $-1189.97 | lejos: recompensa $58.83, mtm $-535.12 | freno: recompensa $97.61, mtm $37.98
+19:59:16 fin del tramo
