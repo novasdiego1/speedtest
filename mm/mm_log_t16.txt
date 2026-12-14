@@ -1,0 +1,17 @@
+22:03:36 ciclo 40 trades vistos 18 | cerca: recompensa $234.49, mtm $-1177.42 | lejos: recompensa $54.20, mtm $-407.02 | freno: recompensa $78.08, mtm $2.80
+22:33:36 ciclo 80 trades vistos 24 | cerca: recompensa $234.89, mtm $-1174.51 | lejos: recompensa $54.27, mtm $-404.69 | freno: recompensa $78.52, mtm $6.40
+23:03:36 ciclo 120 trades vistos 27 | cerca: recompensa $235.20, mtm $-1173.92 | lejos: recompensa $54.32, mtm $-404.52 | freno: recompensa $78.86, mtm $6.78
+23:33:36 ciclo 160 trades vistos 29 | cerca: recompensa $235.48, mtm $-1174.63 | lejos: recompensa $54.38, mtm $-404.93 | freno: recompensa $79.21, mtm $5.46
+00:03:36 ciclo 200 trades vistos 49 | cerca: recompensa $235.83, mtm $-1157.45 | lejos: recompensa $54.50, mtm $-406.62 | freno: recompensa $79.61, mtm $14.69
+00:16:21 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.300-0.355)
+00:17:06 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.565-0.625)
+00:32:51 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.105-0.155)
+00:33:36 ciclo 240 trades vistos 75 | cerca: recompensa $236.48, mtm $-1164.62 | lejos: recompensa $54.63, mtm $-413.23 | freno: recompensa $80.27, mtm $3.92
+01:03:36 ciclo 280 trades vistos 83 | cerca: recompensa $236.82, mtm $-1164.40 | lejos: recompensa $54.70, mtm $-411.88 | freno: recompensa $80.59, mtm $4.09
+01:19:21 freno activado 2h: Will the US Section 232 tariff rate on Canadian pr (medio 0.425-0.515)
+01:33:36 ciclo 320 trades vistos 135 | cerca: recompensa $237.86, mtm $-1152.53 | lejos: recompensa $55.02, mtm $-418.39 | freno: recompensa $81.25, mtm $17.22
+01:34:21 freno activado 2h: Will Anthropic's valuation hit (HIGH) $1.75T by De (medio 0.505-0.580)
+02:03:36 ciclo 360 trades vistos 176 | cerca: recompensa $238.59, mtm $-1148.10 | lejos: recompensa $55.12, mtm $-395.37 | freno: recompensa $81.67, mtm $23.06
+02:33:36 ciclo 400 trades vistos 179 | cerca: recompensa $239.08, mtm $-1149.03 | lejos: recompensa $55.21, mtm $-397.50 | freno: recompensa $81.99, mtm $22.45
+03:03:36 ciclo 440 trades vistos 181 | cerca: recompensa $239.41, mtm $-1149.60 | lejos: recompensa $55.27, mtm $-398.52 | freno: recompensa $82.28, mtm $21.81
+03:10:21 fin del tramo
