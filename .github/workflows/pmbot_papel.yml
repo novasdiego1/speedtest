@@ -1,0 +1,1570 @@
+name: pmbot-papel
+on:
+  push:
+    branches: [pm-btc-study]
+    paths: ["pmbot/START"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pmbot-papel
+  cancel-in-progress: false
+jobs:
+  b01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b01.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b01.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 1" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b02:
+    needs: b01
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b02.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b02.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 2" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b03:
+    needs: b02
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b03.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b03.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 3" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b04:
+    needs: b03
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b04.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b04.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 4" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b05:
+    needs: b04
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b05.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b05.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 5" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b06:
+    needs: b05
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b06.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b06.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 6" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b07:
+    needs: b06
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b07.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b07.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 7" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b08:
+    needs: b07
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b08.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b08.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 8" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b09:
+    needs: b08
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b09.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b09.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 9" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b10:
+    needs: b09
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b10.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b10.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 10" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b11:
+    needs: b10
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b11.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b11.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 11" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b12:
+    needs: b11
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b12.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b12.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 12" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b13:
+    needs: b12
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b13.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b13.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 13" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b14:
+    needs: b13
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b14.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b14.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 14" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b15:
+    needs: b14
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b15.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b15.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 15" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b16:
+    needs: b15
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b16.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b16.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 16" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b17:
+    needs: b16
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b17.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b17.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 17" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b18:
+    needs: b17
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b18.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b18.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 18" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b19:
+    needs: b18
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b19.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b19.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 19" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b20:
+    needs: b19
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b20.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b20.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 20" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b21:
+    needs: b20
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b21.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b21.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 21" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b22:
+    needs: b21
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b22.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b22.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 22" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b23:
+    needs: b22
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b23.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b23.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 23" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b24:
+    needs: b23
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b24.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b24.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 24" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b25:
+    needs: b24
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b25.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b25.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 25" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b26:
+    needs: b25
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b26.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b26.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 26" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b27:
+    needs: b26
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b27.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b27.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 27" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b28:
+    needs: b27
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b28.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b28.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 28" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b29:
+    needs: b28
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b29.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b29.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 29" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b30:
+    needs: b29
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b30.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b30.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 30" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b31:
+    needs: b30
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b31.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b31.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 31" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b32:
+    needs: b31
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b32.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b32.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 32" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b33:
+    needs: b32
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b33.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b33.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 33" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b34:
+    needs: b33
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b34.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b34.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 34" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b35:
+    needs: b34
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b35.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b35.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 35" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b36:
+    needs: b35
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b36.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b36.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 36" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b37:
+    needs: b36
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b37.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b37.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 37" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b38:
+    needs: b37
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b38.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b38.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 38" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b39:
+    needs: b38
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b39.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b39.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 39" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b40:
+    needs: b39
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b40.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b40.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 40" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b41:
+    needs: b40
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b41.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b41.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 41" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b42:
+    needs: b41
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b42.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b42.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 42" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b43:
+    needs: b42
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b43.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b43.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 43" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b44:
+    needs: b43
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b44.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b44.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 44" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b45:
+    needs: b44
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b45.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b45.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 45" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b46:
+    needs: b45
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b46.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b46.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 46" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b47:
+    needs: b46
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b47.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b47.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 47" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b48:
+    needs: b47
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b48.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b48.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 48" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b49:
+    needs: b48
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b49.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b49.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 49" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b50:
+    needs: b49
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b50.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b50.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 50" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b51:
+    needs: b50
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b51.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b51.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 51" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b52:
+    needs: b51
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b52.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b52.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 52" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b53:
+    needs: b52
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b53.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b53.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 53" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b54:
+    needs: b53
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b54.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b54.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 54" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b55:
+    needs: b54
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b55.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b55.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 55" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b56:
+    needs: b55
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b56.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b56.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 56" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b57:
+    needs: b56
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b57.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b57.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 57" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b58:
+    needs: b57
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b58.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b58.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 58" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b59:
+    needs: b58
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b59.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b59.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 59" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
+  b60:
+    needs: b59
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b60.txt
+        env:
+          MODE: paper
+          DATA_DIR: bot_data
+      - name: guardar estado
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p bot_data && mv bot_log_b60.txt bot_data/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bot_data
+          git commit -m "pmbot papel: tramo 60" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
