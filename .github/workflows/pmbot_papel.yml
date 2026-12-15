@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests websocket-client
-      - run: python -m pmbot.main --hours 5.6 2>&1 | tee bot_log_b01.txt
+      - run: python -m pmbot.main --hours 0.15 2>&1 | tee bot_log_b01.txt
         env:
           MODE: paper
           DATA_DIR: bot_data
