@@ -1,0 +1,19 @@
+01:40:11 websocket reconecta: Connection to remote host was lost.
+02:05:03 ciclo 40 trades vistos 22 | cerca: recompensa $263.80, mtm $-1179.12 | lejos: recompensa $60.01, mtm $-551.97 | freno: recompensa $102.60, mtm $39.82
+02:14:48 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.140-0.265)
+02:35:03 ciclo 80 trades vistos 132 | cerca: recompensa $265.01, mtm $-1173.16 | lejos: recompensa $60.34, mtm $-550.20 | freno: recompensa $103.59, mtm $43.50
+03:05:03 ciclo 120 trades vistos 228 | cerca: recompensa $265.86, mtm $-1176.64 | lejos: recompensa $60.51, mtm $-553.51 | freno: recompensa $104.31, mtm $39.39
+03:35:03 ciclo 160 trades vistos 261 | cerca: recompensa $266.35, mtm $-1181.46 | lejos: recompensa $60.59, mtm $-552.51 | freno: recompensa $104.71, mtm $33.50
+04:05:03 ciclo 200 trades vistos 269 | cerca: recompensa $266.72, mtm $-1184.36 | lejos: recompensa $60.66, mtm $-553.19 | freno: recompensa $105.03, mtm $30.50
+04:12:33 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.445-0.495)
+04:35:03 ciclo 240 trades vistos 327 | cerca: recompensa $267.19, mtm $-1185.94 | lejos: recompensa $60.73, mtm $-554.79 | freno: recompensa $105.41, mtm $24.60
+04:42:33 freno activado 2h: Will the US Section 232 tariff rate on Canadian pr (medio 0.485-0.545)
+05:05:03 ciclo 280 trades vistos 393 | cerca: recompensa $267.58, mtm $-1184.11 | lejos: recompensa $60.82, mtm $-554.27 | freno: recompensa $105.71, mtm $28.05
+05:11:03 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.125-0.175)
+05:35:03 ciclo 320 trades vistos 470 | cerca: recompensa $268.12, mtm $-1195.56 | lejos: recompensa $60.97, mtm $-563.02 | freno: recompensa $106.16, mtm $17.65
+06:05:03 ciclo 360 trades vistos 499 | cerca: recompensa $268.48, mtm $-1194.83 | lejos: recompensa $61.04, mtm $-556.05 | freno: recompensa $106.41, mtm $19.22
+06:20:48 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.435-0.485)
+06:35:03 ciclo 400 trades vistos 546 | cerca: recompensa $268.94, mtm $-1186.91 | lejos: recompensa $61.12, mtm $-553.27 | freno: recompensa $106.72, mtm $26.87
+07:05:03 ciclo 440 trades vistos 573 | cerca: recompensa $269.35, mtm $-1197.15 | lejos: recompensa $61.22, mtm $-557.06 | freno: recompensa $107.06, mtm $17.63
+07:10:08 websocket reconecta: Connection to remote host was lost.
+07:11:48 fin del tramo
