@@ -40,3 +40,21 @@ Errores encontrados y corregidos: precios viejos de Polymarket, retornos logarí
 y los puntos horarios de Polymarket vienen al inicio de la hora (no al final).
 
 El market making en papel en vivo está en `../mm_paper.py` (resultados en `../mm/`, resumen con `../mm_report.py`).
+
+## Market making en papel en Polymarket (7–15 dic 2026)
+
+Simulador `../mm_paper.py`: órdenes virtuales en 20 mercados con recompensas de liquidez, llenados con
+trades reales por WebSocket (respetando la cola), recompensa estimada con la fórmula oficial
+(contando el libro del NO como competencia, sesgo conservador) y posiciones valoradas al punto medio.
+Comparación de variantes: `python3 compare.py` (arrastra el último valor de cada mercado).
+
+| Variante | Total 7–15 dic | Desde que existe 'freno' (10-dic, 118 h) | Peor momento (desde 10-dic) |
+|---|---|---|---|
+| cerca (35% del spread máx.) | -$942 (TIME Person of the Year: -$1,102) | +$86 | -$19 |
+| lejos (70%) | -$518 | -$124 | -$123 |
+| freno (cerca + se retira 2 h si el medio se mueve > spread máx. en 30 min) | +$107 | +$110 | -$1 |
+
+Capital comprometido ~US$2,000. Recompensa estimada de 'freno': ~$22/día.
+Limitaciones: recompensa estimada, no cobrada; 'freno' no enfrentó un evento como TIME; órdenes
+actualizadas cada 45 s (un bot real debe hacerlo en segundos).
+Errata: la constante de fin de prueba estaba mal (31-dic); se detuvo a mano el 15-dic.

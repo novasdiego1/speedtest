@@ -1,9 +1,6 @@
 name: market-making-en-papel
 on:
-  push:
-    branches: [pm-btc-study]
-    paths: ["mm_paper.py", ".github/workflows/mm_paper.yml"]
-  workflow_dispatch:
+  workflow_dispatch:  # solo manual: la prueba de 7 días terminó el 15-dic-2026
 permissions:
   contents: write
 concurrency:
