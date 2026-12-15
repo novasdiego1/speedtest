@@ -1,0 +1,15 @@
+07:33:48 freno activado 2h: Will the average Ornn H200 rental price in Decembe (medio 0.145-0.195)
+07:40:22 websocket reconecta: Connection to remote host was lost.
+07:41:18 ciclo 40 trades vistos 54 | cerca: recompensa $269.74, mtm $-1205.45 | lejos: recompensa $61.33, mtm $-559.99 | freno: recompensa $107.39, mtm $7.18
+08:11:18 ciclo 80 trades vistos 143 | cerca: recompensa $270.18, mtm $-1196.45 | lejos: recompensa $61.43, mtm $-559.14 | freno: recompensa $107.74, mtm $10.59
+08:41:18 ciclo 120 trades vistos 148 | cerca: recompensa $270.52, mtm $-1195.82 | lejos: recompensa $61.52, mtm $-559.70 | freno: recompensa $108.02, mtm $9.71
+09:11:18 ciclo 160 trades vistos 220 | cerca: recompensa $270.81, mtm $-1191.81 | lejos: recompensa $61.59, mtm $-554.81 | freno: recompensa $108.28, mtm $18.96
+09:41:18 ciclo 200 trades vistos 228 | cerca: recompensa $271.09, mtm $-1189.87 | lejos: recompensa $61.65, mtm $-554.81 | freno: recompensa $108.51, mtm $20.14
+10:11:18 ciclo 240 trades vistos 294 | cerca: recompensa $271.36, mtm $-1182.83 | lejos: recompensa $61.72, mtm $-538.83 | freno: recompensa $108.77, mtm $28.23
+10:24:54 websocket reconecta: Connection to remote host was lost.
+10:41:18 ciclo 280 trades vistos 340 | cerca: recompensa $271.66, mtm $-1191.00 | lejos: recompensa $61.79, mtm $-553.19 | freno: recompensa $109.07, mtm $20.51
+11:11:18 ciclo 320 trades vistos 378 | cerca: recompensa $271.91, mtm $-1203.59 | lejos: recompensa $61.86, mtm $-558.16 | freno: recompensa $109.31, mtm $10.64
+11:41:18 ciclo 360 trades vistos 388 | cerca: recompensa $272.25, mtm $-1203.68 | lejos: recompensa $61.92, mtm $-562.34 | freno: recompensa $109.64, mtm $9.59
+12:11:18 ciclo 400 trades vistos 394 | cerca: recompensa $272.60, mtm $-1205.62 | lejos: recompensa $61.99, mtm $-562.34 | freno: recompensa $109.99, mtm $8.41
+12:41:18 ciclo 440 trades vistos 429 | cerca: recompensa $272.95, mtm $-1212.35 | lejos: recompensa $62.08, mtm $-579.62 | freno: recompensa $110.34, mtm $-2.27
+12:48:03 fin del tramo
