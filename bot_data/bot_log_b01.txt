@@ -1,0 +1,7 @@
+2026-12-15 14:25:17 modo papel | capital $300 | hasta 4 mercados
+2026-12-15 14:25:24 excluidos por evento programado: rental price=33, election=11, announce=8, fed=6, nomination=6, box office=5, vs=5, primary=2
+2026-12-15 14:25:24 + Howard Lutnick out as Secretary of Commerce by January 31, 2027? | $100/día | v=6.5c | mín 20 | recompensa estimada $5.06/día
+2026-12-15 14:25:24 + Howard Lutnick out as Secretary of Commerce by March 31, 2027? | $100/día | v=6.5c | mín 100 | recompensa estimada $9.46/día
+2026-12-15 14:25:24 + Will OpenAI’s valuation be between $1.15T and $1.30T at the end of Dec | $66/día | v=6.5c | mín 20 | recompensa estimada $1.54/día
+2026-12-15 14:25:24 + Cloudflare warning revealed as an elliptic-curve weakness by March 31? | $200/día | v=4.5c | mín 20 | recompensa estimada $0.79/día
+2026-12-15 14:34:18 fin del tramo | pnl posiciones $0.00 | recompensa estimada hoy $0.05
