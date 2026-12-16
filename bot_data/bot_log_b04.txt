@@ -1,0 +1,4 @@
+2026-12-16 01:47:12 modo papel | capital $300 | hasta 4 mercados
+2026-12-16 04:15:20 freno 2h: Will OpenAI’s valuation be between $1.15T and $1.30T at
+2026-12-16 06:15:20 freno 2h: Will OpenAI’s valuation be between $1.15T and $1.30T at
+2026-12-16 07:23:12 fin del tramo | pnl posiciones $-5.40 | recompensa estimada hoy $1.36
