@@ -1,0 +1,11 @@
+2026-12-17 17:01:21 modo papel | capital $300 | hasta 4 mercados
+2026-12-17 17:15:57 llenado venta 44 @ 0.58 | Howard Lutnick out as Secretary of Commerce by Mar
+2026-12-17 17:30:09 freno 2h: Howard Lutnick out as Secretary of Commerce by March 31
+2026-12-17 17:30:54 llenado venta 19 @ 0.45 | Will OpenAI’s valuation be between $1.15T and $1.3
+2026-12-17 17:30:54 llenado venta 1 @ 0.45 | Will OpenAI’s valuation be between $1.15T and $1.3
+2026-12-17 17:30:54 freno 2h: Will OpenAI’s valuation be between $1.15T and $1.30T at
+2026-12-17 18:08:51 llenado compra 2 @ 0.26 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-17 18:08:51 llenado compra 18 @ 0.26 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-17 19:30:55 freno 2h: Will OpenAI’s valuation be between $1.15T and $1.30T at
+2026-12-17 21:57:00 llenado venta 1 @ 0.3 | Will OpenAI’s valuation be between $1.15T and $1.3
+2026-12-17 22:37:22 fin del tramo | pnl posiciones $-3.27 | recompensa estimada hoy $19.16
