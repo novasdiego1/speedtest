@@ -1,0 +1,5 @@
+2026-12-17 11:25:02 modo papel | capital $300 | hasta 4 mercados
+2026-12-17 11:35:09 websocket reconecta: Connection to remote host was lost.
+2026-12-17 14:39:03 freno 2h: Howard Lutnick out as Secretary of Commerce by March 31
+2026-12-17 15:35:38 llenado compra 20 @ 0.3 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-17 17:01:02 fin del tramo | pnl posiciones $-1.36 | recompensa estimada hoy $14.82
