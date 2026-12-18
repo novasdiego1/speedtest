@@ -16,7 +16,7 @@ import sys
 import time
 
 from . import config as C
-from .core import (Feed, Freno, competition_q, day_key, fetch_books, log, parse_book, qmin, score,
+from .core import (Feed, Freno, competition_q, day_key, fetch_books, http, log, parse_book, qmin, score,
                    select_markets, target_quotes)
 from .executors import LiveExecutor, PaperExecutor
 
@@ -85,6 +85,26 @@ class Bot:
                 self.feed.stop()
             self.feed = Feed(assets) if assets else None
 
+    def refresh_rates(self, now):
+        """La tasa de recompensa de un mercado puede bajar (OpenAI pasó de $66 a $4/día): releerla cada 30 min."""
+        if now - self.state.get("last_rates", 0) < 1800:
+            return
+        self.state["last_rates"] = now
+        for cid, m in self.active().items():
+            d = http("GET", f"{C.CLOB}/rewards/markets/{cid}")
+            rows = (d or {}).get("data") if isinstance(d, dict) else None
+            if rows is None:
+                continue
+            r = rows[0] if rows else {}
+            rate = sum(float(c.get("rate_per_day") or 0) for c in r.get("rewards_config") or [])
+            if abs(rate - m["rate"]) > 0.01:
+                log(f"tasa de recompensa cambió {m['rate']:.0f} -> {rate:.0f} $/día: {m['question'][:50]}")
+                m["rate"] = rate
+            m["competitiveness"] = r.get("market_competitiveness")
+            if rate < C.MIN_RATE:
+                self.ex.cancel_market(m); m["active"] = False
+                log("mercado retirado por recompensa baja:", m["question"][:60])
+
     def stop_all(self, why):
         log("DETENIDO:", why)
         self.ex.cancel_all(self.active())
@@ -103,6 +123,7 @@ class Bot:
         while time.time() < deadline:
             now = time.time()
             self.maybe_select(now)
+            self.refresh_rates(now)
             act = self.active()
             if not act:
                 log("sin mercados elegibles; reintento en 10 min"); time.sleep(600); continue
@@ -131,19 +152,23 @@ class Bot:
                             if a in (m["yes"], m["no"]) and p is not None and s is not None)
                 self.ex.on_trades(m, tr, self.log_fill)
                 # recompensa estimada con las órdenes que estuvieron puestas
+                nb = books.get(m["no"])
+                qb = competition_q(ybk, parse_book(nb) if nb else None, mid, m["v"])
+                broken = (asks[0][0] - bids[0][0] > m["v"]) or qb <= 0  # libro vacío o roto: el medio no significa nada
                 q = dict(self.ex.quotes(m))
                 q1 = score(m["v"], mid - q["bid"]) * m["size"] if "bid" in q else 0.0
                 q2 = score(m["v"], q["ask"] - mid) * m["size"] if "ask" in q else 0.0
                 qo = qmin(q1, q2, mid)
-                if qo > 0:
-                    nb = books.get(m["no"])
-                    qb = competition_q(ybk, parse_book(nb) if nb else None, mid, m["v"])
-                    m["last_q"] = [round(qo, 2), round(qb, 2)]
-                    self.state["rewards"][day] = self.state["rewards"].get(day, 0) + m["rate"] * (dt / 86400) * qo / (qb + qo)
+                m["last_q"] = [round(qo, 2), round(qb, 2)]
+                if qo > 0 and not broken:
+                    inc = m["rate"] * (dt / 86400) * qo / (qb + qo)
+                    self.state["rewards"][day] = self.state["rewards"].get(day, 0) + inc
+                    rm = self.state.setdefault("rewards_mkt", {}).setdefault(day, {})
+                    rm[cid] = rm.get(cid, 0) + inc
                 if self.freno.update(cid, now, mid, m["v"]):
                     log(f"freno 2h: {m['question'][:55]}")
                 halted = self.state["halted_day"] == day
-                if halted or self.freno.paused(cid, now) or not (0.05 <= mid <= 0.95):
+                if halted or broken or self.freno.paused(cid, now) or not (0.05 <= mid <= 0.95):
                     self.ex.cancel_market(m)
                     continue
                 bid, ask = target_quotes(mid, m["v"], m["tick"], bids[0][0], asks[0][0], self.ex.inventory(m), m["size"])
