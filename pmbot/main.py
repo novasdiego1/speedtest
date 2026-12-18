@@ -138,6 +138,7 @@ class Bot:
                 if qo > 0:
                     nb = books.get(m["no"])
                     qb = competition_q(ybk, parse_book(nb) if nb else None, mid, m["v"])
+                    m["last_q"] = [round(qo, 2), round(qb, 2)]
                     self.state["rewards"][day] = self.state["rewards"].get(day, 0) + m["rate"] * (dt / 86400) * qo / (qb + qo)
                 if self.freno.update(cid, now, mid, m["v"]):
                     log(f"freno 2h: {m['question'][:55]}")
@@ -160,6 +161,11 @@ class Bot:
                 self.stop_all(f"tope de pérdida diaria ({pnl - ds:.2f} <= {C.DAILY_STOP}); se reanuda mañana (UTC)")
             if now - last_snap >= 60:
                 last_snap = now
+                with open(f"{C.DATA_DIR}/competencia_{C.MODE}.csv", "a", newline="") as cf:
+                    cw = csv.writer(cf)
+                    for cid, m in act.items():
+                        if m.get("last_q"):
+                            cw.writerow([int(now), cid, m["last_q"][0], m["last_q"][1], round(m["rate"], 2)])
                 for cid, m in act.items():
                     self.sw.writerow([int(now), m["question"][:60], round(mids.get(cid, 0), 4), round(self.ex.inventory(m), 2),
                                       round(pnl, 2), round(self.state["rewards"].get(day, 0), 3),
