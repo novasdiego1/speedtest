@@ -1,0 +1,5 @@
+2026-12-17 22:37:41 modo papel | capital $300 | hasta 4 mercados
+2026-12-17 22:46:59 llenado compra 20 @ 0.26 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-17 23:24:26 llenado venta 1 @ 0.3 | Will OpenAI’s valuation be between $1.15T and $1.3
+2026-12-17 23:39:50 websocket reconecta: Connection to remote host was lost.
+2026-12-18 04:13:43 fin del tramo | pnl posiciones $-2.71 | recompensa estimada hoy $12.22
