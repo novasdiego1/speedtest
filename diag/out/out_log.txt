@@ -1,0 +1,6 @@
+fichas encontradas: 4 de 4
+Cloudflare warning revealed as an elliptic-curve w | campos: ['condition_id', 'created_at', 'end_date', 'event_id', 'event_slug', 'group_item_title', 'image', 'market_competitiveness', 'market_id', 'market_slug', 'one_day_price_change', 'question', 'rewards_config', 'rewards_max_spread', 'rewards_min_size', 'spread', 'tokens', 'volume_24hr']
+Howard Lutnick out as Secretary of Commerce by Mar | campos: ['condition_id', 'created_at', 'end_date', 'event_id', 'event_slug', 'group_item_title', 'image', 'market_competitiveness', 'market_id', 'market_slug', 'one_day_price_change', 'question', 'rewards_config', 'rewards_max_spread', 'rewards_min_size', 'spread', 'tokens', 'volume_24hr']
+Howard Lutnick out as Secretary of Commerce by Jan | campos: ['condition_id', 'created_at', 'end_date', 'event_id', 'event_slug', 'group_item_title', 'image', 'market_competitiveness', 'market_id', 'market_slug', 'one_day_price_change', 'question', 'rewards_config', 'rewards_max_spread', 'rewards_min_size', 'spread', 'tokens', 'volume_24hr']
+Will OpenAI’s valuation be between $1.15T and $1.3 | campos: ['count', 'data', 'limit', 'next_cursor']
+muestras: 80

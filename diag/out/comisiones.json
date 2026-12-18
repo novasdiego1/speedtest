@@ -1,0 +1,50 @@
+{
+ "0x979457e17c3e22ad38013638c1c9372c8eeb12c3e1f2399af1ab1db045a9e933|yes": {
+  "fee_rate": {
+   "base_fee": 1000
+  },
+  "fee_rate_bps": null
+ },
+ "0x979457e17c3e22ad38013638c1c9372c8eeb12c3e1f2399af1ab1db045a9e933|no": {
+  "fee_rate": {
+   "base_fee": 1000
+  },
+  "fee_rate_bps": null
+ },
+ "0x5d0adcceef0930057e2c661ed75450cb44a2a2e165bb5979472d631ae4c91a30|yes": {
+  "fee_rate": {
+   "base_fee": 1000
+  },
+  "fee_rate_bps": null
+ },
+ "0x5d0adcceef0930057e2c661ed75450cb44a2a2e165bb5979472d631ae4c91a30|no": {
+  "fee_rate": {
+   "base_fee": 1000
+  },
+  "fee_rate_bps": null
+ },
+ "0x35d4dd4f4015cd281b9f24cabb3075d762f78c61769794d83d47eef2a0cc6bad|yes": {
+  "fee_rate": {
+   "base_fee": 1000
+  },
+  "fee_rate_bps": null
+ },
+ "0x35d4dd4f4015cd281b9f24cabb3075d762f78c61769794d83d47eef2a0cc6bad|no": {
+  "fee_rate": {
+   "base_fee": 1000
+  },
+  "fee_rate_bps": null
+ },
+ "0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000|yes": {
+  "fee_rate": {
+   "base_fee": 1000
+  },
+  "fee_rate_bps": null
+ },
+ "0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000|no": {
+  "fee_rate": {
+   "base_fee": 1000
+  },
+  "fee_rate_bps": null
+ }
+}

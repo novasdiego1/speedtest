@@ -1,0 +1,162 @@
+{
+ "0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
+  "condition_id": "0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000",
+  "market_id": "7560590",
+  "market_slug": "cloudflare-warning-revealed-as-an-elliptic-curve-weakness-by-march-31",
+  "question": "Cloudflare warning revealed as an elliptic-curve weakness by March 31?",
+  "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/another-cloudflare-outage-by-december-31-ZvgP8wCUPojG.png",
+  "market_competitiveness": 7.2644,
+  "rewards_config": [
+   {
+    "asset_address": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+    "start_date": "2026-12-07",
+    "end_date": "2500-12-31",
+    "rate_per_day": 200,
+    "total_rewards": 0,
+    "id": 5582212
+   }
+  ],
+  "rewards_max_spread": 4.5,
+  "rewards_min_size": 20,
+  "spread": 0.01,
+  "tokens": [
+   {
+    "token_id": "454574058852334340052935066107764742693849366728788880957325247845201084416",
+    "outcome": "Yes",
+    "price": 0.655
+   },
+   {
+    "token_id": "454574058852334340052935066107764742693849366728788880957325247845201084417",
+    "outcome": "No",
+    "price": 0.345
+   }
+  ],
+  "group_item_title": "Elliptic-curve weakness",
+  "volume_24hr": 60350.72006,
+  "event_id": "1501045",
+  "event_slug": "cloudflare-ceos-encryption-warning-what-was-found",
+  "created_at": "2026-12-03T15:25:02.481723Z",
+  "one_day_price_change": 0.195,
+  "end_date": "2027-04-01 03:59:00+00"
+ },
+ "0x5d0adcceef0930057e2c661ed75450cb44a2a2e165bb5979472d631ae4c91a30": {
+  "condition_id": "0x5d0adcceef0930057e2c661ed75450cb44a2a2e165bb5979472d631ae4c91a30",
+  "market_id": "7179306",
+  "market_slug": "howard-lutnick-out-as-secretary-of-commerce-by-march-31-2027",
+  "question": "Howard Lutnick out as Secretary of Commerce by March 31, 2027?",
+  "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/howard-lutnick-out-as-secretary-of-commerce-by-march-31-cRpf0x7C77h-.jpg",
+  "market_competitiveness": 3.830907,
+  "rewards_config": [
+   {
+    "asset_address": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+    "start_date": "2026-12-11",
+    "end_date": "2500-12-31",
+    "rate_per_day": 100,
+    "total_rewards": 0,
+    "id": 5223437
+   }
+  ],
+  "rewards_max_spread": 6.5,
+  "rewards_min_size": 100,
+  "spread": 0.02,
+  "tokens": [
+   {
+    "token_id": "115360015266054811727227396635125355876031874659250457994909222227823431444532",
+    "outcome": "Yes",
+    "price": 0.49
+   },
+   {
+    "token_id": "78811309128702278873309380654092280459803094912140032299982456910540389974866",
+    "outcome": "No",
+    "price": 0.51
+   }
+  ],
+  "group_item_title": "March 31, 2027",
+  "volume_24hr": 11294.97414,
+  "event_id": "326604",
+  "event_slug": "howard-lutnick-out-as-secretary-of-commerce-by-december-31",
+  "created_at": "2026-03-30T21:23:17.315724Z",
+  "one_day_price_change": -0.065,
+  "end_date": "2028-01-01 04:59:00+00"
+ },
+ "0x979457e17c3e22ad38013638c1c9372c8eeb12c3e1f2399af1ab1db045a9e933": {
+  "condition_id": "0x979457e17c3e22ad38013638c1c9372c8eeb12c3e1f2399af1ab1db045a9e933",
+  "market_id": "7751490",
+  "market_slug": "howard-lutnick-out-as-secretary-of-commerce-by-january-31-2027",
+  "question": "Howard Lutnick out as Secretary of Commerce by January 31, 2027?",
+  "image": "",
+  "market_competitiveness": 15.132833,
+  "rewards_config": [
+   {
+    "asset_address": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+    "start_date": "2026-12-11",
+    "end_date": "2500-12-31",
+    "rate_per_day": 100,
+    "total_rewards": 0,
+    "id": 5777837
+   }
+  ],
+  "rewards_max_spread": 6.5,
+  "rewards_min_size": 20,
+  "spread": 0.02,
+  "tokens": [
+   {
+    "token_id": "90667472792143527863543489906662305300954351736172220314347561266352409137612",
+    "outcome": "Yes",
+    "price": 0.21
+   },
+   {
+    "token_id": "106592822561077063653307331821855112704867799460241987897586171152855956552674",
+    "outcome": "No",
+    "price": 0.79
+   }
+  ],
+  "group_item_title": "January 31, 2027",
+  "volume_24hr": 7887.358141,
+  "event_id": "326604",
+  "event_slug": "howard-lutnick-out-as-secretary-of-commerce-by-december-31",
+  "created_at": "2026-03-30T21:23:17.315724Z",
+  "one_day_price_change": -0.095,
+  "end_date": "2028-01-01 04:59:00+00"
+ },
+ "0x35d4dd4f4015cd281b9f24cabb3075d762f78c61769794d83d47eef2a0cc6bad": {
+  "data": [
+   {
+    "condition_id": "0x35d4dd4f4015cd281b9f24cabb3075d762f78c61769794d83d47eef2a0cc6bad",
+    "question": "Will OpenAI\u2019s valuation be between $1.15T and $1.30T at the end of December 2026?",
+    "market_slug": "will-openais-valuation-be-between-1pt15t-and-1pt30t-at-the-end-of-december-2026",
+    "event_slug": "openais-valuation-end-of-december-2026",
+    "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-openai-release-a-new-frontier-model-by-december-13-sPNirq9Ogx-3.png",
+    "tokens": [
+     {
+      "token_id": "34723998909748684355008101856646188459867533686892347464903116607853556852068",
+      "outcome": "Yes",
+      "price": 0.375
+     },
+     {
+      "token_id": "104074468906541922848734576885172286103556664267491245106628512296997808597101",
+      "outcome": "No",
+      "price": 0.625
+     }
+    ],
+    "rewards_config": [
+     {
+      "asset_address": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+      "start_date": "2026-12-18",
+      "end_date": "2500-12-31",
+      "id": 4797708,
+      "rate_per_day": 4,
+      "total_rewards": 0,
+      "total_days": 173139
+     }
+    ],
+    "rewards_max_spread": 6.5,
+    "rewards_min_size": 20,
+    "market_competitiveness": 0
+   }
+  ],
+  "next_cursor": "LTE=",
+  "limit": 100,
+  "count": 1
+ }
+}
