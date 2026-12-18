@@ -1,0 +1,12 @@
+2026-12-18 04:14:01 modo papel | capital $300 | hasta 4 mercados
+2026-12-18 04:41:30 llenado compra 35 @ 0.52 | Howard Lutnick out as Secretary of Commerce by Mar
+2026-12-18 04:41:30 llenado compra 65 @ 0.52 | Howard Lutnick out as Secretary of Commerce by Mar
+2026-12-18 04:41:32 llenado compra 20 @ 0.22 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-18 04:44:32 freno 2h: Howard Lutnick out as Secretary of Commerce by March 31
+2026-12-18 05:51:46 llenado venta 20 @ 0.23 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-18 05:52:44 llenado venta 4 @ 0.23 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-18 05:52:44 llenado venta 5 @ 0.23 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-18 07:02:39 llenado compra 9 @ 0.45 | Howard Lutnick out as Secretary of Commerce by Mar
+2026-12-18 07:02:39 llenado compra 91 @ 0.45 | Howard Lutnick out as Secretary of Commerce by Mar
+2026-12-18 09:11:52 websocket reconecta: Connection to remote host was lost.
+2026-12-18 09:50:02 fin del tramo | pnl posiciones $-11.91 | recompensa estimada hoy $28.51
