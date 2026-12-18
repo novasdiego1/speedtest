@@ -238,8 +238,9 @@ def target_quotes(mid, v, tick, best_bid, best_ask, inv, size):
     tb = min(tb, best_ask - tick)
     ta = max(ta, best_bid + tick)
     cap = C.INV_CAP_MULT * size
-    bid = round(tb, 4) if inv < cap and 0 < tb < 1 else None
-    ask = round(ta, 4) if inv > -cap and 0 < ta < 1 else None
+    # una orden llena completa no debe pasar el tope (antes podía pasarlo por hasta un tamaño)
+    bid = round(tb, 4) if inv + size <= cap + 1e-9 and 0 < tb < 1 else None
+    ask = round(ta, 4) if inv - size >= -cap - 1e-9 and 0 < ta < 1 else None
     return bid, ask
 
 
