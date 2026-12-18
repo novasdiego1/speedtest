@@ -1,0 +1,29 @@
+name: diagnostico-recompensas
+on:
+  push:
+    branches: [pm-btc-study]
+    paths: ["diag/diag_rewards.py", ".github/workflows/diag.yml"]
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pm-btc-study
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests websocket-client
+      - run: python diag/diag_rewards.py 2>&1 | tee diag/out_log.txt
+      - name: guardar
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p diag/out && mv diag/out_log.txt diag/out/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A diag/out
+          git commit -m "diagnóstico de recompensas" || echo "sin cambios"
+          for k in 1 2 3 4 5; do git pull --rebase origin pm-btc-study && git push origin HEAD:pm-btc-study && break; sleep 10; done
