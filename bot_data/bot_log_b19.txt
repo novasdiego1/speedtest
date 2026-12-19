@@ -1,0 +1,24 @@
+2026-12-19 13:52:12 modo papel | capital $300 | hasta 4 mercados
+2026-12-19 14:13:21 llenado compra 12 @ 0.75 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 14:13:21 llenado compra 25 @ 0.75 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 14:13:21 llenado compra 63 @ 0.75 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 15:38:43 llenado venta 6 @ 0.745 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 15:38:43 llenado venta 5 @ 0.745 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 15:38:43 llenado venta 5 @ 0.745 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 15:38:43 llenado venta 70 @ 0.745 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 15:38:43 llenado venta 4 @ 0.745 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:21:03 llenado compra 100 @ 0.686 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:31:00 llenado venta 10 @ 0.721 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:31:00 llenado venta 9 @ 0.721 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:31:00 llenado venta 14 @ 0.721 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:31:00 llenado venta 41 @ 0.721 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:31:00 llenado venta 25 @ 0.721 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:33:21 tasa de recompensa cambió 250 -> 255 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:35:03 llenado venta 8 @ 0.733 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:35:03 llenado venta 2 @ 0.733 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:39:34 llenado venta 5 @ 0.769 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:39:34 llenado venta 18 @ 0.769 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 16:39:34 freno 2h: Will Avengers: Doomsday have the best domestic opening 
+2026-12-19 17:03:22 tasa de recompensa cambió 255 -> 244 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 17:33:22 tasa de recompensa cambió 244 -> 250 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 19:28:13 fin del tramo | pnl posiciones $-4.50 | recompensa estimada hoy $3.38
