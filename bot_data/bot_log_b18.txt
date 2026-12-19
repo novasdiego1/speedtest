@@ -1,0 +1,9 @@
+2026-12-19 08:15:37 modo papel | capital $300 | hasta 4 mercados
+2026-12-19 09:55:24 websocket reconecta: Connection to remote host was lost.
+2026-12-19 10:46:34 websocket reconecta: Connection to remote host was lost.
+2026-12-19 11:33:16 tasa de recompensa cambió 250 -> 258 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 12:03:17 tasa de recompensa cambió 258 -> 264 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 12:33:18 tasa de recompensa cambió 264 -> 257 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 13:03:19 tasa de recompensa cambió 257 -> 250 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 13:23:16 llenado venta 40 @ 0.797 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 13:51:38 fin del tramo | pnl posiciones $-4.06 | recompensa estimada hoy $2.58
