@@ -1,0 +1,15 @@
+2026-12-19 02:39:18 modo papel | capital $300 | hasta 4 mercados
+2026-12-19 02:39:35 excluidos por evento programado: rental price=31, election=13, box office=8, announce=8, nomination=7, fed=5, inflation=5, vs=5
+2026-12-19 02:39:35 + Will Avengers: Doomsday have the best domestic opening weekend in 2026 | $250/día | v=6.5c | mín 100 | recompensa estimada $45.67/día
+2026-12-19 03:03:06 tasa de recompensa cambió 250 -> 245 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 03:33:07 tasa de recompensa cambió 245 -> 256 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 04:03:07 tasa de recompensa cambió 256 -> 250 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 05:24:08 llenado compra 9 @ 0.697 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 05:25:24 websocket reconecta: Connection to remote host was lost.
+2026-12-19 06:03:10 tasa de recompensa cambió 250 -> 256 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 06:33:11 tasa de recompensa cambió 256 -> 250 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 06:45:45 llenado compra 100 @ 0.71 | Will Avengers: Doomsday have the best domestic ope
+2026-12-19 07:03:12 tasa de recompensa cambió 250 -> 261 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 07:33:13 tasa de recompensa cambió 261 -> 250 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 07:46:05 freno 2h: Will Avengers: Doomsday have the best domestic opening 
+2026-12-19 08:15:18 fin del tramo | pnl posiciones $-7.13 | recompensa estimada hoy $1.73
