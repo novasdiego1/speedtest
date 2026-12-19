@@ -36,7 +36,8 @@ DATA_DIR = os.environ.get("DATA_DIR", "bot_data")
 # Mercados con anuncios o eventos programados: alto riesgo de salto (lección de TIME Person of the Year)
 EXCLUDE_KW = [
     "person of the year", "award", "oscar", "grammy", "emmy", "golden globe", "nobel", "ballon",
-    "time 100", "most streamed", "spotify", "billboard", "box office",
+    "time 100", "most streamed", "spotify", "billboard", "box office", "opening weekend", "domestic opening",
+    "gross", "rotten tomatoes", "release",
     "election", "vote", "votes", "primary", "nominee", "nomination", "poll", "approval rating",
     "announce", "cpi", "inflation", "fomc", "fed ", "interest rate", "jobs report", "unemployment",
     "gdp", "tariff", "rental price", "h100", "h200", "b200", "gpu", "earnings", "verdict", "ruling",

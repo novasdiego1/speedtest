@@ -16,8 +16,8 @@ import sys
 import time
 
 from . import config as C
-from .core import (Feed, Freno, competition_q, day_key, fetch_books, http, log, parse_book, qmin, score,
-                   select_markets, target_quotes)
+from .core import (Feed, Freno, competition_q, day_key, excluded, fetch_books, http, log, parse_book, qmin,
+                   score, select_markets, target_quotes)
 from .executors import LiveExecutor, PaperExecutor
 
 
@@ -97,9 +97,14 @@ class Bot:
                 continue
             r = rows[0] if rows else {}
             rate = sum(float(c.get("rate_per_day") or 0) for c in r.get("rewards_config") or [])
-            if abs(rate - m["rate"]) > 0.01:
+            if abs(rate - m["rate"]) > 0.10 * max(m["rate"], 1):
                 log(f"tasa de recompensa cambió {m['rate']:.0f} -> {rate:.0f} $/día: {m['question'][:50]}")
-                m["rate"] = rate
+            m["rate"] = rate
+            why = excluded(m["question"])
+            if why:
+                self.ex.cancel_market(m); m["active"] = False
+                log(f"mercado retirado por evento programado ('{why.strip()}'):", m["question"][:60])
+                continue
             m["competitiveness"] = r.get("market_competitiveness")
             if rate < C.MIN_RATE:
                 self.ex.cancel_market(m); m["active"] = False
