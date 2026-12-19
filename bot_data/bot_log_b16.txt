@@ -1,0 +1,8 @@
+2026-12-18 21:02:58 modo papel | capital $300 | hasta 4 mercados
+2026-12-18 21:02:58 tasa de recompensa cambió 66 -> 4 $/día: Will OpenAI’s valuation be between $1.15T and $1.3
+2026-12-18 21:02:58 mercado retirado por recompensa baja: Will OpenAI’s valuation be between $1.15T and $1.30T at the 
+2026-12-18 22:00:55 freno 2h: Howard Lutnick out as Secretary of Commerce by March 31
+2026-12-18 23:19:30 llenado compra 10 @ 0.15 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-18 23:19:30 llenado compra 10 @ 0.15 | Howard Lutnick out as Secretary of Commerce by Jan
+2026-12-19 00:56:27 llenado venta 100 @ 0.39 | Howard Lutnick out as Secretary of Commerce by Mar
+2026-12-19 02:38:59 fin del tramo | pnl posiciones $-11.82 | recompensa estimada hoy $0.55
