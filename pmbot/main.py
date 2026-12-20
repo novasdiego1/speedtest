@@ -16,8 +16,8 @@ import sys
 import time
 
 from . import config as C
-from .core import (Feed, Freno, competition_q, day_key, excluded, fetch_books, http, log, parse_book, qmin,
-                   score, select_markets, target_quotes)
+from .core import (Feed, Freno, competition_q, current_rate, day_key, excluded, fetch_books, http, log,
+                   parse_book, qmin, score, select_markets, target_quotes)
 from .executors import LiveExecutor, PaperExecutor
 
 
@@ -61,6 +61,11 @@ class Bot:
     def active(self):
         return {cid: m for cid, m in self.state["markets"].items() if m.get("active", True)}
 
+    def unwinding(self):
+        """Mercados retirados que todavía tienen inventario: solo se cotiza el lado que lo reduce."""
+        return {cid: m for cid, m in self.state["markets"].items()
+                if not m.get("active", True) and abs(self.ex.inventory(m)) >= 5 and not (m["end_ts"] and time.time() > m["end_ts"])}
+
     def maybe_select(self, now):
         act = self.active()
         if now - self.last_select < C.RESELECT_SEC and act:
@@ -79,7 +84,7 @@ class Bot:
                 log(f"+ {info['question'][:70]} | ${info['rate']:.0f}/día | v={info['v']*100:.1f}c | "
                     f"mín {info['size']:.0f} | recompensa estimada ${info['est_day']:.2f}/día")
         act = self.active()
-        assets = sorted(t for m in act.values() for t in (m["yes"], m["no"]))
+        assets = sorted(t for m in {**act, **self.unwinding()}.values() for t in (m["yes"], m["no"]))
         if self.feed is None or sorted(self.feed.assets) != assets:
             if self.feed:
                 self.feed.stop()
@@ -96,7 +101,7 @@ class Bot:
             if rows is None:
                 continue
             r = rows[0] if rows else {}
-            rate = sum(float(c.get("rate_per_day") or 0) for c in r.get("rewards_config") or [])
+            rate = current_rate(r, now)
             if abs(rate - m["rate"]) > 0.10 * max(m["rate"], 1):
                 log(f"tasa de recompensa cambió {m['rate']:.0f} -> {rate:.0f} $/día: {m['question'][:50]}")
             m["rate"] = rate
@@ -138,7 +143,8 @@ class Bot:
             time.sleep(max(0, 1 - (time.time() - now)))
             now = time.time()
             dt, last = min(now - last, 120), now
-            books = fetch_books([t for m in act.values() for t in (m["yes"], m["no"])])
+            unw = self.unwinding()
+            books = fetch_books([t for m in {**act, **unw}.values() for t in (m["yes"], m["no"])])
             trades = self.feed.drain() if self.feed else []
             self.ex.refresh(act)
             mids, day = {}, day_key(now)
@@ -178,6 +184,23 @@ class Bot:
                     continue
                 bid, ask = target_quotes(mid, m["v"], m["tick"], bids[0][0], asks[0][0], self.ex.inventory(m), m["size"])
                 self.ex.set_quotes(m, bid, ask, ybk, now)
+            for cid, m in unw.items():
+                yb = books.get(m["yes"])
+                if not yb:
+                    continue
+                ybk = parse_book(yb)
+                bids, asks, tick = ybk
+                if not bids or not asks:
+                    continue
+                mid = (bids[0][0] + asks[0][0]) / 2
+                m["mid"] = mid
+                tr = sorted((ts, round(1 - p if a == m["no"] else p, 4), s) for ts, a, p, s in trades
+                            if a in (m["yes"], m["no"]) and p is not None and s is not None)
+                self.ex.on_trades(m, tr, self.log_fill)
+                inv = self.ex.inventory(m)
+                mu = dict(m, size=min(m["size"], abs(inv)))
+                bid, ask = target_quotes(mid, m["v"], m["tick"], bids[0][0], asks[0][0], 0, mu["size"])
+                self.ex.set_quotes(mu, bid if inv < 0 else None, ask if inv > 0 else None, ybk, now)
             # topes de pérdida (sin contar recompensas estimadas)
             allm = self.state["markets"]
             pnl = self.ex.pnl(allm, {cid: mm.get("mid", 0) for cid, mm in allm.items()})

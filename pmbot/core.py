@@ -139,6 +139,18 @@ def _ts(s):
         return None
 
 
+def current_rate(entry, now=None):
+    """Suma solo las configuraciones de recompensa vigentes hoy (start_date <= hoy <= end_date)."""
+    today = time.strftime("%Y-%m-%d", time.gmtime(now or time.time()))
+    tot = 0.0
+    for c in (entry or {}).get("rewards_config") or []:
+        s, e = (c.get("start_date") or "")[:10], (c.get("end_date") or "")[:10]
+        if (s and s > today) or (e and e < today):
+            continue
+        tot += fnum(c.get("rate_per_day"), 0)
+    return tot
+
+
 def excluded(text):
     t = f" {text.lower()} "
     return next((k for k in C.EXCLUDE_KW if k in t), None)
@@ -163,7 +175,7 @@ def select_markets(keep=None, now=None):
             break
     cands = []
     for m in rows:
-        rate = sum(fnum(c.get("rate_per_day"), 0) for c in m.get("rewards_config") or [])
+        rate = current_rate(m, now)
         cid = m.get("condition_id")
         if cid and cid not in keep and rate >= C.MIN_RATE:
             cands.append((rate, m))
