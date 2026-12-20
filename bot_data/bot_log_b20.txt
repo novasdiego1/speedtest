@@ -1,0 +1,5 @@
+2026-12-19 19:28:33 modo papel | capital $300 | hasta 4 mercados
+2026-12-19 19:33:24 tasa de recompensa cambió 250 -> 50 $/día: Will Avengers: Doomsday have the best domestic ope
+2026-12-19 19:33:24 mercado retirado por evento programado ('opening weekend'): Will Avengers: Doomsday have the best domestic opening weeke
+2026-12-19 21:34:41 llenado compra 20 @ 0.64 | Cloudflare warning revealed as an elliptic-curve w
+2026-12-20 01:04:34 fin del tramo | pnl posiciones $-5.91 | recompensa estimada hoy $0.05
