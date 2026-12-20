@@ -1,0 +1,9 @@
+2026-12-20 06:41:13 modo papel | capital $300 | hasta 4 mercados
+2026-12-20 06:41:26 excluidos por evento programado: rental price=30, election=21, announce=8, nomination=7, box office=6, fed=5, vs=5, opening weekend=2
+2026-12-20 06:41:26 + Will the median home value in the US be between $403,000 and $407,000  | $97/día | v=4.5c | mín 20 | recompensa estimada $16.97/día
+2026-12-20 06:51:49 llenado venta 7 @ 0.23 | Will the median home value in the US be between $4
+2026-12-20 06:51:49 llenado venta 13 @ 0.23 | Will the median home value in the US be between $4
+2026-12-20 09:33:42 tasa de recompensa cambió 92 -> 5 $/día: Will the median home value in the US be between $4
+2026-12-20 09:33:42 mercado retirado por recompensa baja: Will the median home value in the US be between $403,000 and
+2026-12-20 09:34:24 websocket reconecta: Connection to remote host was lost.
+2026-12-20 12:17:14 fin del tramo | pnl posiciones $-7.82 | recompensa estimada hoy $0.93
