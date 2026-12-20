@@ -1,0 +1,6 @@
+2026-12-20 01:04:54 modo papel | capital $300 | hasta 4 mercados
+2026-12-20 01:05:03 excluidos por evento programado: rental price=30, election=18, announce=8, nomination=7, fed=6, box office=6, vs=5, gdp=3
+2026-12-20 01:05:03 + Will the median home value in Miami be between $851,000 and $870,000 o | $112/día | v=4.5c | mín 20 | recompensa estimada $1.49/día
+2026-12-20 04:33:33 tasa de recompensa cambió 112 -> 6 $/día: Will the median home value in Miami be between $85
+2026-12-20 04:33:33 mercado retirado por recompensa baja: Will the median home value in Miami be between $851,000 and 
+2026-12-20 06:40:55 fin del tramo | pnl posiciones $-5.91 | recompensa estimada hoy $0.48
