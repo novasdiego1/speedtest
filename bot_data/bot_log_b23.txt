@@ -1,0 +1,10 @@
+2026-12-20 12:17:35 modo papel | capital $300 | hasta 4 mercados
+2026-12-20 12:17:44 excluidos por evento programado: rental price=29, election=20, announce=8, vs.=8, nomination=7, box office=6, fed=5, vs=5
+2026-12-20 12:17:44 + Will MrBeast Gaming's next video get between 40 and 45 million views i | $94/día | v=6.5c | mín 20 | recompensa estimada $14.94/día
+2026-12-20 13:19:23 llenado venta 10 @ 0.423 | Will MrBeast Gaming's next video get between 40 an
+2026-12-20 14:01:57 freno 2h: Will MrBeast Gaming's next video get between 40 and 45 
+2026-12-20 14:03:47 tasa de recompensa cambió 104 -> 24 $/día: Will MrBeast Gaming's next video get between 40 an
+2026-12-20 16:01:58 freno 2h: Will MrBeast Gaming's next video get between 40 and 45 
+2026-12-20 16:03:51 tasa de recompensa cambió 21 -> 110 $/día: Will MrBeast Gaming's next video get between 40 an
+2026-12-20 16:33:52 tasa de recompensa cambió 110 -> 124 $/día: Will MrBeast Gaming's next video get between 40 an
+2026-12-20 17:53:35 fin del tramo | pnl posiciones $-6.31 | recompensa estimada hoy $1.87
