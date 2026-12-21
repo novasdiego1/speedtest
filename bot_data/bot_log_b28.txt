@@ -1,0 +1,6 @@
+2026-12-21 16:19:29 modo papel | capital $300 | hasta 4 mercados
+2026-12-21 19:34:30 tasa de recompensa cambió 18 -> 15 $/día: Will MrBeast Gaming's next video get between 40 an
+2026-12-21 20:04:31 mercado retirado por recompensa baja: Will MrBeast Gaming's next video get between 40 and 45 milli
+2026-12-21 20:22:15 llenado compra 10 @ 0.309 | Will MrBeast Gaming's next video get between 40 an
+2026-12-21 20:22:15 llenado compra 1 @ 0.309 | Will MrBeast Gaming's next video get between 40 an
+2026-12-21 21:55:31 fin del tramo | pnl posiciones $8.46 | recompensa estimada hoy $1.08
