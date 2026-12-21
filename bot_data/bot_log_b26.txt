@@ -1,0 +1,6 @@
+2026-12-21 05:06:45 modo papel | capital $300 | hasta 4 mercados
+2026-12-21 07:23:33 freno 2h: Will MrBeast Gaming's next video get between 40 and 45 
+2026-12-21 08:34:13 tasa de recompensa cambió 96 -> 16 $/día: Will MrBeast Gaming's next video get between 40 an
+2026-12-21 10:26:35 llenado venta 20 @ 0.55 | Cloudflare warning revealed as an elliptic-curve w
+2026-12-21 10:26:35 llenado venta 0 @ 0.55 | Cloudflare warning revealed as an elliptic-curve w
+2026-12-21 10:42:45 fin del tramo | pnl posiciones $8.21 | recompensa estimada hoy $0.52
