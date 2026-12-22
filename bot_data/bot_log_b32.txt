@@ -1,0 +1,5 @@
+2026-12-22 14:45:05 modo papel | capital $300 | hasta 4 mercados
+2026-12-22 16:34:51 tasa de recompensa cambió 100 -> 50 $/día: Will Reflection AI be acquired or acquihired befor
+2026-12-22 16:41:37 freno 2h: Cloudflare warning revealed as an elliptic-curve weakne
+2026-12-22 19:55:54 freno 2h: Cloudflare warning revealed as an elliptic-curve weakne
+2026-12-22 20:21:06 fin del tramo | pnl posiciones $4.27 | recompensa estimada hoy $1.57
