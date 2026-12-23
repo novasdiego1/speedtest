@@ -1,0 +1,12 @@
+2026-12-23 13:10:35 modo papel | capital $300 | hasta 4 mercados
+2026-12-23 13:55:52 llenado venta 5 @ 0.51 | Will Trump veto the chip export bill?
+2026-12-23 13:55:52 llenado venta 5 @ 0.51 | Will Trump veto the chip export bill?
+2026-12-23 13:55:52 llenado venta 10 @ 0.51 | Will Trump veto the chip export bill?
+2026-12-23 14:05:36 freno 2h: Will Trump veto the chip export bill?
+2026-12-23 14:55:47 llenado venta 19 @ 0.25 | Will Reflection AI be acquired or acquihired befor
+2026-12-23 14:55:47 llenado venta 37 @ 0.25 | Will Reflection AI be acquired or acquihired befor
+2026-12-23 14:55:47 llenado venta 44 @ 0.25 | Will Reflection AI be acquired or acquihired befor
+2026-12-23 16:03:30 websocket reconecta: Connection to remote host was lost.
+2026-12-23 16:05:37 freno 2h: Will Trump veto the chip export bill?
+2026-12-23 18:06:35 freno 2h: Will Trump veto the chip export bill?
+2026-12-23 18:46:36 fin del tramo | pnl posiciones $-6.50 | recompensa estimada hoy $2.69
