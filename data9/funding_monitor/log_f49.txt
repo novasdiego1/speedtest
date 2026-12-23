@@ -1,0 +1,3 @@
+OK: autopruebas del monitor de funding
+00:14:17 2026-12-23: monedas con senal 20/20 | top sig7: LINK 10.7%, TIA 9.7%, NEAR 9.3% | en cartera []
+03:14:17 tramo terminado
