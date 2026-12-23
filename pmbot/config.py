@@ -41,7 +41,7 @@ EXCLUDE_KW = [
     "election", "vote", "votes", "primary", "nominee", "nomination", "poll", "approval rating",
     "announce", "cpi", "inflation", "fomc", "fed ", "interest rate", "jobs report", "unemployment",
     "gdp", "tariff", "rental price", "h100", "h200", "b200", "gpu", "earnings", "verdict", "ruling",
-    "court", "debate", "speech", "say ", "says", "tweet", "post on", "mention", " vs ", " vs. ",
+    "court", "debate", "speech", "veto", " bill", "signed into law", "senate", "congress", "executive order", "say ", "says", "tweet", "post on", "mention", " vs ", " vs. ",
     "win the", "game", "match", "up or down", "price of bitcoin", "bitcoin above", "ethereum above",
 ]
 
