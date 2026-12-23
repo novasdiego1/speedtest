@@ -1,0 +1,18 @@
+2026-12-23 07:34:16 modo papel | capital $300 | hasta 4 mercados
+2026-12-23 08:25:24 llenado venta 20 @ 0.58 | Will Trump veto the chip export bill?
+2026-12-23 08:27:51 websocket reconecta: Connection to remote host was lost.
+2026-12-23 08:40:31 llenado compra 20 @ 0.54 | Will Trump veto the chip export bill?
+2026-12-23 08:43:16 websocket reconecta: Connection to remote host was lost.
+2026-12-23 09:05:04 llenado compra 4 @ 0.53 | Will Trump veto the chip export bill?
+2026-12-23 09:05:04 llenado compra 16 @ 0.53 | Will Trump veto the chip export bill?
+2026-12-23 09:22:03 llenado compra 15 @ 0.53 | Will Trump veto the chip export bill?
+2026-12-23 09:22:03 llenado compra 5 @ 0.53 | Will Trump veto the chip export bill?
+2026-12-23 09:27:04 llenado venta 4 @ 0.54 | Will Trump veto the chip export bill?
+2026-12-23 09:27:04 llenado venta 16 @ 0.54 | Will Trump veto the chip export bill?
+2026-12-23 09:29:22 llenado compra 20 @ 0.52 | Will Trump veto the chip export bill?
+2026-12-23 11:41:20 websocket reconecta: Connection to remote host was lost.
+2026-12-23 12:14:02 websocket reconecta: Connection to remote host was lost.
+2026-12-23 12:28:12 websocket reconecta: Connection to remote host was lost.
+2026-12-23 12:41:57 websocket reconecta: Connection to remote host was lost.
+2026-12-23 13:05:10 tasa de recompensa cambió 200 -> 100 $/día: Will Trump veto the chip export bill?
+2026-12-23 13:10:16 fin del tramo | pnl posiciones $-4.70 | recompensa estimada hoy $2.35
