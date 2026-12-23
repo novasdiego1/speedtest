@@ -1,0 +1,10 @@
+2026-12-23 01:57:53 modo papel | capital $300 | hasta 4 mercados
+2026-12-23 01:58:13 excluidos por evento programado: rental price=27, election=19, fed=9, nomination=8, announce=6, vs.=4, gdp=4, gross=3
+2026-12-23 01:58:13 + Will Trump veto the chip export bill? | $200/día | v=6.5c | mín 20 | recompensa estimada $37.91/día
+2026-12-23 03:25:22 llenado venta 14 @ 0.52 | Will Trump veto the chip export bill?
+2026-12-23 03:25:22 llenado venta 6 @ 0.52 | Will Trump veto the chip export bill?
+2026-12-23 04:53:33 llenado venta 5 @ 0.56 | Will Trump veto the chip export bill?
+2026-12-23 04:53:33 llenado venta 15 @ 0.56 | Will Trump veto the chip export bill?
+2026-12-23 04:55:29 llenado compra 20 @ 0.56 | Will Trump veto the chip export bill?
+2026-12-23 05:53:03 freno 2h: Will Trump veto the chip export bill?
+2026-12-23 07:33:54 fin del tramo | pnl posiciones $-4.54 | recompensa estimada hoy $1.35
