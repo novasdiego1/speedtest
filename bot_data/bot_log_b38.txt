@@ -1,0 +1,6 @@
+2026-12-24 00:23:16 modo papel | capital $300 | hasta 4 mercados
+2026-12-24 00:23:28 excluidos por evento programado: rental price=26, election=21, fed=8, announce=8, nomination=7, vs.=4, unemployment=3, gdp=2
+2026-12-24 00:23:28 + Will the median home value in NYC be between $445,000 and $458,000 on  | $92/día | v=4.5c | mín 20 | recompensa estimada $4.42/día
+2026-12-24 01:05:25 tasa de recompensa cambió 90 -> 5 $/día: Will the median home value in NYC be between $445,
+2026-12-24 01:05:25 mercado retirado por recompensa baja: Will the median home value in NYC be between $445,000 and $4
+2026-12-24 05:59:16 fin del tramo | pnl posiciones $-7.21 | recompensa estimada hoy $0.32
