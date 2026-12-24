@@ -1,0 +1,9 @@
+2026-12-24 11:36:12 modo papel | capital $300 | hasta 4 mercados
+2026-12-24 11:36:28 excluidos por evento programado: election=32, rental price=24, announce=8, fed=7, nomination=7, gross=4, unemployment=3, box office=3
+2026-12-24 11:36:28 + Will the Houthis successfully target shipping by December 31, 2026? | $100/día | v=6.5c | mín 20 | recompensa estimada $4.32/día
+2026-12-24 13:04:16 llenado venta 7 @ 0.24 | Will the Houthis successfully target shipping by D
+2026-12-24 13:04:16 llenado venta 13 @ 0.24 | Will the Houthis successfully target shipping by D
+2026-12-24 13:04:18 freno 2h: Will the Houthis successfully target shipping by Decemb
+2026-12-24 15:04:19 freno 2h: Will the Houthis successfully target shipping by Decemb
+2026-12-24 15:05:44 tasa de recompensa cambió 50 -> 20 $/día: Will Reflection AI be acquired or acquihired befor
+2026-12-24 17:12:13 fin del tramo | pnl posiciones $-13.06 | recompensa estimada hoy $0.80
