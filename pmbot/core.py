@@ -200,6 +200,13 @@ def select_markets(keep=None, now=None):
             continue
         if not end_ts or end_ts < now + C.MIN_DAYS_TO_END * 86400:
             continue
+        # confirmar la tasa con el mismo endpoint que usa el bot al revisar (evita entrar y salir a los 30 min)
+        chk = http("GET", f"{C.CLOB}/rewards/markets/{m['condition_id']}")
+        rows_chk = (chk or {}).get("data") if isinstance(chk, dict) else None
+        if not rows_chk or current_rate(rows_chk[0], now) < C.MIN_RATE:
+            skipped["recompensa vigente baja"] = skipped.get("recompensa vigente baja", 0) + 1
+            continue
+        rate = current_rate(rows_chk[0], now)
         v = fnum(m.get("rewards_max_spread"), 0) / 100
         size = fnum(m.get("rewards_min_size"), 0)
         if v <= 0 or size <= 0 or size > C.MAX_MIN_SIZE:
