@@ -1,0 +1,8 @@
+2026-12-25 04:25:37 modo papel | capital $300 | hasta 4 mercados
+2026-12-25 05:23:40 llenado compra 15 @ 0.49 | Will the Houthis successfully target shipping by D
+2026-12-25 05:23:40 llenado compra 5 @ 0.49 | Will the Houthis successfully target shipping by D
+2026-12-25 05:23:44 freno 2h: Will the Houthis successfully target shipping by Decemb
+2026-12-25 09:32:29 llenado venta 19 @ 0.44 | Will the Houthis successfully target shipping by D
+2026-12-25 09:42:22 llenado venta 20 @ 0.46 | Will the Houthis successfully target shipping by D
+2026-12-25 09:42:22 llenado venta 0 @ 0.46 | Will the Houthis successfully target shipping by D
+2026-12-25 10:01:37 fin del tramo | pnl posiciones $-12.69 | recompensa estimada hoy $0.93
