@@ -72,7 +72,7 @@ class Bot:
             return
         self.last_select = now
         for m in act.values():  # retirar mercados que se acercan a su fin
-            if m["end_ts"] and now > m["end_ts"] - 2 * 86400:
+            if m["end_ts"] and now > m["end_ts"] - max(2, C.MIN_DAYS_TO_END - 2) * 86400:  # 5 días antes por defecto
                 self.ex.cancel_market(m); m["active"] = False
                 log("mercado retirado por cercanía al cierre:", m["question"][:60])
         act = self.active()
