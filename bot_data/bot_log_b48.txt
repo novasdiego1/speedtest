@@ -1,0 +1,11 @@
+2026-12-26 08:27:47 modo papel | capital $300 | hasta 4 mercados
+2026-12-26 11:45:39 llenado compra 100 @ 0.33 | Will Reflection AI be acquired or acquihired befor
+2026-12-26 11:45:45 llenado compra 33 @ 0.31 | Will Reflection AI be acquired or acquihired befor
+2026-12-26 11:58:32 llenado compra 20 @ 0.63 | Will the Houthis successfully target shipping by D
+2026-12-26 12:06:54 tasa de recompensa cambió 20 -> 50 $/día: Will Reflection AI be acquired or acquihired befor
+2026-12-26 12:48:17 llenado compra 22 @ 0.33 | Will Reflection AI be acquired or acquihired befor
+2026-12-26 12:48:17 llenado compra 50 @ 0.33 | Will Reflection AI be acquired or acquihired befor
+2026-12-26 12:48:17 llenado compra 28 @ 0.33 | Will Reflection AI be acquired or acquihired befor
+2026-12-26 12:54:00 freno 2h: Will Reflection AI be acquired or acquihired before 202
+2026-12-26 13:13:58 DETENIDO: tope de pérdida diaria (-15.47 <= -15.0); se reanuda mañana (UTC)
+2026-12-26 14:03:48 fin del tramo | pnl posiciones $-25.00 | recompensa estimada hoy $0.79
