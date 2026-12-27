@@ -1,0 +1,10 @@
+2026-12-27 12:29:40 modo papel | capital $300 | hasta 4 mercados
+2026-12-27 12:30:08 excluidos por evento programado: election=27, rental price=21, fed=6, announce=6, nomination=5, vs.=4, box office=4, win the=3
+2026-12-27 12:30:08 + Will UMich Consumer Sentiment be between 55.0 and 57.9 in January? | $76/día | v=4.5c | mín 20 | recompensa estimada $2.22/día
+2026-12-27 12:37:28 tasa de recompensa cambió 76 -> 85 $/día: Will UMich Consumer Sentiment be between 55.0 and 
+2026-12-27 13:07:28 tasa de recompensa cambió 50 -> 20 $/día: Will Reflection AI be acquired or acquihired befor
+2026-12-27 14:00:57 freno 2h: Will UMich Consumer Sentiment be between 55.0 and 57.9 
+2026-12-27 14:37:29 tasa de recompensa cambió 70 -> 81 $/día: Will UMich Consumer Sentiment be between 55.0 and 
+2026-12-27 15:07:30 tasa de recompensa cambió 81 -> 4 $/día: Will UMich Consumer Sentiment be between 55.0 and 
+2026-12-27 15:07:30 mercado retirado por recompensa baja: Will UMich Consumer Sentiment be between 55.0 and 57.9 in Ja
+2026-12-27 18:05:40 fin del tramo | pnl posiciones $-20.56 | recompensa estimada hoy $0.58
