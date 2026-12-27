@@ -1,0 +1,10 @@
+2026-12-27 06:53:19 modo papel | capital $300 | hasta 4 mercados
+2026-12-27 06:53:19 mercado retirado por cercanía al cierre: Will the Houthis successfully target shipping by December 31
+2026-12-27 06:53:32 excluidos por evento programado: election=24, rental price=22, fed=6, nomination=6, announce=6, win the=3, release=2, vs=2
+2026-12-27 06:53:32 + Will JOLTS Job Openings be below 7.4M in November? | $84/día | v=4.5c | mín 20 | recompensa estimada $1.99/día
+2026-12-27 07:37:20 tasa de recompensa cambió 80 -> 5 $/día: Will JOLTS Job Openings be below 7.4M in November?
+2026-12-27 07:37:20 mercado retirado por recompensa baja: Will JOLTS Job Openings be below 7.4M in November?
+2026-12-27 08:30:36 websocket reconecta: Connection to remote host was lost.
+2026-12-27 09:18:10 websocket reconecta: Connection to remote host was lost.
+2026-12-27 12:12:31 websocket reconecta: Connection to remote host was lost.
+2026-12-27 12:29:19 fin del tramo | pnl posiciones $-19.12 | recompensa estimada hoy $0.47
