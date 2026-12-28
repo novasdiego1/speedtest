@@ -1,0 +1,7 @@
+2026-12-27 23:42:28 modo papel | capital $300 | hasta 4 mercados
+2026-12-27 23:42:51 excluidos por evento programado: election=24, rental price=21, fed=7, vs.=5, nomination=5, announce=5, win the=4, say=3
+2026-12-27 23:42:51 + Will ISM Manufacturing PMI be between 55.0 and 55.9 in December? | $72/día | v=4.5c | mín 20 | recompensa estimada $9.75/día
+2026-12-28 00:07:41 tasa de recompensa cambió 72 -> 3 $/día: Will ISM Manufacturing PMI be between 55.0 and 55.
+2026-12-28 00:07:41 mercado retirado por recompensa baja: Will ISM Manufacturing PMI be between 55.0 and 55.9 in Decem
+2026-12-28 00:11:34 websocket reconecta: Connection to remote host was lost.
+2026-12-28 05:18:28 fin del tramo | pnl posiciones $-21.78 | recompensa estimada hoy $0.05
