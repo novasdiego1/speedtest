@@ -58,3 +58,34 @@ Capital comprometido ~US$2,000. Recompensa estimada de 'freno': ~$22/día.
 Limitaciones: recompensa estimada, no cobrada; 'freno' no enfrentó un evento como TIME; órdenes
 actualizadas cada 45 s (un bot real debe hacerlo en segundos).
 Errata: la constante de fin de prueba estaba mal (31-dic); se detuvo a mano el 15-dic.
+
+## Bot pmbot en papel (15–29 dic 2026)
+
+Bot real (`../pmbot/`) en modo papel, capital US$300, hasta 4 mercados, con 'freno', topes de pérdida
+(diario -$15, total -$50), filtros de eventos programados y retiro 5 días antes del cierre.
+Recompensa estimada con la competencia real del libro (YES + NO espejo), contada solo con el libro sano.
+Datos en `../bot_data/` (run 49562550887, 60 tramos).
+
+| Día | Recompensa | P&L posiciones | Neto |
+|---|---|---|---|
+| 15–18 dic | $4.24 (recalculada) | -$12.86 | -$8.62 |
+| 19 dic | $3.59 | +$7.74 | +$11.33 |
+| 20 dic | $2.17 | +$13.91 | +$16.08 |
+| 21 dic | $1.31 | -$0.33 | +$0.98 |
+| 22 dic | $1.77 | -$13.31 | -$11.54 |
+| 23 dic | $2.95 | -$2.20 | +$0.75 |
+| 24 dic | $0.94 | -$4.89 | -$3.95 |
+| 25 dic | $2.13 | -$1.10 | +$1.03 |
+| 26 dic | $0.79 | -$6.64 | -$5.85 |
+| 27 dic | $0.77 | -$1.44 | -$0.67 |
+| 28 dic | $1.47 | +$5.08 | +$6.55 |
+| **Total** | **$22.15** | **-$16.04** | **+$6.11** |
+
+141 llenados; un tope diario (26-dic); ningún tope total. P&L marcado al punto medio, con posiciones abiertas al final.
+
+- Recompensa promedio $1.58/día; un solo evento costó $10–13 (Cloudflare -$12.49, Reflection AI -$12.66, Lutnick).
+- El neto positivo lo explica un solo mercado (Avengers +$19, suerte); sin él, -$12.89.
+- Las tasas altas ($70–120/día) duran minutos: varios mercados bajaron a $1–4/día entre 7 y 60 min después de entrar.
+- Participación real en la recompensa: ~0.04%–1.5% del pool. Escalar capital escala recompensa y riesgo por igual.
+
+Conclusión: no hay ventaja que justifique dinero real con este diseño.
