@@ -1,0 +1,2 @@
+2026-12-29 00:00:20 modo papel | capital $300 | hasta 4 mercados
+2026-12-29 00:00:20 fin del tramo | pnl posiciones $-16.04 | recompensa estimada hoy $0.00
